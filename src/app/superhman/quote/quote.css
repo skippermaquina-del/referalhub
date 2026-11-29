@@ -82,7 +82,23 @@
   background: #fff; color: var(--sh-ink); border: 2px solid var(--sh-line);
   border-radius: 6px; padding: 0.7rem 0.8rem;
 }
-.q-desc textarea::placeholder { color: #a9a29a; }
+.q-desc textarea::placeholder, .q-desc input::placeholder { color: #a9a29a; }
+.q-desc input {
+  font: inherit; font-size: 0.98rem; width: 100%; min-height: 48px;
+  background: #fff; color: var(--sh-ink); border: 2px solid var(--sh-line);
+  border-radius: 6px; padding: 0.6rem 0.8rem;
+}
+.q-desc small { font-size: 0.82rem; color: var(--sh-muted); line-height: 1.4; }
+
+/* ---- trabajo que el catalogo no tiene ---- */
+.q-libre {
+  display: grid; gap: 0.9rem;
+  background: #fff; border: 2px solid var(--sh-line); border-left: 6px solid var(--sh-hero);
+  border-radius: 8px; padding: 0.9rem 1rem;
+}
+.q-precio { display: flex; align-items: center; gap: 0.5rem; }
+.q-precio > span { font-size: 1.4rem; font-weight: 800; color: var(--sh-muted); }
+.q-precio input { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ---- la foto ---- */
 .q-foto { display: grid; gap: 0.6rem; }

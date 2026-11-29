@@ -59,7 +59,15 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
   const cantidad = Number.isFinite(pedida) ? Math.min(Math.max(Math.trunc(pedida), 1), tope) : 1;
 
   const options = limpiarOpciones(job, dado.options);
-  const r = cotizar(job, options, cantidad);
+
+  // Para un trabajo libre el precio lo pone Andy; los recargos globales y el
+  // minimo se aplican igual. El servidor igual lo acota: lo que llega del
+  // telefono nunca entra crudo.
+  const pedido = Number(dado.custom_base);
+  const customBase =
+    job.libre && Number.isFinite(pedido) && pedido > 0 ? Math.min(Math.trunc(pedido), 20000) : null;
+
+  const r = cotizar(job, options, cantidad, customBase ?? undefined);
 
   // Si el teléfono calculó otra cosa, manda el servidor: queda anotado para
   // poder encontrar después una versión vieja de la app dando vuelta.
@@ -83,6 +91,8 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
       // Lo que pidió el cliente con sus palabras. Dentro de seis meses es
       // esto, y no las opciones, lo que explica por qué el número fue ese.
       description: texto(dado.description, 4000),
+      custom_job: job.libre ? texto(dado.custom_job, 300) : null,
+      custom_base: customBase,
       photos: Array.isArray(dado.photos)
         ? dado.photos.filter((x): x is string => typeof x === "string").slice(0, 6)
         : [],
@@ -106,7 +116,9 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
 export async function listQuotes(tenant: Tenant): Promise<Response> {
   const { data, error } = await adminDb()
     .from("quotes")
-    .select("id, created_at, job, quantity, total, outcome, final_price, notes, description, photos")
+    .select(
+      "id, created_at, job, quantity, total, outcome, final_price, notes, description, photos, custom_job",
+    )
     .eq("tenant", tenant.id)
     .order("created_at", { ascending: false })
     .limit(40);
