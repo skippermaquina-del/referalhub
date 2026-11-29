@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { MAX_FOTOS } from "@/lib/quote-photo-limits";
 import {
   GLOBALES,
   JOBS,
@@ -99,11 +100,13 @@ export function QuoteTool() {
   const [guardado, setGuardado] = useState<"no" | "si" | "error">("no");
 
   const [descripcion, setDescripcion] = useState("");
-  const [vista, setVista] = useState<string | null>(null);
-  const [photoPath, setPhotoPath] = useState<string | null>(null);
+  /** Una foto ya subida: la miniatura local y su ruta en el almacén. */
+  const [fotos, setFotos] = useState<{ vista: string; path: string }[]>([]);
+  const [subiendo, setSubiendo] = useState(0);
   const [fase, setFase] = useState<
     "nada" | "subiendo" | "leyendo" | "lista" | "error" | "sinalmacen"
   >("nada");
+  const [motivo, setMotivo] = useState<string | null>(null);
   const [lectura, setLectura] = useState<Lectura | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -123,9 +126,11 @@ export function QuoteTool() {
       for (const c of GLOBALES) base[c.id] = prev[c.id] ?? base[c.id];
       return base;
     });
-    // La lectura era de otro trabajo: sus sugerencias ya no aplican.
+    // La lectura era de otro trabajo: sus sugerencias ya no aplican. Las
+    // fotos se quedan, porque son del mismo trabajo que el cliente mando.
     setLectura(null);
-    if (photoPath) setFase("lista");
+    setMotivo(null);
+    setFase(fotos.length ? "lista" : "nada");
     setGuardado("no");
   }
 
@@ -175,62 +180,98 @@ export function QuoteTool() {
     }
   }
 
-  async function subirFoto(file: File) {
-    // Sin cliente de Supabase no hay a dónde subirla. Pasa si falta una
+  /** Sube una sola foto y devuelve su ruta, o null si no se pudo. */
+  async function subirUna(file: File): Promise<string | null> {
+    const { cuerpo, tipo } = await achicar(file);
+    const res = await fetch(`/api/t/superhman/quotes/photo`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({ type: tipo, size: cuerpo.size }),
+    });
+    if (!res.ok) return null;
+    const { path, token } = (await res.json()) as { path: string; token: string };
+    const { error } = await supabase!.storage
+      .from("quotes")
+      .uploadToSignedUrl(path, token, cuerpo, { contentType: tipo });
+    return error ? null : path;
+  }
+
+  async function agregarFotos(files: File[]) {
+    // Sin cliente de Supabase no hay a dónde subirlas. Pasa si falta una
     // variable en Vercel; antes esto no hacía nada y no decía nada.
     if (!supabase) {
-      setVista(URL.createObjectURL(file));
       setFase("sinalmacen");
       return;
     }
-    setFase("subiendo");
-    setLectura(null);
-    setPhotoPath(null);
-    setVista(URL.createObjectURL(file));
+    const lugar = MAX_FOTOS - fotos.length;
+    const nuevos = files.slice(0, Math.max(0, lugar));
+    if (nuevos.length === 0) return;
+
     setGuardado("no");
-    try {
-      const { cuerpo, tipo } = await achicar(file);
-      const res = await fetch(`/api/t/superhman/quotes/photo`, {
-        method: "POST",
-        headers: headers(),
-        body: JSON.stringify({ type: tipo, size: cuerpo.size }),
-      });
-      if (!res.ok) throw new Error(`photo ${res.status}`);
-      const { path, token } = (await res.json()) as { path: string; token: string };
+    setMotivo(null);
+    setFase("subiendo");
+    setSubiendo(nuevos.length);
 
-      const { error } = await supabase.storage
-        .from("quotes")
-        .uploadToSignedUrl(path, token, cuerpo, { contentType: tipo });
-      if (error) throw error;
-
-      setPhotoPath(path);
-      await leer(path);
-    } catch {
-      setFase("error");
+    const subidas: { vista: string; path: string }[] = [];
+    for (const file of nuevos) {
+      try {
+        const path = await subirUna(file);
+        if (path) subidas.push({ vista: URL.createObjectURL(file), path });
+      } catch {
+        /* esta no entró; las demás siguen */
+      }
+      setSubiendo((n) => n - 1);
     }
+
+    if (subidas.length === 0) {
+      setFase("error");
+      setMotivo("subida");
+      return;
+    }
+    const todas = [...fotos, ...subidas];
+    setFotos(todas);
+    // Las fotos nuevas cambian el conjunto, así que la lectura anterior ya no
+    // lo describe: se lee todo junto otra vez.
+    setLectura(null);
+    await leer(todas.map((f) => f.path));
   }
 
-  async function leer(path: string) {
+  async function leer(paths: string[]) {
+    if (paths.length === 0) return;
     setFase("leyendo");
+    setMotivo(null);
     try {
       const res = await fetch(`/api/t/superhman/quotes/analyze`, {
         method: "POST",
         headers: headers(),
-        body: JSON.stringify({ path, job: job.id }),
+        body: JSON.stringify({ paths, job: job.id }),
       });
-      if (!res.ok) throw new Error(`analyze ${res.status}`);
-      setLectura((await res.json()) as Lectura);
+      const cuerpo = (await res.json().catch(() => ({}))) as Partial<Lectura> & {
+        motivo?: string;
+      };
+      if (!res.ok) {
+        // El motivo lo manda el servidor. Sin esto, un fallo solo quedaba en
+        // un log que en este plan dura una hora.
+        setMotivo(cuerpo.motivo ?? `http ${res.status}`);
+        setFase("error");
+        return;
+      }
+      setLectura(cuerpo as Lectura);
       setFase("lista");
     } catch {
+      setMotivo("sin_red");
       setFase("error");
     }
   }
 
-  function sacarFoto() {
-    setVista(null);
-    setPhotoPath(null);
+  /** Saca una foto del conjunto. Lo que quedó ya no es lo que se leyó. */
+  function sacarFoto(path: string) {
+    const quedan = fotos.filter((f) => f.path !== path);
+    setFotos(quedan);
     setLectura(null);
-    setFase("nada");
+    setMotivo(null);
+    setFase(quedan.length ? "lista" : "nada");
+    setGuardado("no");
     if (fileInput.current) fileInput.current.value = "";
   }
 
@@ -246,8 +287,8 @@ export function QuoteTool() {
           options: sel,
           total: r.total,
           description: descripcion,
-          photo_path: photoPath,
-          photo_read: lectura,
+          photos: fotos.map((f) => f.path),
+          photos_read: lectura,
         }),
       });
       setGuardado(res.ok ? "si" : "error");
@@ -329,42 +370,58 @@ export function QuoteTool() {
           ref={fileInput}
           type="file"
           accept="image/*"
+          multiple
           hidden
           onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void subirFoto(f);
+            const fs = Array.from(e.target.files ?? []);
+            if (fs.length) void agregarFotos(fs);
           }}
         />
-        {vista ? (
-          <div className="q-foto-hay">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={vista} alt="Foto del trabajo" />
-            <div>
-              <p className="q-estado">
-                {fase === "subiendo" && "Subiendo…"}
-                {fase === "leyendo" && "Mirando la foto…"}
-                {fase === "error" && "No se pudo leer. La foto quedó guardada igual."}
-                {fase === "sinalmacen" && "No hay dónde guardarla: falta configurar el almacén."}
-                {fase === "lista" && (lectura ? "Leída" : "Guardada")}
-              </p>
-              <div className="q-foto-btns">
-                {photoPath && fase !== "leyendo" && (
-                  <button type="button" onClick={() => void leer(photoPath)}>
-                    {lectura ? "Leer de nuevo" : "Leer la foto"}
-                  </button>
-                )}
-                <button type="button" onClick={sacarFoto}>
-                  Sacarla
+
+        {fotos.length > 0 && (
+          <div className="q-tiras">
+            {fotos.map((f, i) => (
+              <div className="q-tira" key={f.path}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={f.vista} alt={`Foto ${i + 1} del trabajo`} />
+                <button type="button" onClick={() => sacarFoto(f.path)} aria-label={`Sacar la foto ${i + 1}`}>
+                  ×
                 </button>
               </div>
-            </div>
+            ))}
+            {Array.from({ length: subiendo }).map((_, i) => (
+              <div className="q-tira cargando" key={`sube-${i}`} aria-label="Subiendo" />
+            ))}
           </div>
-        ) : (
-          <button type="button" className="q-foto-add" onClick={() => fileInput.current?.click()}>
-            Agregar foto del trabajo
-            <small>Sacala ahora o elegí la que te mandó el cliente</small>
-          </button>
         )}
+
+        <p className="q-estado" aria-live="polite">
+          {fase === "subiendo" && (subiendo > 1 ? `Subiendo ${subiendo} fotos…` : "Subiendo…")}
+          {fase === "leyendo" &&
+            (fotos.length > 1 ? `Mirando las ${fotos.length} fotos juntas…` : "Mirando la foto…")}
+          {fase === "sinalmacen" && "No hay dónde guardarlas: falta configurar el almacén."}
+          {fase === "error" && (
+            <>
+              No se pudo leer{motivo ? ` (${motivo})` : ""}.{" "}
+              {fotos.length > 0 && "Las fotos quedaron guardadas igual."}
+            </>
+          )}
+          {fase === "lista" && !lectura && fotos.length > 0 && "Guardadas, sin leer."}
+        </p>
+
+        <div className="q-foto-btns">
+          {fotos.length < MAX_FOTOS && fase !== "subiendo" && (
+            <button type="button" className="q-foto-add" onClick={() => fileInput.current?.click()}>
+              {fotos.length === 0 ? "Agregar fotos del trabajo" : "Agregar otra"}
+              {fotos.length === 0 && <small>Sacalas ahora o elegí las que te mandó el cliente</small>}
+            </button>
+          )}
+          {fotos.length > 0 && fase !== "leyendo" && fase !== "subiendo" && (
+            <button type="button" onClick={() => void leer(fotos.map((f) => f.path))}>
+              {lectura ? "Leer de nuevo" : fotos.length > 1 ? "Leer las fotos" : "Leer la foto"}
+            </button>
+          )}
+        </div>
       </div>
 
       {lectura && (
@@ -396,7 +453,7 @@ export function QuoteTool() {
               <div className="q-sug-btns">
                 {proponeCantidad && (
                   <button type="button" onClick={() => setCantidad(lectura.piezas!)}>
-                    {lectura.piezas} {job.perUnit?.label.toLowerCase() ?? "piezas"}
+                    {lectura.piezas} {job.perUnit?.unidad ?? "piezas"}
                   </button>
                 )}
                 {pendientes.map((s) => (
@@ -466,7 +523,9 @@ export function QuoteTool() {
         </div>
         <ul className="q-break">
           <li>
-            <span>Base{r.cantidad > 1 ? ` · ${r.cantidad} piezas` : ""}</span>
+            <span>
+              Base{r.cantidad > 1 ? ` · ${r.cantidad} ${job.perUnit?.unidad ?? "piezas"}` : ""}
+            </span>
             <b>${r.base}</b>
           </li>
           {r.lineas.map((l) => (
