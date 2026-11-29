@@ -123,6 +123,20 @@ export type Job = {
 export const AVISO_TOPE = 1500;
 export const TOPE_EXENCION = 2500;
 
+/**
+ * Desde cuanto se cobra adelantado, y desde cuanto en tres veces.
+ *
+ * Esto no sale de ninguna ley: sale de un departamento entero de piso
+ * flotante cobrado a la mitad. El problema no fue el precio, fue hacer todo
+ * el trabajo antes de cobrarlo todo. Terminado el trabajo, el que debe tiene
+ * todo el poder y el que trabajo no tiene ninguno.
+ *
+ * Partido en tres, lo maximo que se puede perder es un tercio, y se pierde
+ * sabiendolo: si no pagaron la etapa anterior, no se empieza la siguiente.
+ */
+export const PAGO_ADELANTO = 400;
+export const PAGO_EN_TRES = 1000;
+
 /** Nadie maneja por menos de esto. Es la regla del protocolo. */
 export const MINIMO = 120;
 
@@ -733,6 +747,36 @@ export function cotizar(
 }
 
 /**
+ * Como se cobra, segun el monto.
+ *
+ * Va en el mensaje, antes de empezar, dicho por la herramienta y no por el
+ * en una conversacion incomoda. Esa es la idea: que el precio y la forma de
+ * pago queden acordados cuando todavia no invirtio nada, y no parado en el
+ * departamento con el trabajo terminado.
+ */
+export function terminosPago(total: number, lang: Lang): string {
+  if (total >= PAGO_EN_TRES) {
+    return {
+      es: "Lo cobro en tres partes: un tercio al empezar, un tercio a mitad de camino y el último al terminar. Así vos tampoco arriesgás nada por adelantado.",
+      en: "I split the payment in three: a third to start, a third at the halfway point, and the last part when it is finished. That way you are not paying for anything before you see it.",
+      ru: "Оплата в три части: треть при начале, треть в середине и последняя часть по завершении. Так вы не платите вперёд за то, чего ещё не видели.",
+    }[lang];
+  }
+  if (total >= PAGO_ADELANTO) {
+    return {
+      es: "La mitad al empezar y la otra mitad al terminar, el mismo día.",
+      en: "Half when I start and half when the work is done, the same day.",
+      ru: "Половина при начале и половина по окончании, в тот же день.",
+    }[lang];
+  }
+  return {
+    es: "Se paga al terminar, el mismo día.",
+    en: "Payment when the job is done, the same day.",
+    ru: "Оплата по окончании работы, в тот же день.",
+  }[lang];
+}
+
+/**
  * Lo que se le contesta al cliente cuando el trabajo no hay que tomarlo.
  *
  * Decir que no también es una respuesta, y queda mejor dicha a tiempo que
@@ -806,6 +850,7 @@ export function mensaje(job: Job, r: Resultado, lang: Lang): string {
     t.incluye,
     ...(avisos.length ? [avisos.join("\n")] : []),
     t.foto,
+    terminosPago(r.total, lang),
     cierre,
   ].join("\n\n");
 }
