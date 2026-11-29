@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { Mark } from "@/components/superhman/HomePage";
+import { QuoteOutcomes } from "@/components/superhman/QuoteOutcomes";
 import { MAX_FOTOS } from "@/lib/quote-photo-limits";
 import {
   GLOBALES,
@@ -92,6 +93,7 @@ async function achicar(file: File): Promise<{ cuerpo: Blob; tipo: string }> {
 export function QuoteTool() {
   const [code, setCode] = useState("");
   const [entrado, setEntrado] = useState(false);
+  const [vista, setVista] = useState<"cotizar" | "resultados">("cotizar");
   const [jobId, setJobId] = useState<string>(JOBS[0].id);
   const [cantidad, setCantidad] = useState(1);
   const [sel, setSel] = useState<Seleccion>(() => porDefecto(JOBS[0]));
@@ -347,306 +349,332 @@ export function QuoteTool() {
         <h1>Cotizador</h1>
       </header>
 
-      <div className="q-jobs">
-        {JOBS.map((j) => (
-          <button
-            key={j.id}
-            type="button"
-            className={j.id === jobId ? "on" : ""}
-            onClick={() => elegirJob(j.id)}
-          >
-            {j.corto}
-          </button>
-        ))}
+      {/* Dos mitades de lo mismo: poner el precio, y despues enterarse de si
+          servia. Sin la segunda, la primera nunca aprende. */}
+      <div className="q-tabs">
+        <button
+          type="button"
+          className={vista === "cotizar" ? "on" : ""}
+          onClick={() => setVista("cotizar")}
+        >
+          Cotizar
+        </button>
+        <button
+          type="button"
+          className={vista === "resultados" ? "on" : ""}
+          onClick={() => setVista("resultados")}
+        >
+          Resultados
+        </button>
       </div>
 
-      <p className="q-elegido">{job.label}</p>
+      {vista === "resultados" && <QuoteOutcomes code={code} />}
 
-      {/* Un trabajo que el catálogo no tiene. El precio lo pone Andy; lo que
-          el cotizador sí sabe son los recargos globales, que son los que uno
-          se olvida cuando tira un número de memoria. */}
-      {job.libre && (
-        <div className="q-libre">
-          <div className="q-desc">
-            <label htmlFor="q-l">¿Qué trabajo es?</label>
-            <input
-              id="q-l"
-              type="text"
-              value={propio}
-              onChange={(e) => {
-                setPropio(e.target.value);
-                setGuardado("no");
-              }}
-              placeholder="Cambiar 3 tablas del deck"
-            />
-          </div>
-          <div className="q-desc">
-            <label htmlFor="q-p">¿Cuánto cobrás?</label>
-            <div className="q-precio">
-              <span>$</span>
+      {vista === "cotizar" && (
+        <>
+        <div className="q-jobs">
+          {JOBS.map((j) => (
+            <button
+              key={j.id}
+              type="button"
+              className={j.id === jobId ? "on" : ""}
+              onClick={() => elegirJob(j.id)}
+            >
+              {j.corto}
+            </button>
+          ))}
+        </div>
+
+        <p className="q-elegido">{job.label}</p>
+
+        {/* Un trabajo que el catálogo no tiene. El precio lo pone Andy; lo que
+            el cotizador sí sabe son los recargos globales, que son los que uno
+            se olvida cuando tira un número de memoria. */}
+        {job.libre && (
+          <div className="q-libre">
+            <div className="q-desc">
+              <label htmlFor="q-l">¿Qué trabajo es?</label>
               <input
-                id="q-p"
-                type="number"
-                inputMode="numeric"
-                min={0}
-                step={5}
-                value={precioPropio}
+                id="q-l"
+                type="text"
+                value={propio}
                 onChange={(e) => {
-                  setPrecioPropio(e.target.value);
+                  setPropio(e.target.value);
                   setGuardado("no");
                 }}
-                placeholder="200"
+                placeholder="Cambiar 3 tablas del deck"
               />
             </div>
-            <small>Sin el viaje ni la urgencia: esos los agrega el cotizador.</small>
-          </div>
-        </div>
-      )}
-
-      {/* Lo que pidió el cliente, con sus palabras. Dentro de seis meses es
-          esto, y no las opciones, lo que explica por qué el número fue ese. */}
-      <div className="q-desc">
-        <label htmlFor="q-d">Qué pidió el cliente</label>
-        <textarea
-          id="q-d"
-          rows={3}
-          value={descripcion}
-          onChange={(e) => {
-            setDescripcion(e.target.value);
-            setGuardado("no");
-          }}
-          placeholder="Lo que te dijo, tal cual. Dirección, piso, a qué hora puede."
-        />
-      </div>
-
-      {/* La foto. No cotiza: describe, cuenta y dice qué preguntar. */}
-      <div className="q-foto">
-        {/* Sin `capture`. Con ese atributo el telefono va derecho a la camara
-            y no deja elegir del rollo, que es el caso mas comun: la foto la
-            mando el cliente por WhatsApp. Sin el, iOS muestra su propio menu
-            con "Fototeca", "Tomar foto" y "Elegir archivo", que son las tres
-            que hacen falta. */}
-        <input
-          ref={fileInput}
-          type="file"
-          accept="image/*"
-          multiple
-          hidden
-          onChange={(e) => {
-            const fs = Array.from(e.target.files ?? []);
-            if (fs.length) void agregarFotos(fs);
-          }}
-        />
-
-        {fotos.length > 0 && (
-          <div className="q-tiras">
-            {fotos.map((f, i) => (
-              <div className="q-tira" key={f.path}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.vista} alt={`Foto ${i + 1} del trabajo`} />
-                <button type="button" onClick={() => sacarFoto(f.path)} aria-label={`Sacar la foto ${i + 1}`}>
-                  ×
-                </button>
+            <div className="q-desc">
+              <label htmlFor="q-p">¿Cuánto cobrás?</label>
+              <div className="q-precio">
+                <span>$</span>
+                <input
+                  id="q-p"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  step={5}
+                  value={precioPropio}
+                  onChange={(e) => {
+                    setPrecioPropio(e.target.value);
+                    setGuardado("no");
+                  }}
+                  placeholder="200"
+                />
               </div>
-            ))}
-            {Array.from({ length: subiendo }).map((_, i) => (
-              <div className="q-tira cargando" key={`sube-${i}`} aria-label="Subiendo" />
-            ))}
+              <small>Sin el viaje ni la urgencia: esos los agrega el cotizador.</small>
+            </div>
           </div>
         )}
 
-        <p className="q-estado" aria-live="polite">
-          {fase === "subiendo" && (subiendo > 1 ? `Subiendo ${subiendo} fotos…` : "Subiendo…")}
-          {fase === "leyendo" &&
-            (fotos.length > 1 ? `Mirando las ${fotos.length} fotos juntas…` : "Mirando la foto…")}
-          {fase === "sinalmacen" && "No hay dónde guardarlas: falta configurar el almacén."}
-          {fase === "error" && (
-            <>
-              No se pudo leer{motivo ? ` (${motivo})` : ""}.{" "}
-              {fotos.length > 0 && "Las fotos quedaron guardadas igual."}
-            </>
-          )}
-          {fase === "lista" && !lectura && fotos.length > 0 && "Guardadas, sin leer."}
-        </p>
-
-        <div className="q-foto-btns">
-          {fotos.length < MAX_FOTOS && fase !== "subiendo" && (
-            <button type="button" className="q-foto-add" onClick={() => fileInput.current?.click()}>
-              {fotos.length === 0 ? "Agregar fotos del trabajo" : "Agregar otra"}
-              {fotos.length === 0 && <small>Sacalas ahora o elegí las que te mandó el cliente</small>}
-            </button>
-          )}
-          {fotos.length > 0 && fase !== "leyendo" && fase !== "subiendo" && (
-            <button type="button" onClick={() => void leer(fotos.map((f) => f.path))}>
-              {lectura ? "Leer de nuevo" : fotos.length > 1 ? "Leer las fotos" : "Leer la foto"}
-            </button>
-          )}
+        {/* Lo que pidió el cliente, con sus palabras. Dentro de seis meses es
+            esto, y no las opciones, lo que explica por qué el número fue ese. */}
+        <div className="q-desc">
+          <label htmlFor="q-d">Qué pidió el cliente</label>
+          <textarea
+            id="q-d"
+            rows={3}
+            value={descripcion}
+            onChange={(e) => {
+              setDescripcion(e.target.value);
+              setGuardado("no");
+            }}
+            placeholder="Lo que te dijo, tal cual. Dirección, piso, a qué hora puede."
+          />
         </div>
-      </div>
 
-      {lectura && (
-        <div className="q-lectura">
-          {lectura.resumen && <p className="q-resumen">{lectura.resumen}</p>}
+        {/* La foto. No cotiza: describe, cuenta y dice qué preguntar. */}
+        <div className="q-foto">
+          {/* Sin `capture`. Con ese atributo el telefono va derecho a la camara
+              y no deja elegir del rollo, que es el caso mas comun: la foto la
+              mando el cliente por WhatsApp. Sin el, iOS muestra su propio menu
+              con "Fototeca", "Tomar foto" y "Elegir archivo", que son las tres
+              que hacen falta. */}
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={(e) => {
+              const fs = Array.from(e.target.files ?? []);
+              if (fs.length) void agregarFotos(fs);
+            }}
+          />
 
-          {lectura.alertas.length > 0 && (
-            <ul className="q-ojo">
-              {lectura.alertas.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          )}
-
-          {lectura.preguntar.length > 0 && (
-            <div className="q-preguntar">
-              <h3>Preguntale al cliente</h3>
-              <ul>
-                {lectura.preguntar.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {(pendientes.length > 0 || proponeCantidad) && (
-            <div className="q-sug">
-              <h3>¿Es esto? Tocá para aplicarlo</h3>
-              <div className="q-sug-btns">
-                {proponeCantidad && (
-                  <button type="button" onClick={() => setCantidad(lectura.piezas!)}>
-                    {lectura.piezas} {job.perUnit?.unidad ?? "piezas"}
+          {fotos.length > 0 && (
+            <div className="q-tiras">
+              {fotos.map((f, i) => (
+                <div className="q-tira" key={f.path}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={f.vista} alt={`Foto ${i + 1} del trabajo`} />
+                  <button type="button" onClick={() => sacarFoto(f.path)} aria-label={`Sacar la foto ${i + 1}`}>
+                    ×
                   </button>
-                )}
-                {pendientes.map((s) => (
-                    <button
-                      key={`${s.choice}-${s.option}`}
-                      type="button"
-                      onClick={() => {
-                        const c = job.choices.find((x) => x.id === s.choice);
-                        set(s.choice, s.option, Boolean(c?.multiple));
-                      }}
-                    >
-                      {etiqueta(s.choice, s.option)}
-                    </button>
-                  ))}
-              </div>
+                </div>
+              ))}
+              {Array.from({ length: subiendo }).map((_, i) => (
+                <div className="q-tira cargando" key={`sube-${i}`} aria-label="Subiendo" />
+              ))}
             </div>
           )}
-        </div>
-      )}
 
-      {job.perUnit && (
-        <div className="q-qty">
-          <label htmlFor="q-n">{job.perUnit.label}</label>
-          <div>
-            <button type="button" onClick={() => setCantidad((n) => Math.max(1, n - 1))} aria-label="Menos">
-              −
-            </button>
-            <output id="q-n">{cantidad}</output>
-            <button
-              type="button"
-              onClick={() => setCantidad((n) => Math.min(job.perUnit!.max, n + 1))}
-              aria-label="Más"
-            >
-              +
-            </button>
+          <p className="q-estado" aria-live="polite">
+            {fase === "subiendo" && (subiendo > 1 ? `Subiendo ${subiendo} fotos…` : "Subiendo…")}
+            {fase === "leyendo" &&
+              (fotos.length > 1 ? `Mirando las ${fotos.length} fotos juntas…` : "Mirando la foto…")}
+            {fase === "sinalmacen" && "No hay dónde guardarlas: falta configurar el almacén."}
+            {fase === "error" && (
+              <>
+                No se pudo leer{motivo ? ` (${motivo})` : ""}.{" "}
+                {fotos.length > 0 && "Las fotos quedaron guardadas igual."}
+              </>
+            )}
+            {fase === "lista" && !lectura && fotos.length > 0 && "Guardadas, sin leer."}
+          </p>
+
+          <div className="q-foto-btns">
+            {fotos.length < MAX_FOTOS && fase !== "subiendo" && (
+              <button type="button" className="q-foto-add" onClick={() => fileInput.current?.click()}>
+                {fotos.length === 0 ? "Agregar fotos del trabajo" : "Agregar otra"}
+                {fotos.length === 0 && <small>Sacalas ahora o elegí las que te mandó el cliente</small>}
+              </button>
+            )}
+            {fotos.length > 0 && fase !== "leyendo" && fase !== "subiendo" && (
+              <button type="button" onClick={() => void leer(fotos.map((f) => f.path))}>
+                {lectura ? "Leer de nuevo" : fotos.length > 1 ? "Leer las fotos" : "Leer la foto"}
+              </button>
+            )}
           </div>
         </div>
-      )}
 
-      {[...job.choices, ...GLOBALES].filter((c) => grupoVisible(c, sel)).map((c) => (
-        <fieldset className="q-group" key={`${job.id}-${c.id}`}>
-          <legend>{c.label}</legend>
-          <div className="q-opts">
-            {c.options.map((o) => (
+        {lectura && (
+          <div className="q-lectura">
+            {lectura.resumen && <p className="q-resumen">{lectura.resumen}</p>}
+
+            {lectura.alertas.length > 0 && (
+              <ul className="q-ojo">
+                {lectura.alertas.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            )}
+
+            {lectura.preguntar.length > 0 && (
+              <div className="q-preguntar">
+                <h3>Preguntale al cliente</h3>
+                <ul>
+                  {lectura.preguntar.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {(pendientes.length > 0 || proponeCantidad) && (
+              <div className="q-sug">
+                <h3>¿Es esto? Tocá para aplicarlo</h3>
+                <div className="q-sug-btns">
+                  {proponeCantidad && (
+                    <button type="button" onClick={() => setCantidad(lectura.piezas!)}>
+                      {lectura.piezas} {job.perUnit?.unidad ?? "piezas"}
+                    </button>
+                  )}
+                  {pendientes.map((s) => (
+                      <button
+                        key={`${s.choice}-${s.option}`}
+                        type="button"
+                        onClick={() => {
+                          const c = job.choices.find((x) => x.id === s.choice);
+                          set(s.choice, s.option, Boolean(c?.multiple));
+                        }}
+                      >
+                        {etiqueta(s.choice, s.option)}
+                      </button>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {job.perUnit && (
+          <div className="q-qty">
+            <label htmlFor="q-n">{job.perUnit.label}</label>
+            <div>
+              <button type="button" onClick={() => setCantidad((n) => Math.max(1, n - 1))} aria-label="Menos">
+                −
+              </button>
+              <output id="q-n">{cantidad}</output>
               <button
-                key={o.id}
                 type="button"
-                className={marcado(c.id, o.id) ? "on" : ""}
-                aria-pressed={marcado(c.id, o.id)}
-                onClick={() => set(c.id, o.id, Boolean(c.multiple))}
+                onClick={() => setCantidad((n) => Math.min(job.perUnit!.max, n + 1))}
+                aria-label="Más"
               >
-                {o.label}
-                {o.delta ? <i>+${o.delta}</i> : null}
-                {o.mult && o.mult !== 1 ? <i>×{o.mult}</i> : null}
+                +
+              </button>
+            </div>
+          </div>
+        )}
+
+        {[...job.choices, ...GLOBALES].filter((c) => grupoVisible(c, sel)).map((c) => (
+          <fieldset className="q-group" key={`${job.id}-${c.id}`}>
+            <legend>{c.label}</legend>
+            <div className="q-opts">
+              {c.options.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  className={marcado(c.id, o.id) ? "on" : ""}
+                  aria-pressed={marcado(c.id, o.id)}
+                  onClick={() => set(c.id, o.id, Boolean(c.multiple))}
+                >
+                  {o.label}
+                  {o.delta ? <i>+${o.delta}</i> : null}
+                  {o.mult && o.mult !== 1 ? <i>×{o.mult}</i> : null}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+
+        {r.avisos.length > 0 && (
+          <ul className="q-warn">
+            {r.avisos.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        )}
+
+        {/* En un trabajo que no hay que tomar no se muestra precio. Un número en
+            pantalla termina mandándose igual, por más avisos que haya al lado. */}
+        <div className="q-total" hidden={r.bloqueado}>
+          <h3>Cómo se arma</h3>
+          <ul className="q-break">
+            <li>
+              <span>
+                Base{r.cantidad > 1 ? ` · ${r.cantidad} ${job.perUnit?.unidad ?? "piezas"}` : ""}
+              </span>
+              <b>${r.base}</b>
+            </li>
+            {r.lineas.map((l) => (
+              <li key={l.label}>
+                <span>{l.label}</span>
+                <b>+${l.delta}</b>
+              </li>
+            ))}
+            {r.multiplicador && (
+              <li>
+                <span>{r.multiplicador.label}</span>
+                <b>×{r.multiplicador.mult}</b>
+              </li>
+            )}
+            {r.tocoMinimo && (
+              <li className="q-min">
+                <span>Mínimo de salida</span>
+                <b>${r.total}</b>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        <div className="q-msg">
+          <div className="q-langs">
+            {LANGS.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                className={l.id === lang ? "on" : ""}
+                onClick={() => setLang(l.id)}
+              >
+                {l.label}
               </button>
             ))}
           </div>
-        </fieldset>
-      ))}
+          <textarea readOnly value={texto} rows={9} aria-label="Mensaje para el cliente" />
+        </div>
 
-      {r.avisos.length > 0 && (
-        <ul className="q-warn">
-          {r.avisos.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
+        <div className="q-save">
+          <button type="button" onClick={guardar} disabled={guardando || guardado === "si"}>
+            {guardado === "si" ? "Guardada" : guardando ? "Guardando…" : "Guardar cotización"}
+          </button>
+          {guardado === "error" && <span className="bad">No se pudo guardar. Revisá el código.</span>}
+          {guardado === "si" && <span className="ok">Queda para fijar precios reales más adelante.</span>}
+        </div>
+
+        {/* Barra fija: el precio y el copiar siguen a mano aunque estés arriba
+            de todo eligiendo opciones. Es la pantalla que se usa parado en la
+            puerta de un cliente, no sentado. */}
+        <div className={`q-bar${r.bloqueado ? " blocked" : ""}`}>
+          <strong>{r.bloqueado ? "Este no lo tomes" : `$${r.total}`}</strong>
+          <button type="button" onClick={copiar}>
+            {copiado ? "Copiado" : r.bloqueado ? "Copiar respuesta" : "Copiar mensaje"}
+          </button>
+        </div>
+        </>
       )}
 
-      {/* En un trabajo que no hay que tomar no se muestra precio. Un número en
-          pantalla termina mandándose igual, por más avisos que haya al lado. */}
-      <div className="q-total" hidden={r.bloqueado}>
-        <h3>Cómo se arma</h3>
-        <ul className="q-break">
-          <li>
-            <span>
-              Base{r.cantidad > 1 ? ` · ${r.cantidad} ${job.perUnit?.unidad ?? "piezas"}` : ""}
-            </span>
-            <b>${r.base}</b>
-          </li>
-          {r.lineas.map((l) => (
-            <li key={l.label}>
-              <span>{l.label}</span>
-              <b>+${l.delta}</b>
-            </li>
-          ))}
-          {r.multiplicador && (
-            <li>
-              <span>{r.multiplicador.label}</span>
-              <b>×{r.multiplicador.mult}</b>
-            </li>
-          )}
-          {r.tocoMinimo && (
-            <li className="q-min">
-              <span>Mínimo de salida</span>
-              <b>${r.total}</b>
-            </li>
-          )}
-        </ul>
-      </div>
-
-      <div className="q-msg">
-        <div className="q-langs">
-          {LANGS.map((l) => (
-            <button
-              key={l.id}
-              type="button"
-              className={l.id === lang ? "on" : ""}
-              onClick={() => setLang(l.id)}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
-        <textarea readOnly value={texto} rows={9} aria-label="Mensaje para el cliente" />
-      </div>
-
-      <div className="q-save">
-        <button type="button" onClick={guardar} disabled={guardando || guardado === "si"}>
-          {guardado === "si" ? "Guardada" : guardando ? "Guardando…" : "Guardar cotización"}
-        </button>
-        {guardado === "error" && <span className="bad">No se pudo guardar. Revisá el código.</span>}
-        {guardado === "si" && <span className="ok">Queda para fijar precios reales más adelante.</span>}
-      </div>
-
-      {/* Barra fija: el precio y el copiar siguen a mano aunque estés arriba
-          de todo eligiendo opciones. Es la pantalla que se usa parado en la
-          puerta de un cliente, no sentado. */}
-      <div className={`q-bar${r.bloqueado ? " blocked" : ""}`}>
-        <strong>{r.bloqueado ? "Este no lo tomes" : `$${r.total}`}</strong>
-        <button type="button" onClick={copiar}>
-          {copiado ? "Copiado" : r.bloqueado ? "Copiar respuesta" : "Copiar mensaje"}
-        </button>
-      </div>
     </div>
   );
 }

@@ -735,3 +735,260 @@
     animation: none;
   }
 }
+
+/* ---- las dos mitades ----
+   Poner el precio, y despues enterarse de si servia. Sin la segunda, la
+   primera nunca aprende: por eso la pestaña esta al mismo nivel, no
+   escondida en un menu. */
+.q-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--q-linea);
+  margin-top: -0.6rem;
+}
+.q-tabs button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--sh-muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.75rem 0.3rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  min-height: 46px;
+}
+.q-tabs button.on {
+  color: var(--sh-ink);
+  border-bottom-color: var(--sh-hero);
+}
+
+/* ---- resultados ---- */
+.q-res {
+  display: grid;
+  gap: 1.5rem;
+}
+.q-vacio {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--sh-muted);
+  background: #fff;
+  border: 1px dashed #c9c0b5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* Las tres cifras que dicen si el modelo sirve. */
+.q-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--sh-ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.q-cifras > div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0.6rem;
+  text-align: center;
+  border-right: 1px solid #262b33;
+}
+.q-cifras > div:last-child {
+  border-right: 0;
+}
+.q-cifras strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* Cobrar por debajo de lo cotizado es la señal de que el modelo esta alto. */
+.q-cifras strong.bajo {
+  color: #ffb08a;
+}
+.q-cifras span {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8d949e;
+  line-height: 1.3;
+}
+
+.q-grupo {
+  display: grid;
+  gap: 0.6rem;
+}
+.q-grupo h2 {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--sh-muted);
+}
+.q-filas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.q-filas > li {
+  background: #fff;
+  border: 1px solid var(--q-linea);
+  border-radius: 8px;
+  padding: 0.85rem 0.9rem;
+  display: grid;
+  gap: 0.7rem;
+  box-shadow: var(--q-sombra);
+}
+.q-filas.cerradas > li {
+  padding: 0.7rem 0.9rem;
+  box-shadow: none;
+  background: transparent;
+}
+.q-fila-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.q-fila-job {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.q-fila-meta {
+  font-size: 0.82rem;
+  color: var(--sh-muted);
+  margin-top: 0.12rem;
+}
+.q-fila-meta i {
+  font-style: normal;
+  font-weight: 700;
+}
+.q-fila-meta i.si {
+  color: var(--sh-ok);
+}
+.q-fila-meta i.no {
+  color: #a32d00;
+}
+.q-fila-meta i.quizas {
+  color: var(--sh-muted);
+}
+.q-fila-top > b {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.q-fila-top > b s {
+  color: #b3aca3;
+  font-weight: 600;
+  margin-right: 0.3rem;
+}
+.q-fila-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #55504a;
+  border-left: 3px solid var(--q-linea);
+  padding-left: 0.7rem;
+}
+
+.q-marcar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.q-marcar button {
+  flex: 1 1 7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--q-linea);
+  background: #fff;
+  color: var(--sh-ink);
+  padding: 0.5rem 0.7rem;
+}
+.q-marcar button.si:hover {
+  background: var(--sh-ok);
+  border-color: var(--sh-ok);
+  color: #fff;
+}
+.q-marcar button.no:hover {
+  background: #a32d00;
+  border-color: #a32d00;
+  color: #fff;
+}
+.q-marcar button.quizas:hover {
+  border-color: #c9c0b5;
+}
+.q-marcar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* El precio final: el dato que de verdad calibra el modelo. */
+.q-final {
+  display: grid;
+  gap: 0.4rem;
+}
+.q-final label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--sh-hero-ink);
+}
+.q-final > div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.q-final > div > span {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #c8c0b6;
+}
+.q-final input {
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  background: #fff;
+  color: var(--sh-ink);
+  border: 2px solid var(--sh-hero);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+.q-final button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--sh-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  min-height: 48px;
+}
+.q-final small {
+  font-size: 0.8rem;
+  color: var(--sh-muted);
+}
