@@ -66,6 +66,13 @@ export type Choice = {
 export type Job = {
   id: string;
   label: string;
+  /**
+   * El nombre en la grilla de trabajos.
+   *
+   * `label` es la frase completa; en un boton de telefono una frase se parte
+   * en tres renglones y la grilla se deforma. Acá va la palabra sola.
+   */
+  corto: string;
   /** Cómo se nombra el trabajo en el mensaje al cliente. */
   name: Record<Lang, string>;
   base: number;
@@ -122,6 +129,7 @@ export const JOBS: Job[] = [
   {
     id: "tv",
     label: "Colgar TV",
+    corto: "TV",
     name: { en: "TV mounted on the wall", es: "TV montado en la pared", ru: "Установка телевизора" },
     base: 150,
     choices: [
@@ -159,6 +167,7 @@ export const JOBS: Job[] = [
   {
     id: "pared",
     label: "Parchar y pintar pared",
+    corto: "Pared",
     name: { en: "Drywall patched and painted", es: "Pared parchada y pintada", ru: "Заделка и покраска стены" },
     base: 120,
     perUnit: { label: "Cantidad de parches", unidad: "parches", max: 8 },
@@ -195,6 +204,7 @@ export const JOBS: Job[] = [
   {
     id: "puerta",
     label: "Arreglar puerta",
+    corto: "Puerta",
     name: { en: "Door repair", es: "Arreglo de la puerta", ru: "Ремонт двери" },
     base: 90,
     choices: [
@@ -234,6 +244,7 @@ export const JOBS: Job[] = [
   {
     id: "muebles",
     label: "Armar muebles",
+    corto: "Muebles",
     name: { en: "Furniture assembled", es: "Muebles armados", ru: "Сборка мебели" },
     base: 120,
     perUnit: { label: "Cantidad de muebles", unidad: "muebles", max: 10 },
@@ -261,6 +272,7 @@ export const JOBS: Job[] = [
   {
     id: "colgar",
     label: "Colgar estantes, cortinas, espejos",
+    corto: "Colgar",
     name: { en: "Shelves, curtains and mirrors hung", es: "Estantes, cortinas y espejos colgados", ru: "Полки, карнизы и зеркала" },
     base: 100,
     perUnit: { label: "Cuántas piezas", unidad: "piezas", max: 12 },
@@ -280,6 +292,7 @@ export const JOBS: Job[] = [
   {
     id: "focos",
     label: "Cambiar focos y luces",
+    corto: "Luces",
     name: { en: "Light bulbs replaced", es: "Focos cambiados", ru: "Замена лампочек" },
     base: 70,
     perUnit: { label: "Cuántas luces", unidad: "luces", max: 20 },
@@ -323,6 +336,7 @@ export const JOBS: Job[] = [
   {
     id: "otro",
     label: "Otro trabajo",
+    corto: "Otro",
     name: { en: "The work we talked about", es: "El trabajo que hablamos", ru: "Работа, о которой говорили" },
     base: 120,
     libre: true,
@@ -386,6 +400,7 @@ export const JOBS: Job[] = [
   {
     id: "plomeria",
     label: "Plomería menor",
+    corto: "Plomería",
     name: { en: "Minor plumbing repair", es: "Arreglo de plomería", ru: "Мелкий сантехнический ремонт" },
     base: 110,
     choices: [

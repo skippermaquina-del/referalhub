@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { Mark } from "@/components/superhman/HomePage";
 import { MAX_FOTOS } from "@/lib/quote-photo-limits";
 import {
   GLOBALES,
@@ -317,8 +318,12 @@ export function QuoteTool() {
           if (code.trim()) setEntrado(true);
         }}
       >
+        <Mark className="q-mark" />
+        <span className="q-brand">
+          SUPER<i>H</i>MAN
+        </span>
         <h1>Cotizador</h1>
-        <p>Herramienta interna de SuperHman.</p>
+        <p>Herramienta interna.</p>
         <input
           type="password"
           value={code}
@@ -335,8 +340,11 @@ export function QuoteTool() {
   return (
     <div className="q">
       <header className="q-top">
+        <Mark className="q-mark" />
+        <span className="q-brand">
+          SUPER<i>H</i>MAN
+        </span>
         <h1>Cotizador</h1>
-        <span>SuperHman</span>
       </header>
 
       <div className="q-jobs">
@@ -347,10 +355,12 @@ export function QuoteTool() {
             className={j.id === jobId ? "on" : ""}
             onClick={() => elegirJob(j.id)}
           >
-            {j.label}
+            {j.corto}
           </button>
         ))}
       </div>
+
+      <p className="q-elegido">{job.label}</p>
 
       {/* Un trabajo que el catálogo no tiene. El precio lo pone Andy; lo que
           el cotizador sí sabe son los recargos globales, que son los que uno
@@ -564,13 +574,18 @@ export function QuoteTool() {
         </fieldset>
       ))}
 
+      {r.avisos.length > 0 && (
+        <ul className="q-warn">
+          {r.avisos.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      )}
+
       {/* En un trabajo que no hay que tomar no se muestra precio. Un número en
           pantalla termina mandándose igual, por más avisos que haya al lado. */}
       <div className="q-total" hidden={r.bloqueado}>
-        <div className="q-amount">
-          <span>Precio</span>
-          <strong>${r.total}</strong>
-        </div>
+        <h3>Cómo se arma</h3>
         <ul className="q-break">
           <li>
             <span>
@@ -598,14 +613,6 @@ export function QuoteTool() {
           )}
         </ul>
       </div>
-
-      {r.avisos.length > 0 && (
-        <ul className="q-warn">
-          {r.avisos.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
-      )}
 
       <div className="q-msg">
         <div className="q-langs">
