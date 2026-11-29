@@ -28,6 +28,24 @@ export type Option = {
   /** Aviso para Andy. No frena nada; se muestra en rojo. */
   warn?: string;
   /**
+   * La frase que va al mensaje del cliente, si esta opcion lo amerita.
+   *
+   * Es otra cosa que `warn`. El aviso es para Andy ("avisalo por escrito");
+   * esto ES el aviso escrito. Tenerlos separados evita el agujero que tenia
+   * la herramienta: te decia que dijeras algo y despues no lo escribia, asi
+   * que habia que tipearlo a mano en cada cotizacion.
+   */
+  cliente?: Record<Lang, string>;
+  /**
+   * Reemplaza el nombre del trabajo en el mensaje.
+   *
+   * Un parche en el techo salia como "Pared parchada y pintada", y habia que
+   * corregirlo a mano todas las veces.
+   */
+  nombra?: Record<Lang, string>;
+  /** Como cierra el mensaje. Lo trae la urgencia elegida. */
+  cierre?: Record<Lang, string>;
+  /**
    * Trabajo que no hay que tomar: con licencia ajena o con un riesgo que
    * primero hay que descartar. A diferencia de `warn`, esto sí frena: el
    * cotizador no deja copiar un mensaje con precio para el cliente.
@@ -148,7 +166,17 @@ export const JOBS: Job[] = [
         label: "Soporte",
         options: [
           { id: "tiene", label: "El cliente lo tiene", delta: 0 },
-          { id: "compro", label: "Lo compro yo", delta: 0, warn: "El soporte lo paga el cliente aparte, con recibo. No lo incluyas en el precio." },
+          {
+            id: "compro",
+            label: "Lo compro yo",
+            delta: 0,
+            warn: "El soporte lo paga el cliente aparte, con recibo. No lo incluyas en el precio.",
+            cliente: {
+              es: "El soporte lo compro yo y te paso el recibo: va aparte de este precio.",
+              en: "I will buy the mount and give you the receipt — that is separate from this price.",
+              ru: "Кронштейн куплю я и отдам вам чек — он оплачивается отдельно от этой цены.",
+            },
+          },
         ],
       },
       {
@@ -166,19 +194,49 @@ export const JOBS: Job[] = [
   },
   {
     id: "pared",
-    label: "Parchar y pintar pared",
+    label: "Parchar y pintar pared o techo",
     corto: "Pared",
     name: { en: "Drywall patched and painted", es: "Pared parchada y pintada", ru: "Заделка и покраска стены" },
     base: 120,
     perUnit: { label: "Cantidad de parches", unidad: "parches", max: 8 },
     choices: [
       {
+        id: "donde",
+        label: "Dónde",
+        options: [
+          { id: "muro", fromPhoto: true, label: "Pared", delta: 0 },
+          {
+            id: "techo",
+            fromPhoto: true,
+            label: "Techo",
+            delta: 35,
+            warn: "En el techo todo lleva más: masillás con los brazos arriba, la masilla se cae y hay que lijar parado en la escalera. No lo cotices como una pared.",
+            nombra: { en: "Ceiling patched and painted", es: "Techo parchado y pintado", ru: "Заделка и покраска потолка" },
+            cliente: {
+              es: "Es en el techo, así que necesita una mano más de masilla y más tiempo de secado que una pared.",
+              en: "It is on the ceiling, so it needs an extra coat of compound and longer drying time than a wall.",
+              ru: "Это на потолке, поэтому нужен дополнительный слой шпаклёвки и больше времени на высыхание, чем на стене.",
+            },
+          },
+        ],
+      },
+      {
         id: "tamano",
         label: "Tamaño del agujero",
         options: [
           { id: "s", fromPhoto: true, label: "Chico, hasta 15 cm", delta: 0 },
           { id: "m", fromPhoto: true, label: "Mediano, hasta 40 cm", delta: 35 },
-          { id: "l", fromPhoto: true, label: "Grande, necesita refuerzo atrás", delta: 80 },
+          {
+            id: "l",
+            fromPhoto: true,
+            label: "Grande, necesita refuerzo atrás",
+            delta: 80,
+            cliente: {
+              es: "El agujero es grande, así que lleva un refuerzo de madera por detrás antes del parche. Eso es lo que hace que no se vuelva a hundir.",
+              en: "The hole is big, so it gets a wood backer behind the patch first. That is what keeps it from sinking again later.",
+              ru: "Отверстие большое, поэтому сзади ставится деревянная подложка. Именно это не даёт заплатке просесть снова.",
+            },
+          },
         ],
       },
       {
@@ -186,7 +244,17 @@ export const JOBS: Job[] = [
         label: "Pintura",
         options: [
           { id: "tiene", label: "El cliente tiene la pintura", delta: 0 },
-          { id: "match", label: "Hay que igualar el color", delta: 40, warn: "Igualar color nunca sale perfecto. Avisalo antes, por escrito." },
+          {
+            id: "match",
+            label: "Hay que igualar el color",
+            delta: 40,
+            warn: "Igualar color nunca sale perfecto. Avisalo antes, por escrito.",
+            cliente: {
+              es: "Voy a igualar el color lo más cerca que se pueda, pero te lo digo de entrada: una pintura vieja cambia de tono con el sol y el parche puede quedar apenas distinto con cierta luz. Si querés que no se note nada, hay que repintar toda la superficie, no solo el parche.",
+              en: "I will match the color as closely as I can, but I want to say up front: old paint shifts tone with sunlight, so the patch can read slightly different in some light. If you want it invisible, the whole surface has to be repainted, not just the patch.",
+              ru: "Подберу цвет максимально близко, но скажу сразу: старая краска выгорает, и заплатка может чуть отличаться при некотором освещении. Если нужно совсем незаметно — перекрашивать всю поверхность, а не только заплатку.",
+            },
+          },
           { id: "pared", label: "Pintar la pared entera", delta: 110 },
         ],
       },
@@ -216,7 +284,18 @@ export const JOBS: Job[] = [
           { id: "herrajes", label: "Cambiar picaporte o cerradura", delta: 35 },
           { id: "recolgar", label: "Descolgar y volver a colgar", delta: 60 },
           { id: "marco", fromPhoto: true, label: "El marco está fuera de escuadra", delta: 95, warn: "Marco torcido puede ser asentamiento de la casa. Mirá bien antes de prometer que cierra." },
-          { id: "agujero", fromPhoto: true, label: "Agujero o golpe en la hoja", delta: 85, warn: "Va a quedar visible con luz rasante: decilo POR ESCRITO antes de empezar. Y lleva dos visitas, porque la espuma y la masilla tienen que secar." },
+          {
+            id: "agujero",
+            fromPhoto: true,
+            label: "Agujero o golpe en la hoja",
+            delta: 85,
+            warn: "Va a quedar visible con luz rasante: decilo POR ESCRITO antes de empezar. Y lleva dos visitas, porque la espuma y la masilla tienen que secar.",
+            cliente: {
+              es: "Dos cosas antes de empezar: el arreglo se va a notar un poco si la luz le pega de costado, y necesita dos visitas porque el relleno y la masilla tienen que secar. Si preferís que quede como nueva, cambiar la hoja sale parecido y queda perfecta.",
+              en: "Two things up front: the repair will show a little in raking light, and it needs two visits because the filler and compound have to dry. If you want it like new, replacing the door slab costs about the same and comes out perfect.",
+              ru: "Два момента: ремонт будет немного заметен при боковом свете, и нужны два визита — наполнителю и шпаклёвке надо высохнуть. Если хотите как новую, замена полотна стоит примерно столько же и выглядит идеально.",
+            },
+          },
           { id: "cambiarhoja", label: "Cambiar la hoja entera", delta: 150, warn: "Medí alto, ancho y espesor, y de qué lado abre. Fijate si la hoja nueva viene con los huecos del picaporte y las bisagras hechos: si no, es otra hora de trabajo." },
         ],
       },
@@ -442,7 +521,18 @@ export const JOBS: Job[] = [
         label: "Cómo está",
         options: [
           { id: "sano", fromPhoto: true, label: "Se ve sano", delta: 0 },
-          { id: "oxido", fromPhoto: true, label: "Hay óxido o verdín en las bases", delta: 35, warn: "Las tuercas oxidadas se parten. Llevá repuestos y avisale al cliente ANTES de empezar que puede aparecer más trabajo." },
+          {
+            id: "oxido",
+            fromPhoto: true,
+            label: "Hay óxido o verdín en las bases",
+            delta: 35,
+            warn: "Las tuercas oxidadas se parten. Llevá repuestos y avisale al cliente ANTES de empezar que puede aparecer más trabajo.",
+            cliente: {
+              es: "Veo óxido en las bases. Voy a ir con cuidado, pero una tuerca oxidada a veces se parte al aflojarla. Si pasa, paro y te aviso antes de seguir — no te cobro nada extra sin hablarlo.",
+              en: "I can see corrosion at the base. I will work carefully, but a rusted nut sometimes snaps when loosened. If that happens I stop and tell you before going on — nothing extra gets charged without talking first.",
+              ru: "Вижу ржавчину у основания. Буду работать аккуратно, но ржавая гайка иногда ломается при откручивании. Если так случится, остановлюсь и сообщу вам — ничего дополнительного без согласования.",
+            },
+          },
           { id: "viejo", fromPhoto: true, label: "Instalación vieja, todo duro", delta: 45, warn: "Instalación vieja: una llave de paso que no cerró en 20 años puede no cerrar hoy. Si gotea, parás y llamás al plomero." },
         ],
       },
@@ -476,8 +566,26 @@ export const GLOBALES: Choice[] = [
     label: "Urgencia",
     options: [
       { id: "normal", label: "Esta semana", mult: 1 },
-      { id: "rapido", label: "En 48 horas", mult: 1.15 },
-      { id: "hoy", label: "Hoy o mañana", mult: 1.3 },
+      {
+        id: "rapido",
+        label: "En 48 horas",
+        mult: 1.15,
+        cierre: {
+          es: "Puedo estar ahí dentro de las próximas 48 horas. ¿Te confirmo?",
+          en: "I can be there within the next 48 hours. Shall I confirm?",
+          ru: "Могу приехать в течение 48 часов. Подтверждаю?",
+        },
+      },
+      {
+        id: "hoy",
+        label: "Hoy o mañana",
+        mult: 1.3,
+        cierre: {
+          es: "Puedo pasar hoy o mañana. Decime a qué hora te sirve y lo agendo.",
+          en: "I can come today or tomorrow. Tell me what time works and I will book it.",
+          ru: "Могу приехать сегодня или завтра. Скажите, во сколько удобно, и я запишу.",
+        },
+      },
     ],
   },
 ];
@@ -495,6 +603,8 @@ export type Resultado = {
   tocoMinimo: boolean;
   /** True si alguna opción elegida es trabajo que no hay que tomar. */
   bloqueado: boolean;
+  /** Las opciones elegidas, para que el mensaje al cliente pueda leerlas. */
+  elegidas: Option[];
 };
 
 /** ¿Este grupo viene al caso con lo que hay elegido? */
@@ -568,6 +678,7 @@ export function cotizar(job: Job, sel: Seleccion, cantidad = 1, base?: number): 
     avisos: elegidas.map((o) => o.warn).filter((w): w is string => Boolean(w)),
     tocoMinimo: redondeado < MINIMO,
     bloqueado: elegidas.some((o) => o.block),
+    elegidas,
   };
 }
 
@@ -597,16 +708,53 @@ export function mensajeNoTomo(lang: Lang): string {
  */
 export function mensaje(job: Job, r: Resultado, lang: Lang, propio?: string): string {
   if (r.bloqueado) return mensajeNoTomo(lang);
-  const nombre = job.libre && propio?.trim() ? propio.trim() : job.name[lang];
+
+  const t = {
+    es: {
+      hola: "Hola, te paso el precio.",
+      incluye: "Incluye el trabajo y los materiales chicos.",
+      foto: "Si al llegar el trabajo resulta más grande de lo que se ve en la foto, te aviso y lo hablamos antes de empezar — no te lo cobro sin avisarte.",
+      cierre: "¿Te viene bien que pase esta semana?",
+    },
+    en: {
+      hola: "Hi, here's the price.",
+      incluye: "That covers the work and small materials.",
+      foto: "If it turns out bigger than the photo showed, I'll tell you and we agree on it before I start — I never add to the bill without asking first.",
+      cierre: "Does this week work for you?",
+    },
+    ru: {
+      hola: "Здравствуйте! Вот цена.",
+      incluye: "Включая работу и мелкие материалы.",
+      foto: "Если на месте окажется больше работы, чем видно на фото, я сначала скажу вам и мы обсудим — ничего не делаю без согласования.",
+      cierre: "Подойдёт, если приеду на этой неделе?",
+    },
+  }[lang];
+
+  // El nombre lo puede cambiar una opcion: un parche en el techo no es una
+  // pared, y corregirlo a mano cada vez es justo lo que no tiene que pasar.
+  const renombra = r.elegidas.find((o) => o.nombra)?.nombra;
+  const nombre = job.libre && propio?.trim() ? propio.trim() : (renombra ?? job.name)[lang];
   const q = r.cantidad > 1 ? `${r.cantidad}× ` : "";
-  if (lang === "es") {
-    return `Hola, te paso el precio.\n\n${q}${nombre}: $${r.total}\n\nIncluye el trabajo y los materiales chicos. Si al llegar el trabajo resulta más grande de lo que se ve en la foto, te aviso y lo hablamos antes de empezar — no te lo cobro sin avisarte.\n\n¿Te viene bien que pase esta semana?`;
-  }
-  if (lang === "ru") {
-    return `Здравствуйте! Вот цена.\n\n${q}${nombre}: $${r.total}\n\nВключая работу и мелкие материалы. Если на месте окажется больше работы, чем видно на фото, я сначала скажу вам и мы обсудим — ничего не делаю без согласования.\n\nПодойдёт, если приеду на этой неделе?`;
-  }
-  return `Hi, here's the price.\n\n${q}${nombre}: $${r.total}\n\nThat covers the work and small materials. If it turns out bigger than the photo showed, I'll tell you and we agree on it before I start — I never add to the bill without asking first.\n\nDoes this week work for you?`;
+
+  // Lo que hay que decirle al cliente por las opciones elegidas. Esto ES el
+  // "avisalo por escrito" de los avisos, ya escrito.
+  const avisos = r.elegidas
+    .map((o) => o.cliente?.[lang])
+    .filter((x): x is string => Boolean(x))
+    .map((x) => `· ${x}`);
+
+  const cierre = r.elegidas.find((o) => o.cierre)?.cierre?.[lang] ?? t.cierre;
+
+  return [
+    t.hola,
+    `${q}${nombre}: $${r.total}`,
+    t.incluye,
+    ...(avisos.length ? [avisos.join("\n")] : []),
+    t.foto,
+    cierre,
+  ].join("\n\n");
 }
+
 
 /**
  * ¿Puede la IA sugerir esta opción mirando una foto?
