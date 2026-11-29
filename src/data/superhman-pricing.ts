@@ -76,6 +76,16 @@ export type Job = {
    * `unidad` es el sustantivo suelto, para cuando hay que decir "3 parches".
    */
   perUnit?: { label: string; unidad: string; max: number };
+  /**
+   * Trabajo que lo describe y lo cotiza Andy.
+   *
+   * Son siete trabajos contra los cincuenta que aparecen en la calle: un
+   * deck, un porton, un buzon, una mosquitera. Para esos, el precio no lo
+   * puede saber el modelo, pero los recargos globales si: la zona, el acceso
+   * y la urgencia valen igual sea cual sea el trabajo, y son justo los que
+   * uno se olvida cuando tira un numero de memoria.
+   */
+  libre?: true;
   choices: Choice[];
 };
 
@@ -279,6 +289,7 @@ export const JOBS: Job[] = [
         label: "Qué hay que hacer",
         options: [
           { id: "bombilla", fromPhoto: true, label: "Solo cambiar la bombilla", delta: 0 },
+          { id: "enchufe", label: "Lámpara de pie o de mesa (se enchufa)", delta: 0, warn: "Esto no toca el cableado de la casa, así que no es trabajo con licencia. Si el cable o la ficha están dañados, no la arregles: que la cambie." },
           { id: "bombillas", label: "Bombillas que compro yo", delta: 20, warn: "Las bombillas las paga el cliente aparte, con recibo. Sacale foto al zócalo antes de ir a comprarlas." },
           {
             id: "artefacto",
@@ -286,7 +297,7 @@ export const JOBS: Job[] = [
             block: true,
             label: "Cambiar o colgar el artefacto de luz",
             delta: 0,
-            warn: "NO. Cambiar un artefacto es contratación eléctrica (Cap. 489, Parte II) y la exención de trabajo menor NO la cubre: ahí no hay monto chico que te salve. Pasale un electricista.",
+            warn: "NO. La ley electrica regula el cableado de la ESTRUCTURA, no los aparatos. Por eso el que cambia el motor de un lavarropas no precisa licencia: trabaja adentro de una maquina enchufada. Descolgar un artefacto de la caja del techo y empalmar con el cable de la casa es lo otro. Pasale un electricista.",
           },
           {
             id: "falta",
@@ -294,7 +305,7 @@ export const JOBS: Job[] = [
             block: true,
             label: "Falta un artefacto entero (base vacía)",
             delta: 0,
-            warn: "NO. Colgar el artefacto que falta es trabajo eléctrico, igual que cambiarlo. Pasale un electricista.",
+            warn: "NO. Colgarlo es empalmar con el cable de la casa, igual que cambiarlo. La ley electrica regula el cableado de la ESTRUCTURA, no los aparatos. Por eso el que cambia el motor de un lavarropas no precisa licencia: trabaja adentro de una maquina enchufada. Descolgar un artefacto de la caja del techo y empalmar con el cable de la casa es lo otro.",
           },
         ],
       },
@@ -305,6 +316,69 @@ export const JOBS: Job[] = [
           { id: "normal", fromPhoto: true, label: "Se llega con escalera chica", delta: 0 },
           { id: "alto", fromPhoto: true, label: "Techo alto o escalera grande", delta: 40, warn: "Techo alto con escalera grande: no vayas solo si tenés que estirarte." },
           { id: "colgante", fromPhoto: true, label: "Colgante sobre barra o mesada", delta: 25, warn: "Arriba de una mesada de piedra, tapala. Un foco que cae la pica." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "otro",
+    label: "Otro trabajo",
+    name: { en: "The work we talked about", es: "El trabajo que hablamos", ru: "Работа, о которой говорили" },
+    base: 120,
+    libre: true,
+    choices: [
+      {
+        id: "cuidado",
+        label: "Antes de tomarlo, ¿algo de esto?",
+        multiple: true,
+        options: [
+          {
+            id: "electrico",
+            block: true,
+            label: "Toca cables, un artefacto o el tablero",
+            delta: 0,
+            warn: "NO, si es el cableado de la casa. La ley electrica regula el cableado de la ESTRUCTURA, no los aparatos. Por eso el que cambia el motor de un lavarropas no precisa licencia: trabaja adentro de una maquina enchufada. Descolgar un artefacto de la caja del techo y empalmar con el cable de la casa es lo otro. Un aparato que se enchufa es otra cosa.",
+          },
+          {
+            id: "plomeria",
+            block: true,
+            label: "Hay que abrir pared o piso, o tocar cañería",
+            delta: 0,
+            warn: "NO. La exención cubre reparaciones menores, no líneas nuevas ni abrir para llegar al caño. Pasale un plomero.",
+          },
+          {
+            id: "permiso",
+            block: true,
+            label: "Necesita permiso de la ciudad",
+            delta: 0,
+            warn: "NO. Lo que lleva permiso necesita licencia aunque salga barato. El monto no cambia nada acá.",
+          },
+          {
+            id: "resortes",
+            block: true,
+            label: "Resortes de portón de garaje",
+            delta: 0,
+            warn: "NO, y esta no es por la licencia: los resortes de torsión guardan muchísima energía y lastiman gente todos los años. Eso lo hace una empresa de portones, con las herramientas que van.",
+          },
+          {
+            id: "estructura",
+            block: true,
+            label: "Techo, A/C, o estructura que sostiene algo",
+            delta: 0,
+            warn: "NO. Techo y A/C son oficios con licencia aparte, y lo estructural lleva permiso. Si el deck apoya en eso, es otro trabajo.",
+          },
+          {
+            id: "altura",
+            label: "Arriba de 2 metros o en escalera grande",
+            delta: 45,
+            warn: "En altura no vayas solo. Y si hay que estirarse desde la escalera, no es la escalera que va.",
+          },
+          {
+            id: "afuera",
+            label: "Es afuera, a la intemperie",
+            delta: 25,
+            warn: "Afuera: materiales para exterior y tornillos galvanizados. Y mirá el pronóstico antes de agendar.",
+          },
         ],
       },
     ],
@@ -431,7 +505,11 @@ function opcionesElegidas(choices: Choice[], sel: Seleccion): Option[] {
   return out;
 }
 
-export function cotizar(job: Job, sel: Seleccion, cantidad = 1): Resultado {
+/**
+ * @param base Para un trabajo `libre`, el precio que puso Andy. Los recargos
+ *   globales y el minimo se aplican igual que en cualquier otro.
+ */
+export function cotizar(job: Job, sel: Seleccion, cantidad = 1, base?: number): Resultado {
   const n = job.perUnit ? Math.max(1, Math.min(cantidad, job.perUnit.max)) : 1;
   const elegidas = [...opcionesElegidas(job.choices, sel), ...opcionesElegidas(GLOBALES, sel)];
 
@@ -442,7 +520,11 @@ export function cotizar(job: Job, sel: Seleccion, cantidad = 1): Resultado {
   /** 1 pieza = 1. 4 piezas = 1 + 3 × 0,6 = 2,8. */
   const factor = 1 + (n - 1) * REPETICION;
 
-  let subtotal = job.base * factor;
+  const propio =
+    job.libre && typeof base === "number" && Number.isFinite(base) && base > 0
+      ? Math.min(Math.trunc(base), 20000)
+      : job.base;
+  let subtotal = propio * factor;
   const lineas: { label: string; delta: number }[] = [];
 
   for (const o of elegidas) {
@@ -464,7 +546,7 @@ export function cotizar(job: Job, sel: Seleccion, cantidad = 1): Resultado {
 
   return {
     total,
-    base: Math.round(job.base * factor),
+    base: Math.round(propio * factor),
     cantidad: n,
     lineas,
     multiplicador: conMult?.mult ? { label: conMult.label, mult: conMult.mult } : null,
@@ -493,9 +575,14 @@ export function mensajeNoTomo(lang: Lang): string {
 }
 
 /** El mensaje que se le manda al cliente. Es el paso 4 del protocolo. */
-export function mensaje(job: Job, r: Resultado, lang: Lang): string {
+/**
+ * @param propio Para un trabajo `libre`, como lo describio Andy. Va tal cual
+ *   en los tres idiomas: el cliente que escribe en ruso igual entiende el
+ *   nombre de su propio trabajo, y traducirlo a ciegas seria peor.
+ */
+export function mensaje(job: Job, r: Resultado, lang: Lang, propio?: string): string {
   if (r.bloqueado) return mensajeNoTomo(lang);
-  const nombre = job.name[lang];
+  const nombre = job.libre && propio?.trim() ? propio.trim() : job.name[lang];
   const q = r.cantidad > 1 ? `${r.cantidad}× ` : "";
   if (lang === "es") {
     return `Hola, te paso el precio.\n\n${q}${nombre}: $${r.total}\n\nIncluye el trabajo y los materiales chicos. Si al llegar el trabajo resulta más grande de lo que se ve en la foto, te aviso y lo hablamos antes de empezar — no te lo cobro sin avisarte.\n\n¿Te viene bien que pase esta semana?`;

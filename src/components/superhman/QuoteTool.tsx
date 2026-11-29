@@ -100,6 +100,9 @@ export function QuoteTool() {
   const [guardado, setGuardado] = useState<"no" | "si" | "error">("no");
 
   const [descripcion, setDescripcion] = useState("");
+  /** Para "Otro trabajo": como lo describe Andy y cuanto cobra. */
+  const [propio, setPropio] = useState("");
+  const [precioPropio, setPrecioPropio] = useState("");
   /** Una foto ya subida: la miniatura local y su ruta en el almacén. */
   const [fotos, setFotos] = useState<{ vista: string; path: string }[]>([]);
   const [subiendo, setSubiendo] = useState(0);
@@ -111,8 +114,12 @@ export function QuoteTool() {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const job = useMemo(() => JOBS.find((j) => j.id === jobId)!, [jobId]);
-  const r = useMemo(() => cotizar(job, sel, cantidad), [job, sel, cantidad]);
-  const texto = useMemo(() => mensaje(job, r, lang), [job, r, lang]);
+  const base = Number(precioPropio);
+  const r = useMemo(
+    () => cotizar(job, sel, cantidad, Number.isFinite(base) ? base : undefined),
+    [job, sel, cantidad, base],
+  );
+  const texto = useMemo(() => mensaje(job, r, lang, propio), [job, r, lang, propio]);
 
   const headers = () => ({ "Content-Type": "application/json", "x-admin-code": code });
 
@@ -287,6 +294,8 @@ export function QuoteTool() {
           options: sel,
           total: r.total,
           description: descripcion,
+          custom_job: job.libre ? propio : null,
+          custom_base: job.libre && base > 0 ? base : null,
           photos: fotos.map((f) => f.path),
           photos_read: lectura,
         }),
@@ -342,6 +351,47 @@ export function QuoteTool() {
           </button>
         ))}
       </div>
+
+      {/* Un trabajo que el catálogo no tiene. El precio lo pone Andy; lo que
+          el cotizador sí sabe son los recargos globales, que son los que uno
+          se olvida cuando tira un número de memoria. */}
+      {job.libre && (
+        <div className="q-libre">
+          <div className="q-desc">
+            <label htmlFor="q-l">¿Qué trabajo es?</label>
+            <input
+              id="q-l"
+              type="text"
+              value={propio}
+              onChange={(e) => {
+                setPropio(e.target.value);
+                setGuardado("no");
+              }}
+              placeholder="Cambiar 3 tablas del deck"
+            />
+          </div>
+          <div className="q-desc">
+            <label htmlFor="q-p">¿Cuánto cobrás?</label>
+            <div className="q-precio">
+              <span>$</span>
+              <input
+                id="q-p"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={5}
+                value={precioPropio}
+                onChange={(e) => {
+                  setPrecioPropio(e.target.value);
+                  setGuardado("no");
+                }}
+                placeholder="200"
+              />
+            </div>
+            <small>Sin el viaje ni la urgencia: esos los agrega el cotizador.</small>
+          </div>
+        </div>
+      )}
 
       {/* Lo que pidió el cliente, con sus palabras. Dentro de seis meses es
           esto, y no las opciones, lo que explica por qué el número fue ese. */}
