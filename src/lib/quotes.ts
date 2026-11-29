@@ -127,7 +127,41 @@ export async function listQuotes(tenant: Tenant): Promise<Response> {
     console.error("[quotes] no se pudo listar:", error.message);
     return Response.json({ error: "db" }, { status: 500 });
   }
-  return Response.json({ quotes: data ?? [] });
+
+  // El resumen se calcula sobre TODO, no sobre las 40 que se listan. Si no,
+  // el porcentaje de aceptadas se va corriendo solo a medida que se acumulan
+  // cotizaciones, y es justo el numero que tiene que ser confiable.
+  const { data: todas, error: errorTodas } = await adminDb()
+    .from("quotes")
+    .select("total, outcome, final_price")
+    .eq("tenant", tenant.id);
+
+  const resumen = { total: 0, aceptadas: 0, rechazadas: 0, sinRespuesta: 0, sinMarcar: 0, desvio: null as number | null };
+
+  if (errorTodas) {
+    console.error("[quotes] no se pudo resumir:", errorTodas.message);
+  } else {
+    const filas = todas ?? [];
+    resumen.total = filas.length;
+    for (const f of filas) {
+      if (f.outcome === "accepted") resumen.aceptadas++;
+      else if (f.outcome === "rejected") resumen.rechazadas++;
+      else if (f.outcome === "no_reply") resumen.sinRespuesta++;
+      else resumen.sinMarcar++;
+    }
+    // La senal que calibra el modelo: cuanto se aparta lo cobrado de lo
+    // cotizado, en las aceptadas donde se anoto el precio final. Negativo
+    // quiere decir que el modelo esta alto.
+    const conPrecio = filas.filter(
+      (f) => f.outcome === "accepted" && f.final_price !== null && f.total !== null,
+    );
+    if (conPrecio.length > 0) {
+      const suma = conPrecio.reduce((a, f) => a + (Number(f.final_price) - Number(f.total)), 0);
+      resumen.desvio = Math.round(suma / conPrecio.length);
+    }
+  }
+
+  return Response.json({ quotes: data ?? [], resumen });
 }
 
 /** Marca qué pasó con una cotización. Es el dato que calibra los precios. */
