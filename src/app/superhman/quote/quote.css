@@ -992,3 +992,17 @@
   font-size: 0.8rem;
   color: var(--sh-muted);
 }
+
+/* Falta llenar algo: ni precio ni boton de copiar. Un numero de relleno en la
+   barra es el que termina mandandose por un trabajo de dos mil dolares. */
+.q-bar.falta {
+  background: #3a3630;
+  border-top-color: #8b8178;
+  justify-content: center;
+}
+.q-bar.falta > strong {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #e8e2db;
+}

@@ -119,10 +119,10 @@ export function QuoteTool() {
   const job = useMemo(() => JOBS.find((j) => j.id === jobId)!, [jobId]);
   const base = Number(precioPropio);
   const r = useMemo(
-    () => cotizar(job, sel, cantidad, Number.isFinite(base) ? base : undefined),
-    [job, sel, cantidad, base],
+    () => cotizar(job, sel, cantidad, Number.isFinite(base) ? base : undefined, propio),
+    [job, sel, cantidad, base, propio],
   );
-  const texto = useMemo(() => mensaje(job, r, lang, propio), [job, r, lang, propio]);
+  const texto = useMemo(() => mensaje(job, r, lang), [job, r, lang]);
 
   const headers = () => ({ "Content-Type": "application/json", "x-admin-code": code });
 
@@ -609,7 +609,7 @@ export function QuoteTool() {
 
         {/* En un trabajo que no hay que tomar no se muestra precio. Un número en
             pantalla termina mandándose igual, por más avisos que haya al lado. */}
-        <div className="q-total" hidden={r.bloqueado}>
+        <div className="q-total" hidden={r.bloqueado || r.falta.length > 0}>
           <h3>Cómo se arma</h3>
           <ul className="q-break">
             <li>
@@ -652,11 +652,25 @@ export function QuoteTool() {
               </button>
             ))}
           </div>
-          <textarea readOnly value={texto} rows={9} aria-label="Mensaje para el cliente" />
+          <textarea
+            readOnly
+            value={texto}
+            rows={9}
+            aria-label="Mensaje para el cliente"
+            placeholder={
+              r.falta.length > 0
+                ? `El mensaje aparece cuando pongas ${r.falta.join(" y ")}. Sin eso no hay cotización, y un precio de relleno es peor que ninguno.`
+                : undefined
+            }
+          />
         </div>
 
         <div className="q-save">
-          <button type="button" onClick={guardar} disabled={guardando || guardado === "si"}>
+          <button
+            type="button"
+            onClick={guardar}
+            disabled={guardando || guardado === "si" || r.falta.length > 0}
+          >
             {guardado === "si" ? "Guardada" : guardando ? "Guardando…" : "Guardar cotización"}
           </button>
           {guardado === "error" && <span className="bad">No se pudo guardar. Revisá el código.</span>}
@@ -666,12 +680,20 @@ export function QuoteTool() {
         {/* Barra fija: el precio y el copiar siguen a mano aunque estés arriba
             de todo eligiendo opciones. Es la pantalla que se usa parado en la
             puerta de un cliente, no sentado. */}
-        <div className={`q-bar${r.bloqueado ? " blocked" : ""}`}>
-          <strong>{r.bloqueado ? "Este no lo tomes" : `$${r.total}`}</strong>
-          <button type="button" onClick={copiar}>
-            {copiado ? "Copiado" : r.bloqueado ? "Copiar respuesta" : "Copiar mensaje"}
-          </button>
-        </div>
+        <div className={`q-bar${r.bloqueado ? " blocked" : ""}${r.falta.length ? " falta" : ""}`}>
+            <strong>
+              {r.falta.length > 0
+                ? `Falta ${r.falta.join(" y ")}`
+                : r.bloqueado
+                  ? "Este no lo tomes"
+                  : `$${r.total}`}
+            </strong>
+            {r.falta.length === 0 && (
+              <button type="button" onClick={copiar}>
+                {copiado ? "Copiado" : r.bloqueado ? "Copiar respuesta" : "Copiar mensaje"}
+              </button>
+            )}
+          </div>
         </>
       )}
 

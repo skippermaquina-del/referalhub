@@ -114,6 +114,15 @@ export type Job = {
   choices: Choice[];
 };
 
+/**
+ * El tope de la exención de trabajo menor (489.103(9)): $2.500 agregados,
+ * mano de obra y materiales juntos, y NO se puede partir el contrato en dos
+ * para quedar abajo. Desde `AVISO_TOPE` el cotizador avisa, porque a esa
+ * altura la pregunta deja de ser el precio y pasa a ser si se puede tomar.
+ */
+export const AVISO_TOPE = 1500;
+export const TOPE_EXENCION = 2500;
+
 /** Nadie maneja por menos de esto. Es la regla del protocolo. */
 export const MINIMO = 120;
 
@@ -605,6 +614,23 @@ export type Resultado = {
   bloqueado: boolean;
   /** Las opciones elegidas, para que el mensaje al cliente pueda leerlas. */
   elegidas: Option[];
+  /**
+   * Lo que falta para que esto sea una cotizacion de verdad.
+   *
+   * Un trabajo libre sin precio no vale el minimo: no vale nada todavia.
+   * Antes salia "$120" y un mensaje completo listo para mandar, que es justo
+   * lo que no tiene que poder pasar.
+   */
+  falta: string[];
+  /**
+   * Para un trabajo libre, como lo describio Andy.
+   *
+   * Vive aca y no como un parametro aparte de `mensaje` a proposito: cuando
+   * el mismo dato viaja por dos caminos, tarde o temprano uno de los dos
+   * llega vacio y sale "El trabajo que hablamos: $120" por un trabajo de dos
+   * mil dolares.
+   */
+  descripcion: string;
 };
 
 /** ¿Este grupo viene al caso con lo que hay elegido? */
@@ -634,7 +660,13 @@ function opcionesElegidas(choices: Choice[], sel: Seleccion): Option[] {
  * @param base Para un trabajo `libre`, el precio que puso Andy. Los recargos
  *   globales y el minimo se aplican igual que en cualquier otro.
  */
-export function cotizar(job: Job, sel: Seleccion, cantidad = 1, base?: number): Resultado {
+export function cotizar(
+  job: Job,
+  sel: Seleccion,
+  cantidad = 1,
+  base?: number,
+  descripcion?: string,
+): Resultado {
   const n = job.perUnit ? Math.max(1, Math.min(cantidad, job.perUnit.max)) : 1;
   const elegidas = [...opcionesElegidas(job.choices, sel), ...opcionesElegidas(GLOBALES, sel)];
 
@@ -675,10 +707,28 @@ export function cotizar(job: Job, sel: Seleccion, cantidad = 1, base?: number): 
     cantidad: n,
     lineas,
     multiplicador: conMult?.mult ? { label: conMult.label, mult: conMult.mult } : null,
-    avisos: elegidas.map((o) => o.warn).filter((w): w is string => Boolean(w)),
+    avisos: [
+      ...elegidas.map((o) => o.warn).filter((w): w is string => Boolean(w)),
+      ...(total >= AVISO_TOPE
+        ? [
+            total >= TOPE_EXENCION
+              ? `$${total} pasa el tope de $${TOPE_EXENCION} de la exención de trabajo menor. Si este trabajo es de los que necesitan licencia de contratista, no lo podés tomar — y partirlo en dos facturas tampoco vale. Si no necesita licencia (armar muebles, colgar cosas), el tope no aplica: fijate cuál de los dos es.`
+              : `Ojo con el monto: la exención de trabajo menor llega hasta $${TOPE_EXENCION} agregados, mano de obra y materiales juntos, y no se puede partir en dos contratos. Si el trabajo crece, te quedás sin margen.`,
+          ]
+        : []),
+    ],
     tocoMinimo: redondeado < MINIMO,
     bloqueado: elegidas.some((o) => o.block),
     elegidas,
+    descripcion: job.libre ? (descripcion ?? "").trim() : "",
+    falta: job.libre
+      ? [
+          ...(descripcion?.trim() ? [] : ["decir qué trabajo es"]),
+          ...(typeof base === "number" && Number.isFinite(base) && base > 0
+            ? []
+            : ["poner el precio"]),
+        ]
+      : [],
   };
 }
 
@@ -702,11 +752,16 @@ export function mensajeNoTomo(lang: Lang): string {
 
 /** El mensaje que se le manda al cliente. Es el paso 4 del protocolo. */
 /**
- * @param propio Para un trabajo `libre`, como lo describio Andy. Va tal cual
- *   en los tres idiomas: el cliente que escribe en ruso igual entiende el
- *   nombre de su propio trabajo, y traducirlo a ciegas seria peor.
+ * El mensaje que se le manda al cliente.
+ *
+ * Para un trabajo libre usa `r.descripcion` tal cual en los tres idiomas: el
+ * cliente que escribe en ruso igual entiende el nombre de su propio trabajo,
+ * y traducirlo a ciegas seria peor.
  */
-export function mensaje(job: Job, r: Resultado, lang: Lang, propio?: string): string {
+export function mensaje(job: Job, r: Resultado, lang: Lang): string {
+  // Sin lo que falta no hay mensaje. Devolver uno completo con el minimo
+  // adentro es como se manda un presupuesto de $120 por un trabajo de $2.000.
+  if (r.falta.length > 0) return "";
   if (r.bloqueado) return mensajeNoTomo(lang);
 
   const t = {
@@ -733,7 +788,7 @@ export function mensaje(job: Job, r: Resultado, lang: Lang, propio?: string): st
   // El nombre lo puede cambiar una opcion: un parche en el techo no es una
   // pared, y corregirlo a mano cada vez es justo lo que no tiene que pasar.
   const renombra = r.elegidas.find((o) => o.nombra)?.nombra;
-  const nombre = job.libre && propio?.trim() ? propio.trim() : (renombra ?? job.name)[lang];
+  const nombre = job.libre && r.descripcion ? r.descripcion : (renombra ?? job.name)[lang];
   const q = r.cantidad > 1 ? `${r.cantidad}× ` : "";
 
   // Lo que hay que decirle al cliente por las opciones elegidas. Esto ES el
