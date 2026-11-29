@@ -69,8 +69,13 @@ export type Job = {
   /** Cómo se nombra el trabajo en el mensaje al cliente. */
   name: Record<Lang, string>;
   base: number;
-  /** Se cobra por unidad: el precio base se multiplica por la cantidad. */
-  perUnit?: { label: string; max: number };
+  /**
+   * Se cobra por unidad: el precio base se multiplica por la cantidad.
+   *
+   * `label` encabeza el campo del formulario ("Cantidad de parches") y
+   * `unidad` es el sustantivo suelto, para cuando hay que decir "3 parches".
+   */
+  perUnit?: { label: string; unidad: string; max: number };
   choices: Choice[];
 };
 
@@ -146,7 +151,7 @@ export const JOBS: Job[] = [
     label: "Parchar y pintar pared",
     name: { en: "Drywall patched and painted", es: "Pared parchada y pintada", ru: "Заделка и покраска стены" },
     base: 120,
-    perUnit: { label: "Cantidad de parches", max: 8 },
+    perUnit: { label: "Cantidad de parches", unidad: "parches", max: 8 },
     choices: [
       {
         id: "tamano",
@@ -221,7 +226,7 @@ export const JOBS: Job[] = [
     label: "Armar muebles",
     name: { en: "Furniture assembled", es: "Muebles armados", ru: "Сборка мебели" },
     base: 120,
-    perUnit: { label: "Cantidad de muebles", max: 10 },
+    perUnit: { label: "Cantidad de muebles", unidad: "muebles", max: 10 },
     choices: [
       {
         id: "complejidad",
@@ -248,7 +253,7 @@ export const JOBS: Job[] = [
     label: "Colgar estantes, cortinas, espejos",
     name: { en: "Shelves, curtains and mirrors hung", es: "Estantes, cortinas y espejos colgados", ru: "Полки, карнизы и зеркала" },
     base: 100,
-    perUnit: { label: "Cuántas piezas", max: 12 },
+    perUnit: { label: "Cuántas piezas", unidad: "piezas", max: 12 },
     choices: [
       PARED,
       {
@@ -267,7 +272,7 @@ export const JOBS: Job[] = [
     label: "Cambiar focos y luces",
     name: { en: "Light bulbs replaced", es: "Focos cambiados", ru: "Замена лампочек" },
     base: 70,
-    perUnit: { label: "Cuántas luces", max: 20 },
+    perUnit: { label: "Cuántas luces", unidad: "luces", max: 20 },
     choices: [
       {
         id: "que",

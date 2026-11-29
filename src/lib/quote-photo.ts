@@ -13,6 +13,7 @@
  */
 
 import { randomUUID } from "node:crypto";
+import { MAX_FOTOS } from "@/lib/quote-photo-limits";
 import { adminDb } from "@/lib/admin";
 import { JOBS, puedeSugerir, type Job } from "@/data/superhman-pricing";
 import type { Tenant } from "@/lib/tenants";
@@ -98,13 +99,17 @@ function catalogo(job: Job) {
     .filter((c) => c.options.length > 0);
 }
 
-function instruccion(job: Job): string {
-  return `Sos el ayudante de un handyman en Broward, Florida. Te paso la foto que mandó un cliente para el trabajo "${job.label}". Vas a hablarle a él, no al cliente, en español rioplatense, corto y concreto.
+function instruccion(job: Job, cuantas: number): string {
+  const fotos =
+    cuantas === 1
+      ? "la foto que mandó un cliente"
+      : `las ${cuantas} fotos que mandó un cliente. Son del MISMO trabajo, desde distintos ángulos: miralas juntas y contestá una sola vez por el conjunto, sin repetirte`;
+  return `Sos el ayudante de un handyman en Broward, Florida. Te paso ${fotos} para el trabajo "${job.label}". Vas a hablarle a él, no al cliente, en español rioplatense, corto y concreto.
 
 Devolvé:
 
 - "resumen": dos o tres renglones de lo que se ve. Hechos, no opiniones.
-- "piezas": cuántas unidades del trabajo se ven (agujeros, estantes, muebles). Si no corresponde o no se puede contar, no lo pongas.
+- "piezas": cuántas unidades del trabajo hay en total (agujeros, estantes, muebles). Si hay varias fotos, contá el total sin contar dos veces lo que aparezca repetido. Si no corresponde o no se puede contar, no lo pongas.
 - "preguntar": lo que hace falta saber para dar un precio y NO se puede sacar de la foto. Importantísimo: el tipo de pared (drywall, montantes de metal o bloque de concreto) NO se puede saber mirando una foto, así que si el trabajo depende de eso, ponelo siempre acá. Preguntas cortas, como se las haría al cliente.
 - "alertas": riesgos o cosas que cambian el trabajo. Si ves popcorn en el techo, decilo. Si ves un tomacorriente justo donde va el TV, decilo. Si parece muy alto o muy pesado para una persona sola, decilo.
 - "sugerencias": SOLO opciones de esta lista, y solo si la foto alcanza para estar bastante seguro. Si dudás, no la pongas y mandá una pregunta en su lugar. Lista:
@@ -114,36 +119,75 @@ ${JSON.stringify(catalogo(job), null, 2)}
 Nunca inventes un precio ni hables de plata. El precio lo pone él.`;
 }
 
-async function leerConGemini(job: Job, mime: string, base64: string): Promise<Lectura> {
+/**
+ * Error con un motivo corto y mostrable.
+ *
+ * Los logs de produccion duran una hora en el plan actual, asi que un fallo
+ * que solo queda en el log es un fallo que no se puede diagnosticar al dia
+ * siguiente. El motivo viaja hasta la pantalla: sin cuerpos de respuesta ni
+ * nada que pueda llevar una clave, solo qué falló.
+ */
+class ErrorLectura extends Error {
+  constructor(readonly motivo: string) {
+    super(motivo);
+  }
+}
+
+/**
+ * Las fotos van TODAS en la misma llamada.
+ *
+ * Son el mismo trabajo desde distintos angulos. Una llamada por foto daria
+ * tres resumenes repetidos y tres conteos que no coinciden; asi, el modelo
+ * las mira juntas y dice "entre las tres cuento cuatro agujeros".
+ */
+async function leerConGemini(
+  job: Job,
+  fotos: { mime: string; base64: string }[],
+): Promise<Lectura> {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("falta GEMINI_API_KEY");
+  if (!apiKey) throw new ErrorLectura("sin_clave");
+
+  const parts = fotos.map((f) => ({ inlineData: { mimeType: f.mime, data: f.base64 } }));
 
   for (let intento = 1; intento <= 2; intento++) {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-goog-api-key": apiKey },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ inlineData: { mimeType: mime, data: base64 } }] }],
-          systemInstruction: { parts: [{ text: instruccion(job) }] },
-          generationConfig: { responseMimeType: "application/json", responseSchema: schema },
-        }),
-      },
-    );
+    let res: Response;
+    try {
+      res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-goog-api-key": apiKey },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts }],
+            systemInstruction: { parts: [{ text: instruccion(job, fotos.length) }] },
+            generationConfig: { responseMimeType: "application/json", responseSchema: schema },
+          }),
+        },
+      );
+    } catch {
+      throw new ErrorLectura("sin_red");
+    }
 
     if (res.ok) {
       const data = await res.json();
-      const txt: string = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
-      return JSON.parse(txt) as Lectura;
+      const txt: string | undefined = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!txt) throw new ErrorLectura("respuesta_vacia");
+      try {
+        return JSON.parse(txt) as Lectura;
+      } catch {
+        throw new ErrorLectura("respuesta_ilegible");
+      }
     }
+
     if ((res.status === 503 || res.status === 429) && intento < 2) {
       await new Promise((r) => setTimeout(r, 1500));
       continue;
     }
-    throw new Error(`Gemini ${res.status}: ${await res.text()}`);
+    // El cuerpo se registra, nunca se devuelve: puede traer detalles de la cuenta.
+    console.error(`[quote-photo] Gemini ${res.status} con "${MODEL}":`, await res.text());
+    throw new ErrorLectura(`modelo_${res.status}`);
   }
-  throw new Error("inalcanzable");
+  throw new ErrorLectura("inalcanzable");
 }
 
 const textos = (v: unknown, max: number): string[] =>
@@ -152,7 +196,7 @@ const textos = (v: unknown, max: number): string[] =>
     .map((x) => x.trim().slice(0, 300))
     .slice(0, max);
 
-export async function analyzePhoto(tenant: Tenant, request: Request): Promise<Response> {
+export async function analyzePhotos(tenant: Tenant, request: Request): Promise<Response> {
   let body: unknown;
   try {
     body = await request.json();
@@ -164,32 +208,49 @@ export async function analyzePhoto(tenant: Tenant, request: Request): Promise<Re
   const job = JOBS.find((j) => j.id === dado.job);
   if (!job) return Response.json({ error: "unknown_job" }, { status: 400 });
 
-  const path = typeof dado.path === "string" ? dado.path : "";
-  // La ruta la dio este mismo servidor al firmar la subida. Igual se comprueba
-  // que empiece por el inquilino, para que un código no lea la foto de otro.
-  if (!path.startsWith(`${tenant.id}/`) || path.includes("..")) {
-    return Response.json({ error: "bad_path" }, { status: 400 });
-  }
+  // Acepta `paths` (varias) y `path` (una sola), por si queda dando vuelta
+  // una pantalla vieja en el telefono despues de un despliegue.
+  const crudas = Array.isArray(dado.paths)
+    ? dado.paths
+    : typeof dado.path === "string"
+      ? [dado.path]
+      : [];
 
-  const { data: archivo, error } = await adminDb().storage.from(QUOTE_BUCKET).download(path);
-  if (error || !archivo) {
-    console.error("[quote-photo] no se pudo bajar la foto:", error?.message);
-    return Response.json({ error: "not_found" }, { status: 404 });
-  }
+  // Las rutas las dio este mismo servidor al firmar cada subida. Igual se
+  // comprueba que empiecen por el inquilino, para que un codigo no lea las
+  // fotos de otro.
+  const paths = crudas
+    .filter((x): x is string => typeof x === "string")
+    .filter((x) => x.startsWith(`${tenant.id}/`) && !x.includes(".."))
+    .slice(0, MAX_FOTOS);
 
-  const bytes = Buffer.from(await archivo.arrayBuffer());
-  if (bytes.byteLength > MAX_BYTES) return Response.json({ error: "too_large" }, { status: 400 });
-  const mime = archivo.type || "image/jpeg";
+  if (paths.length === 0) return Response.json({ error: "bad_path" }, { status: 400 });
+
+  const fotos: { mime: string; base64: string }[] = [];
+  for (const path of paths) {
+    const { data: archivo, error } = await adminDb().storage.from(QUOTE_BUCKET).download(path);
+    if (error || !archivo) {
+      console.error("[quote-photo] no se pudo bajar:", path, error?.message);
+      continue;
+    }
+    const bytes = Buffer.from(await archivo.arrayBuffer());
+    if (bytes.byteLength > MAX_BYTES) continue;
+    fotos.push({ mime: archivo.type || "image/jpeg", base64: bytes.toString("base64") });
+  }
+  if (fotos.length === 0) return Response.json({ error: "not_found" }, { status: 404 });
 
   let cruda: Lectura;
   try {
-    cruda = await leerConGemini(job, mime, bytes.toString("base64"));
+    cruda = await leerConGemini(job, fotos);
   } catch (e) {
-    console.error("[quote-photo] la lectura falló:", e instanceof Error ? e.message : e);
-    return Response.json({ error: "vision" }, { status: 502 });
+    const motivo = e instanceof ErrorLectura ? e.motivo : "desconocido";
+    console.error("[quote-photo] la lectura fallo:", motivo);
+    // El motivo viaja a la pantalla: en este plan el log dura una hora, y un
+    // fallo que solo vive ahi no se puede diagnosticar al dia siguiente.
+    return Response.json({ error: "vision", motivo }, { status: 502 });
   }
 
-  // El filtro. Lo que la IA proponga fuera de la lista blanca se cae acá.
+  // El filtro. Lo que la IA proponga fuera de la lista blanca se cae aca.
   const sugerencias = (Array.isArray(cruda.sugerencias) ? cruda.sugerencias : [])
     .filter(
       (s): s is { choice: string; option: string } =>
@@ -209,5 +270,6 @@ export async function analyzePhoto(tenant: Tenant, request: Request): Promise<Re
     preguntar: textos(cruda.preguntar, 6),
     alertas: textos(cruda.alertas, 6),
     sugerencias,
+    leidas: fotos.length,
   });
 }

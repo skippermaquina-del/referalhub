@@ -72,7 +72,10 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
   const { data, error } = await adminDb()
     .from("quotes")
     .insert({
-      tenant,
+      // `tenant` es el objeto del registro, no su nombre. Guardarlo entero
+      // dejaba la fila huerfana: el filtro de abajo busca `tenant.id`, asi
+      // que la cotizacion se grababa y despues no aparecia en ninguna lista.
+      tenant: tenant.id,
       job: job.id,
       quantity: cantidad,
       options,
@@ -80,10 +83,13 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
       // Lo que pidió el cliente con sus palabras. Dentro de seis meses es
       // esto, y no las opciones, lo que explica por qué el número fue ese.
       description: texto(dado.description, 4000),
-      photo_path: texto(dado.photo_path, 500),
+      photos: Array.isArray(dado.photos)
+        ? dado.photos.filter((x): x is string => typeof x === "string").slice(0, 6)
+        : [],
       // Lo que leyó la IA va aparte de lo que dijo el cliente: una cosa es un
       // hecho y la otra una suposición, y conviene no mezclarlas.
-      photo_read: dado.photo_read && typeof dado.photo_read === "object" ? dado.photo_read : null,
+      photos_read:
+        dado.photos_read && typeof dado.photos_read === "object" ? dado.photos_read : null,
       notes: descuadre ? `el telefono mostro $${delCliente}` : null,
     })
     .select("id")
@@ -100,8 +106,8 @@ export async function saveQuote(tenant: Tenant, request: Request): Promise<Respo
 export async function listQuotes(tenant: Tenant): Promise<Response> {
   const { data, error } = await adminDb()
     .from("quotes")
-    .select("id, created_at, job, quantity, total, outcome, final_price, notes")
-    .eq("tenant", tenant)
+    .select("id, created_at, job, quantity, total, outcome, final_price, notes, description, photos")
+    .eq("tenant", tenant.id)
     .order("created_at", { ascending: false })
     .limit(40);
 
@@ -138,7 +144,7 @@ export async function updateQuoteOutcome(tenant: Tenant, request: Request): Prom
     .from("quotes")
     .update({ outcome, final_price })
     .eq("id", id)
-    .eq("tenant", tenant)
+    .eq("tenant", tenant.id)
     .select("id")
     .maybeSingle();
 

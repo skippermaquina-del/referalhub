@@ -6,11 +6,11 @@
  */
 
 import { adminGate } from "@/lib/admin";
-import { analyzePhoto } from "@/lib/quote-photo";
+import { analyzePhotos } from "@/lib/quote-photo";
 
 export const maxDuration = 60;
 
 export async function POST(request: Request, { params }: { params: Promise<{ tenant: string }> }) {
   const t = await adminGate(request, params);
-  return t instanceof Response ? t : analyzePhoto(t, request);
+  return t instanceof Response ? t : analyzePhotos(t, request);
 }
