@@ -878,7 +878,7 @@ html:has(.allegiant) {
 .al-chat-btn {
   position: fixed;
   right: 28px;
-  bottom: 100px;
+  bottom: 28px;
   z-index: 30;
   width: 60px;
   height: 60px;
@@ -898,7 +898,7 @@ html:has(.allegiant) {
 .al-chat {
   position: fixed;
   right: 28px;
-  bottom: 176px;
+  bottom: 104px;
   z-index: 35;
   width: min(340px, calc(100vw - 32px));
   background: var(--al-panel);
@@ -1393,11 +1393,11 @@ html:has(.allegiant) {
   }
   .al-chat-btn {
     right: 16px;
-    bottom: 84px;
+    bottom: 16px;
   }
   .al-chat {
     right: 16px;
-    bottom: 160px;
+    bottom: 88px;
   }
   .al-footer-bottom {
     flex-direction: column;
@@ -2547,4 +2547,92 @@ input:focus-visible + .al-tools-box {
 
 .al-work-privacy {
   text-align: center;
+}
+
+/* ---------- Llamar y reservar a la vista ---------- */
+
+.al-nav a,
+.al-nav button {
+  white-space: nowrap;
+}
+/* Botón de llamar del encabezado: solo cuando el número escrito no entra. */
+.al-nav-call {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--al-accent);
+  color: var(--al-text);
+  padding: 11px 14px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+@media (max-width: 1280px) {
+  .al-header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .al-nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 1280px) {
+  .al-nav a.al-nav-phone {
+    display: none;
+  }
+  .al-nav-call {
+    display: inline-flex;
+  }
+}
+@media (max-width: 640px) {
+  .al-header {
+    gap: 12px;
+  }
+  .al-brand {
+    gap: 10px;
+    min-width: 0;
+  }
+  .al-brand-mark {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+  .al-nav {
+    gap: 8px;
+  }
+  .al-nav-call {
+    padding: 11px;
+  }
+  .al-nav-call span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .al-brand-name {
+    display: none;
+  }
+}
+.al-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+.al-hero-cta .al-btn,
+.al-hero-cta .al-btn-line {
+  padding: 18px 28px;
+}
+.al-hero-cta .al-btn-line {
+  color: var(--al-text);
+}
+.al-hero-diag {
+  margin: 18px 0 0;
+  font-size: 16px;
+  color: var(--al-text-2);
+}
+.al-hero-diag strong {
+  color: var(--al-accent);
+  font-weight: 500;
+}
+.al-hero-diag + .al-hero-actions {
+  margin-top: 28px;
 }

@@ -36,6 +36,8 @@ export const business = {
   reviewStats: null as { rating: string; count: number } | null,
   /** Reseñas reales (con permiso para publicarlas). Vacío oculta la sección. */
   testimonials: [] as { text: string; who: string }[],
+  /** Visita de diagnóstico: se descuenta del arreglo si el cliente lo hace (dato confirmado por el negocio). */
+  diagnosticFee: 85,
   /** Horario de atención de lunes a viernes (24 h). Los sábados son solo por solicitud especial. */
   weekdayHours: { opens: "09:00", closes: "19:00" },
   /** Oferta de la tarjeta de visita; `false` oculta la cinta superior. */
@@ -671,12 +673,14 @@ export const copy = {
     ribbon: { text: "Save your contact and get 20% off labor or maintenance.", cta: "Book now" },
     nav: { brands: "Brands", reviews: "Reviews", tour: "Home tour", about: "About us", blog: "Blog", faq: "FAQ", book: "Book a visit" },
     hero: {
-      eyebrow: "Greater Los Angeles",
+      eyebrow: "Appliance repair · Greater Los Angeles",
       h1a: "Every appliance,",
       h1b: "expertly",
       h1c: "restored.",
       p: "From luxury estates to family homes across Los Angeles. Over five years of trusted repair and maintenance in the neighborhood. Residential and commercial, licensed and insured.",
       cta: "Request a visit",
+      call: "Call",
+      diagnostic: "diagnostic visit, applied to the repair",
       tour: "Tour the home",
       rooms: ["The Island", "The Kitchen", "The Laundry"],
     },
@@ -687,10 +691,13 @@ export const copy = {
       rating: "Google rating",
       reviews: "reviews",
       registration: "State repair registration",
+      diagnostic: "Diagnostic visit, applied to the repair",
+      hours: "Mon–Fri",
+      hoursSmall: "9am–7pm · Saturday by request",
     },
     brands: {
       eyebrow: "Brands we repair",
-      h2: "Fine marques or everyday brands, the same standard of care.",
+      h2: "Luxury or everyday brands, the same standard of care.",
       luxury: "Luxury & professional",
       home: "Home favorites",
       all: "And every other major brand. If it plugs in, we know how to repair it.",
@@ -836,12 +843,14 @@ export const copy = {
     ribbon: { text: "Guarda nuestro contacto y obtén 20 % de descuento en mano de obra o mantenimiento.", cta: "Reservar" },
     nav: { brands: "Marcas", reviews: "Reseñas", tour: "Recorrido", about: "Nosotros", blog: "Blog", faq: "Preguntas", book: "Reservar visita" },
     hero: {
-      eyebrow: "Gran Los Ángeles",
+      eyebrow: "Reparación de electrodomésticos · Gran Los Ángeles",
       h1a: "Cada electrodoméstico,",
       h1b: "reparado",
       h1c: "con maestría.",
       p: "De las residencias de lujo a los hogares de familia en todo Los Ángeles. Más de cinco años de reparación y mantenimiento de confianza en el barrio. Residencial y comercial, con licencia y seguro.",
       cta: "Solicitar visita",
+      call: "Llamar",
+      diagnostic: "visita de diagnóstico, se descuenta del arreglo",
       tour: "Recorre la casa",
       rooms: ["La Isla", "La Cocina", "La Lavandería"],
     },
@@ -852,6 +861,9 @@ export const copy = {
       rating: "Calificación en Google",
       reviews: "reseñas",
       registration: "Registro estatal de reparación",
+      diagnostic: "Visita de diagnóstico, se descuenta del arreglo",
+      hours: "Lun–Vie",
+      hoursSmall: "9 a 19 h · Sábados a pedido",
     },
     brands: {
       eyebrow: "Marcas que reparamos",

@@ -53,12 +53,14 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   const trust: { big: string; small: string }[] = [
     { big: `${business.yearsInArea}+`, small: t.trust.years },
+    { big: `$${business.diagnosticFee}`, small: t.trust.diagnostic },
     { big: t.trust.licensed, small: t.trust.licensedSmall },
   ];
   if (stats) trust.push({ big: stats.rating, small: `${t.trust.rating} · ${stats.count} ${t.trust.reviews}` });
   if (business.registrationNumber) {
     trust.push({ big: business.registrationNumber, small: t.trust.registration });
   }
+  trust.push({ big: t.trust.hours, small: t.trust.hoursSmall });
 
   return (
     <div lang={lang}>
