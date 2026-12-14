@@ -109,18 +109,6 @@ export function AllegiantShell({
               <path d="M4 5 H20 V16 H11 L6 20 V16 H4 Z" />
             </svg>
           </button>
-          <button
-            type="button"
-            className="al-pill al-floating"
-            data-hidden={open ? "" : undefined}
-            onClick={openBook}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#08101e" strokeWidth="1.8" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M3 10 H21 M8 3 V7 M16 3 V7" />
-            </svg>
-            {t.nav.book}
-          </button>
           <OfferBalloon lang={lang} suppressed={open || chat} onBook={openBook} />
         </>
       )}

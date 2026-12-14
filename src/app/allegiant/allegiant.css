@@ -878,7 +878,7 @@ html:has(.allegiant) {
 .al-chat-btn {
   position: fixed;
   right: 28px;
-  bottom: 100px;
+  bottom: 28px;
   z-index: 30;
   width: 60px;
   height: 60px;
@@ -898,7 +898,7 @@ html:has(.allegiant) {
 .al-chat {
   position: fixed;
   right: 28px;
-  bottom: 176px;
+  bottom: 104px;
   z-index: 35;
   width: min(340px, calc(100vw - 32px));
   background: var(--al-panel);
@@ -1393,11 +1393,11 @@ html:has(.allegiant) {
   }
   .al-chat-btn {
     right: 16px;
-    bottom: 84px;
+    bottom: 16px;
   }
   .al-chat {
     right: 16px;
-    bottom: 160px;
+    bottom: 88px;
   }
   .al-footer-bottom {
     flex-direction: column;
