@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { blogPosts } from "@/data/blog";
+import { servicePages } from "@/data/allegiant-services";
 
 const ALLEGIANT_HOST = "allegiantappliance.com";
 
@@ -20,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...pair("/allegiant", "/allegiant/es"),
+    ...pair("/allegiant/services", "/allegiant/es/services"),
+    ...servicePages.flatMap((s) => pair(`/allegiant/services/${s.slug}`, `/allegiant/es/services/${s.slug}`)),
     ...pair("/allegiant/tour", "/allegiant/es/tour"),
     ...pair("/allegiant/about", "/allegiant/es/about"),
     ...pair("/allegiant/tools", "/allegiant/es/tools"),
