@@ -2852,3 +2852,18 @@ input:focus-visible + .al-tools-box {
 .al-svc-cta .al-svc-actions {
   justify-content: center;
 }
+
+/* Firma del estudio que hizo el sitio: chica y discreta. */
+.al-eyeodin {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: max-content;
+  color: inherit;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.al-eyeodin:hover,
+.al-eyeodin:focus-visible {
+  opacity: 0.9;
+}

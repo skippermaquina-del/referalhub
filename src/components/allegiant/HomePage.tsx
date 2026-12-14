@@ -1,3 +1,4 @@
+import { EyeOdinCredit } from "./EyeOdinCredit";
 import { business, copy, paths, serviceAreas, type Lang } from "@/data/allegiant";
 import { legalLabels } from "@/data/allegiant-legal";
 import { AllegiantShell } from "./AllegiantShell";
@@ -322,6 +323,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="al-footer-bottom">
             <span>© {new Date().getFullYear()} {business.name}</span>
             <span>{t.footer.mid}</span>
+            <EyeOdinCredit />
           </div>
         </footer>
       </AllegiantShell>
