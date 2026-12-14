@@ -2636,3 +2636,219 @@ input:focus-visible + .al-tools-box {
 .al-hero-diag + .al-hero-actions {
   margin-top: 28px;
 }
+
+/* ---------- Menú de servicios ---------- */
+
+.al-nav-menu {
+  position: relative;
+}
+.allegiant .al-nav .al-nav-menu.al-nav-text {
+  display: block;
+}
+.al-nav-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+.al-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 240px;
+  padding: 10px 0;
+  background: rgba(8, 16, 30, 0.97);
+  border: 1px solid var(--al-line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  display: none;
+  flex-direction: column;
+  z-index: 40;
+}
+.al-nav-menu:hover .al-nav-dropdown,
+.al-nav-menu:focus-within .al-nav-dropdown {
+  display: flex;
+}
+.al-nav-dropdown a {
+  padding: 12px 22px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--al-text-2);
+}
+.al-nav-dropdown a:hover,
+.al-nav-dropdown a:focus-visible {
+  color: var(--al-accent);
+  background: rgba(255, 255, 255, 0.04);
+}
+.al-nav-dropdown-all {
+  margin-top: 6px;
+  border-top: 1px solid var(--al-line);
+  color: var(--al-accent) !important;
+}
+@media (max-width: 1500px) {
+  .al-nav a.al-nav-optional {
+    display: none;
+  }
+}
+@media (max-width: 1024px) {
+  .allegiant .al-nav .al-nav-menu.al-nav-text {
+    display: none;
+  }
+}
+
+/* ---------- Páginas de servicio ---------- */
+
+.al-svc-hero {
+  padding-top: 72px;
+  padding-bottom: 80px;
+}
+.al-svc-crumbs {
+  margin-bottom: 28px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--al-faint);
+}
+.al-svc-crumbs a {
+  color: var(--al-muted);
+  border-bottom: 1px solid var(--al-line-3);
+}
+.al-svc-h1 {
+  margin: 20px 0 0;
+  max-width: 900px;
+  font-family: var(--font-al-serif), serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+}
+.al-svc-intro {
+  margin: 28px 0 0;
+  max-width: 640px;
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--al-text-2);
+}
+.al-svc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+.al-svc-actions .al-btn,
+.al-svc-actions .al-btn-line {
+  padding: 18px 28px;
+}
+.al-svc-actions .al-btn-line {
+  color: var(--al-text);
+}
+.al-svc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.al-svc-chips li {
+  padding: 9px 16px;
+  border: 1px solid var(--al-line-2);
+  border-radius: 40px;
+  font-size: 14px;
+  color: var(--al-text-2);
+}
+.al-svc-chips li::before {
+  content: "✓ ";
+  color: var(--al-accent);
+}
+.al-svc-block .al-h2 {
+  max-width: 820px;
+}
+.al-svc-problems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.al-svc-problem {
+  padding: 34px 30px;
+  background: #faf8f3;
+  border: 1px solid var(--al-line);
+}
+.al-svc-problem h3,
+.al-svc-problem h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-al-serif), serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.al-svc-problem p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--al-muted);
+}
+.al-svc-card {
+  position: relative;
+  display: block;
+  transition: background 0.2s ease;
+}
+.al-svc-card:hover {
+  background: #f1ece2;
+}
+.al-svc-more {
+  display: block;
+  margin-top: 18px;
+  color: var(--al-accent);
+  font-size: 20px;
+}
+.al-svc-note {
+  margin: 28px 0 0;
+  color: var(--al-muted);
+}
+.al-svc-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.al-svc-step-n {
+  font-family: var(--font-al-serif), serif;
+  font-size: 44px;
+  color: var(--al-accent);
+}
+.al-svc-steps h3 {
+  margin: 12px 0 10px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.al-svc-steps p {
+  margin: 0;
+  line-height: 1.75;
+  color: var(--al-muted);
+}
+.al-svc-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin-top: 36px;
+}
+.al-svc-related a {
+  font-size: 17px;
+  border-bottom: 1px solid var(--al-line-3);
+  padding-bottom: 4px;
+}
+.al-svc-cta {
+  text-align: center;
+  border-top: 1px solid var(--al-line);
+}
+.al-svc-cta p {
+  margin: 18px 0 0;
+  color: var(--al-muted);
+}
+.al-svc-cta .al-svc-actions {
+  justify-content: center;
+}
