@@ -93,6 +93,21 @@ html:has(.yana) {
   display: none;
 }
 
+/* Firma del estudio en el pie. Discreta a propósito: el pie es de la artista,
+   y el símbolo sólo tiene que estar, no competir con el logo de arriba. */
+.yana-eyeodin {
+  display: inline-flex;
+  align-items: center;
+  color: var(--yana-navy-ink-dim);
+  opacity: 0.6;
+  transition: opacity 0.25s var(--yana-ease);
+}
+
+.yana-eyeodin:hover,
+.yana-eyeodin:focus-visible {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:has(.yana) {
     scroll-behavior: auto;

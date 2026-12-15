@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Parallax } from "@/components/yana/Parallax";
@@ -447,6 +448,8 @@ export default function YanaPage() {
           © {new Date().getFullYear()} {artist.name}. Todas las obras y sus
           imágenes son propiedad de la artista.
         </p>
+        {/* Firma del estudio, discreta: el pie es de la artista. */}
+        <EyeOdinCredit className="yana-eyeodin mt-6" />
       </footer>
     </main>
   );
