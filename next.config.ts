@@ -8,15 +8,30 @@ const ALLEGIANT_ALIASES = [
   "www.allegiantappliance.us",
 ];
 
+/**
+ * Dominio propio de Yana Samsonova — Art & Soul.
+ * El canónico es `www`, como ya estaba configurado en Vercel antes de esto:
+ * invertirlo rompería las URL que ya están indexadas.
+ */
+const YANA_PRIMARY = "www.ysartofsoul.com";
+const YANA_ALIASES = ["ysartofsoul.com"];
+
+/** Cada alias lleva a su dominio principal, conservando la ruta. */
+function canonicalHost(aliases: string[], primary: string) {
+  return aliases.map((host) => ({
+    source: "/:path*",
+    has: [{ type: "host" as const, value: host }],
+    destination: `https://${primary}/:path*`,
+    permanent: true,
+  }));
+}
+
 const nextConfig: NextConfig = {
   async redirects() {
-    // Todos los dominios alternos llevan al principal (.com), conservando la ruta.
-    return ALLEGIANT_ALIASES.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host }],
-      destination: `https://${ALLEGIANT_PRIMARY}/:path*`,
-      permanent: true,
-    }));
+    return [
+      ...canonicalHost(ALLEGIANT_ALIASES, ALLEGIANT_PRIMARY),
+      ...canonicalHost(YANA_ALIASES, YANA_PRIMARY),
+    ];
   },
   async rewrites() {
     // En el dominio de Allegiant, la raíz sirve el sitio de /allegiant.
@@ -36,6 +51,14 @@ const nextConfig: NextConfig = {
         { source: "/terms", has, destination: "/allegiant/terms" },
         { source: "/es/privacy", has, destination: "/allegiant/es/privacy" },
         { source: "/es/terms", has, destination: "/allegiant/es/terms" },
+
+        // En el dominio de Yana, la raíz sirve su página de /yana. Es una sola
+        // página con anclas, así que no hay más rutas que mapear.
+        {
+          source: "/",
+          has: [{ type: "host" as const, value: YANA_PRIMARY }],
+          destination: "/yana",
+        },
       ],
     };
   },
