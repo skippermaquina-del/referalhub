@@ -42,6 +42,8 @@ export type Collection = {
   description: string;
   seed: number;
   palette: Palette;
+  /** Foto real de portada. Sin ella se dibuja el degradado generativo. */
+  image?: string;
 };
 
 export type BlogPost = {
@@ -164,6 +166,7 @@ export const collections: Collection[] = [
     description: "Los animales y la materia viva, en acrílico y óleo.",
     seed: 7310,
     palette: naturaleza,
+    image: "/yana/obras/gato-negro.jpg",
   },
   {
     slug: "realismo",

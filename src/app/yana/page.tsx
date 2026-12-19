@@ -348,6 +348,37 @@ export default function YanaPage() {
         </div>
       </section>
 
+      {/* -------------------------------------------------------------- proceso */}
+      <section
+        id="proceso"
+        className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]"
+      >
+        <div className="mx-auto grid max-w-[1152px] items-center gap-12 px-5 py-24 sm:px-6 sm:py-32 md:grid-cols-2 md:gap-16">
+          <Reveal>
+            {/* Vertical, grabado con el teléfono en el taller: se le deja su
+                proporción 9:16 en vez de recortarlo a apaisado. */}
+            <video
+              className="mx-auto aspect-[9/16] w-full max-w-[320px] rounded-[24px] bg-black object-cover"
+              src="/yana/video/proceso-de-creacion.mp4"
+              poster="/yana/video/proceso-de-creacion-poster.jpg"
+              controls
+              playsInline
+              preload="none"
+            />
+          </Reveal>
+
+          <Reveal delay={120}>
+            <Eyebrow>El proceso</Eyebrow>
+            <h2 className="mt-5 font-[family-name:var(--font-yana-serif)] text-[clamp(1.875rem,4vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
+              Cómo nace una obra.
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.65] text-[color:var(--yana-ink-dim)]">
+              Treinta segundos en el taller.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ----------------------------------------------------------------- blog */}
       <section id="blog" className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
