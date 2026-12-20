@@ -28,7 +28,6 @@ function Plate({
   at: number;
   y?: number;
 }) {
-  const live = offer.referralUrl !== "REPLACE_ME";
   return (
     <article
       className="rwd-plate"
@@ -42,13 +41,9 @@ function Plate({
       </h3>
       <p className="rwd-plate__bonus">{offer.bonus}</p>
       <p className="rwd-plate__body">{offer.description}</p>
-      {live ? (
-        <a className="rwd-plate__link" href={`/go/${offer.slug}`}>
-          Claim this bonus
-        </a>
-      ) : (
-        <span className="rwd-plate__soon">Referral link coming soon</span>
-      )}
+      <a className="rwd-plate__link" href={`/go/${offer.slug}`}>
+        Claim this bonus
+      </a>
     </article>
   );
 }
