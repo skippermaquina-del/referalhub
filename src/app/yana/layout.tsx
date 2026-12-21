@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Playfair_Display, Petit_Formal_Script } from "next/font/google";
 import { artist } from "@/data/yana";
 import "./yana.css";
@@ -65,6 +66,10 @@ export default function YanaLayout({
       className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}
     >
       {children}
+      {/* Medición solo en el sitio de Yana: esta app sirve varios y los demás
+          no pidieron analítica. Vercel Web Analytics no usa cookies ni
+          identifica personas, así que no hace falta cartel de consentimiento. */}
+      <Analytics />
     </div>
   );
 }
