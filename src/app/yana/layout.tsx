@@ -25,13 +25,30 @@ const script = Petit_Formal_Script({
   display: "swap",
 });
 
+const YANA_URL = "https://www.ysartofsoul.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(YANA_URL),
   title: `${artist.name} — ${artist.brand}`,
   description: artist.subhead,
+  // Sin canonical, el apex y el dominio de Vercel cuentan como sitios
+  // duplicados frente a Google.
+  alternates: { canonical: YANA_URL },
   openGraph: {
     title: `${artist.name} — ${artist.brand}`,
     description: artist.subhead,
     type: "profile",
+    url: YANA_URL,
+    locale: "es_AR",
+    // Sin esto el enlace viaja sin foto por WhatsApp e Instagram, que es
+    // justo donde más circula.
+    images: [{ url: "/yana/og.jpg", width: 1200, height: 630, alt: artist.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${artist.name} — ${artist.brand}`,
+    description: artist.subhead,
+    images: ["/yana/og.jpg"],
   },
 };
 
@@ -41,7 +58,13 @@ export default function YanaLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}>
+    // El layout raíz declara lang="en" porque lo comparten los sitios en
+    // inglés de esta app. Marcar el idioma aquí es el patrón que ya usa
+    // Allegiant en sus páginas en español.
+    <div
+      lang="es-AR"
+      className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}
+    >
       <Nav />
       {children}
     </div>
