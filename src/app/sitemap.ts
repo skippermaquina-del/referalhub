@@ -2,15 +2,32 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { blogPosts } from "@/data/blog";
 import { servicePages } from "@/data/allegiant-services";
+import { works } from "@/data/yana";
 
 const ALLEGIANT_HOST = "allegiantappliance.com";
+const YANA_HOST = "ysartofsoul.com";
 
 /**
- * Mapa del sitio de Allegiant. Esta aplicación sirve también otros sitios, así
- * que solo se llena cuando la visita llega por el dominio de Allegiant.
+ * Mapa del sitio según el dominio por el que llega la visita: esta aplicación
+ * sirve varios sitios y cada uno tiene que listar solo sus propias URL.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = ((await headers()).get("host") ?? "").toLowerCase();
+
+  if (host.endsWith(YANA_HOST)) {
+    // En este dominio la raíz sirve /yana y cada obra vive en /obras/<slug>,
+    // así que el prefijo interno no aparece aquí.
+    const origin = `https://www.${YANA_HOST}`;
+    return [
+      { url: origin, changeFrequency: "monthly", priority: 1 },
+      ...works.map((work) => ({
+        url: `${origin}/obras/${work.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
+    ];
+  }
+
   if (!host.endsWith(ALLEGIANT_HOST)) return [];
 
   const origin = `https://${ALLEGIANT_HOST}`;

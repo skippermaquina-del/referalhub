@@ -52,12 +52,17 @@ const nextConfig: NextConfig = {
         { source: "/es/privacy", has, destination: "/allegiant/es/privacy" },
         { source: "/es/terms", has, destination: "/allegiant/es/terms" },
 
-        // En el dominio de Yana, la raíz sirve su página de /yana. Es una sola
-        // página con anclas, así que no hay más rutas que mapear.
+        // En el dominio de Yana, la raíz sirve su página de /yana.
         {
           source: "/",
           has: [{ type: "host" as const, value: YANA_PRIMARY }],
           destination: "/yana",
+        },
+        // Y cada obra tiene su propia URL, sin el prefijo /yana a la vista.
+        {
+          source: "/obras/:slug",
+          has: [{ type: "host" as const, value: YANA_PRIMARY }],
+          destination: "/yana/obras/:slug",
         },
       ],
     };

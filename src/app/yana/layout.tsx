@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Petit_Formal_Script } from "next/font/google";
-import { Nav } from "@/components/yana/Nav";
 import { artist } from "@/data/yana";
 import "./yana.css";
 
@@ -65,7 +64,6 @@ export default function YanaLayout({
       lang="es-AR"
       className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}
     >
-      <Nav />
       {children}
     </div>
   );

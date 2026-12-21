@@ -38,6 +38,10 @@ export type Artwork = {
   palette: Palette;
   /** Ruta a la foto real. Si existe, sustituye al lienzo generativo. */
   image?: string;
+  /** Píxeles reales de la foto. La ficha de obra los usa para
+   *  mostrarla entera, sin recortar el cuadro. */
+  width?: number;
+  height?: number;
 };
 
 export type Collection = {
@@ -134,6 +138,8 @@ export const works: Artwork[] = [
     seed: 4471,
     palette: mar,
     image: "/yana/obras/entre-mar-y-arena.jpg",
+    width: 1131,
+    height: 1400,
   },
   {
     slug: "atardecer-sobre-el-mar",
@@ -145,6 +151,8 @@ export const works: Artwork[] = [
     seed: 2087,
     palette: mar,
     image: "/yana/obras/atardecer-sobre-el-mar.jpg",
+    width: 566,
+    height: 789,
   },
   {
     slug: "hacia-el-horizonte",
@@ -156,6 +164,8 @@ export const works: Artwork[] = [
     seed: 1042,
     palette: realismo,
     image: "/yana/obras/hacia-el-horizonte.jpg",
+    width: 835,
+    height: 1220,
   },
   {
     slug: "abundancia-en-cristal",
@@ -167,6 +177,8 @@ export const works: Artwork[] = [
     seed: 5310,
     palette: naturaleza,
     image: "/yana/obras/abundancia-en-cristal.jpg",
+    width: 829,
+    height: 1348,
   },
   {
     slug: "donde-nace-la-calma",
@@ -178,6 +190,8 @@ export const works: Artwork[] = [
     seed: 6180,
     palette: mar,
     image: "/yana/obras/donde-nace-la-calma.jpg",
+    width: 807,
+    height: 716,
   },
   {
     slug: "el-guardian-de-la-noche",
@@ -191,6 +205,8 @@ export const works: Artwork[] = [
     seed: 7310,
     palette: realismo,
     image: "/yana/obras/el-guardian-de-la-noche.jpg",
+    width: 1400,
+    height: 1204,
   },
   {
     slug: "mirada-salvaje",
@@ -204,6 +220,8 @@ export const works: Artwork[] = [
     seed: 8120,
     palette: realismo,
     image: "/yana/obras/mirada-salvaje.jpg",
+    width: 703,
+    height: 925,
   },
   {
     slug: "mirada-de-ebano",
@@ -217,6 +235,8 @@ export const works: Artwork[] = [
     seed: 8890,
     palette: realismo,
     image: "/yana/obras/mirada-de-ebano.jpg",
+    width: 1280,
+    height: 720,
   },
   {
     slug: "dos-plumas",
@@ -228,6 +248,8 @@ export const works: Artwork[] = [
     seed: 3340,
     palette: naturaleza,
     image: "/yana/obras/dos-plumas.jpg",
+    width: 506,
+    height: 984,
   },
   {
     slug: "marea-dorada",
@@ -239,6 +261,8 @@ export const works: Artwork[] = [
     seed: 4910,
     palette: mar,
     image: "/yana/obras/marea-dorada.jpg",
+    width: 924,
+    height: 1400,
   },
   {
     slug: "abundancia-natural",
@@ -250,6 +274,8 @@ export const works: Artwork[] = [
     seed: 5560,
     palette: naturaleza,
     image: "/yana/obras/abundancia-natural.jpg",
+    width: 1400,
+    height: 849,
   },
 ];
 

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
+import { Nav } from "@/components/yana/Nav";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Parallax } from "@/components/yana/Parallax";
 import { Reveal } from "@/components/yana/Reveal";
@@ -100,6 +102,7 @@ function WhatsAppIcon() {
 export default function YanaPage() {
   return (
     <main>
+      <Nav />
       {/* ---------------------------------------------------------- inicio */}
       <section
         id="inicio"
@@ -255,7 +258,12 @@ export default function YanaPage() {
                 </div>
                 <div className="px-6 py-6">
                   <h4 className="font-[family-name:var(--font-yana-serif)] text-[19px] font-semibold tracking-[-0.01em] text-[color:var(--yana-ink)]">
-                    {work.title}
+                    <Link
+                      href={`/yana/obras/${work.slug}`}
+                      className="transition-opacity hover:opacity-70"
+                    >
+                      {work.title}
+                    </Link>
                   </h4>
                   <p className="mt-2 text-[14px] leading-[1.5] text-[color:var(--yana-ink-dim)]">
                     {work.note}
@@ -264,7 +272,7 @@ export default function YanaPage() {
                     {work.medium} · {work.dimensions}
                   </p>
                   <div className="mt-4">
-                    <GhostLink href={artist.whatsappLink}>Consultar</GhostLink>
+                    <GhostLink href={`/yana/obras/${work.slug}`}>Ver la obra</GhostLink>
                   </div>
                 </div>
               </Reveal>
