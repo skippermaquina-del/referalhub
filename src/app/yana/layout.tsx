@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { Ambient, TiltCards } from "@/components/yana/Ambient";
+import { HummingbirdCursor } from "@/components/yana/HummingbirdCursor";
 import { Inter, Playfair_Display, Petit_Formal_Script } from "next/font/google";
 import { artist } from "@/data/yana";
 import "./yana.css";
@@ -65,7 +67,10 @@ export default function YanaLayout({
       lang="es-AR"
       className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}
     >
+      <Ambient />
       {children}
+      <HummingbirdCursor />
+      <TiltCards />
       {/* Medición solo en el sitio de Yana: esta app sirve varios y los demás
           no pidieron analítica. Vercel Web Analytics no usa cookies ni
           identifica personas, así que no hace falta cartel de consentimiento. */}

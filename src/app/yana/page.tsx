@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
+import { GoldDust } from "@/components/yana/GoldDust";
 import { Nav } from "@/components/yana/Nav";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Parallax } from "@/components/yana/Parallax";
@@ -118,6 +119,9 @@ export default function YanaPage() {
             />
           </Parallax>
         </div>
+        {/* Polvo dorado sobre la obra, por debajo del velo y del texto. */}
+        <GoldDust targetId="inicio" />
+
         {/* Velo oscuro, no claro: el titular va en blanco y la obra de portada
             es luminosa. El degradado anterior se calibró contra el lienzo
             generativo, que era oscuro, y con una foto real borraba el texto. */}
@@ -247,7 +251,7 @@ export default function YanaPage() {
                 key={work.slug}
                 as="li"
                 delay={index * 100}
-                className="group overflow-hidden rounded-[20px] bg-white"
+                className="yana-tilt group overflow-hidden rounded-[20px] bg-white"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[color:var(--yana-paper-dim)]">
                   <Artwork

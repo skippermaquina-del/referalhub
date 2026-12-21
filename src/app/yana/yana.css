@@ -93,6 +93,150 @@ html:has(.yana) {
   display: none;
 }
 
+/* ---------------------------------------------------------------------------
+   Ambiente: fondo vivo, cursor colibrí y profundidad
+   ---------------------------------------------------------------------------
+   Recuperado del sitio que la artista mantenía a mano. Todo queda anulado
+   bajo `prefers-reduced-motion`, y el cursor solo existe con ratón real. */
+
+.yana-ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.yana-ambient span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.yana-ambient span:nth-child(1) {
+  width: 440px;
+  height: 440px;
+  top: -6%;
+  left: -6%;
+  opacity: 0.42;
+  background: radial-gradient(circle, #d6bc85, transparent 70%);
+  animation: yana-drift-a 24s ease-in-out infinite;
+}
+
+.yana-ambient span:nth-child(2) {
+  width: 400px;
+  height: 400px;
+  top: 32%;
+  right: -10%;
+  opacity: 0.24;
+  background: radial-gradient(circle, #1e2b47, transparent 70%);
+  animation: yana-drift-b 30s ease-in-out infinite;
+}
+
+.yana-ambient span:nth-child(3) {
+  width: 380px;
+  height: 380px;
+  bottom: -12%;
+  left: 18%;
+  opacity: 0.4;
+  background: radial-gradient(circle, #b8944d, transparent 70%);
+  animation: yana-drift-c 28s ease-in-out infinite;
+}
+
+@keyframes yana-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.08); }
+}
+
+@keyframes yana-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -30px) scale(1.05); }
+}
+
+@keyframes yana-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -50px) scale(1.1); }
+}
+
+/* El contenido va por encima del ambiente. */
+.yana main,
+.yana header,
+.yana footer,
+.yana section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inclinación 3D de las tarjetas de obra. */
+.yana-tilt {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Cursor colibrí --- */
+.yana-cursor-hummingbird {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 75px;
+  pointer-events: none;
+  z-index: 10001;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.yana-cursor-hummingbird[data-active] {
+  opacity: 1;
+}
+
+.yana-bird-rotor {
+  width: 76px;
+  height: 75px;
+  transform-origin: 45% 45%;
+  filter: drop-shadow(0 6px 10px rgba(15, 25, 35, 0.25));
+}
+
+.yana-bird-img {
+  display: block;
+  width: 76px;
+  height: 75px;
+  animation: yana-bird-hover 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes yana-bird-hover {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* Estela de polvo dorado que deja al moverse. */
+.yana-sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  background: radial-gradient(circle, #f9f1e2, #d6bc85 55%, transparent 75%);
+  animation: yana-sparkle-fade 0.85s ease-out forwards;
+}
+
+@keyframes yana-sparkle-fade {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--yana-sx, 0px), 22px) scale(0.25); }
+}
+
+/* Con el colibrí puesto se esconde el puntero del sistema. */
+@media (hover: hover) and (pointer: fine) {
+  body.yana-has-pet,
+  body.yana-has-pet a,
+  body.yana-has-pet button {
+    cursor: none;
+  }
+}
+
 /* Barra sin fondo, sobre la obra de portada.
    Los enlaces son oscuros por defecto porque el resto del sitio es crema; ahí
    arriba hay una foto a sangre y necesitan invertirse para leerse. Al hacer
@@ -135,6 +279,24 @@ html:has(.yana) {
   .yana-reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  /* Con la misma especificidad que las reglas que las animan: `span` a secas
+     pierde contra `span:nth-child(n)` y el fondo seguía moviéndose. */
+  .yana-ambient span:nth-child(1),
+  .yana-ambient span:nth-child(2),
+  .yana-ambient span:nth-child(3),
+  .yana-bird-img {
+    animation: none;
+  }
+
+  .yana-cursor-hummingbird,
+  .yana-sparkle {
+    display: none;
+  }
+
+  .yana-tilt {
     transition: none;
   }
 
