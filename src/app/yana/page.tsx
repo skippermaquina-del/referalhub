@@ -115,9 +115,12 @@ export default function YanaPage() {
             />
           </Parallax>
         </div>
+        {/* Velo oscuro, no claro: el titular va en blanco y la obra de portada
+            es luminosa. El degradado anterior se calibró contra el lienzo
+            generativo, que era oscuro, y con una foto real borraba el texto. */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-[color:var(--yana-paper)]/25 via-[color:var(--yana-paper)]/10 to-[color:var(--yana-paper)]"
+          className="absolute inset-0 bg-gradient-to-t from-[#0f1923]/90 via-[#0f1923]/45 to-[#0f1923]/15"
         />
 
         <div className="relative mx-auto w-full max-w-[900px] px-5 pb-24 pt-32 sm:px-6">

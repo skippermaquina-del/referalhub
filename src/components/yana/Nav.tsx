@@ -59,7 +59,7 @@ export function Nav() {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         scrolled || open
           ? "border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)]/85 [backdrop-filter:saturate(180%)_blur(20px)]"
-          : "border-b border-transparent"
+          : "yana-nav-clear border-b border-transparent"
       }`}
     >
       <nav
@@ -123,7 +123,7 @@ export function Nav() {
           className="-mr-2 flex h-10 w-10 items-center justify-center md:hidden"
         >
           <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
-          <span aria-hidden className="relative block h-[10px] w-[18px]">
+          <span aria-hidden className="yana-burger relative block h-[10px] w-[18px]">
             <span
               className={`absolute left-0 block h-px w-full bg-[color:var(--yana-ink)] transition-transform duration-300 ${
                 open ? "top-[5px] rotate-45" : "top-0"

@@ -93,6 +93,25 @@ html:has(.yana) {
   display: none;
 }
 
+/* Barra sin fondo, sobre la obra de portada.
+   Los enlaces son oscuros por defecto porque el resto del sitio es crema; ahí
+   arriba hay una foto a sangre y necesitan invertirse para leerse. Al hacer
+   scroll la barra toma fondo claro y vuelven a su color. */
+.yana-nav-clear a,
+.yana-nav-clear button {
+  color: #fff;
+}
+
+.yana-nav-clear .yana-burger span {
+  background: #fff;
+}
+
+/* Un realce suave: sobre zonas claras del cuadro el blanco solo no alcanza. */
+.yana-nav-clear nav > ul a,
+.yana-nav-clear nav > div > a {
+  text-shadow: 0 1px 10px rgba(15, 25, 35, 0.55);
+}
+
 /* Firma del estudio en el pie. Discreta a propósito: el pie es de la artista,
    y el símbolo sólo tiene que estar, no competir con el logo de arriba. */
 .yana-eyeodin {
