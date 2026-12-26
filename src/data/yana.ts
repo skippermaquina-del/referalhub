@@ -23,6 +23,8 @@ export type Palette = {
 export type Artwork = {
   slug: string;
   title: string;
+  /** Slug de la colección a la que pertenece. Agrupa el visor de colección. */
+  collection: string;
   /** Frase corta en cursiva, solo la obra destacada la usa. */
   tagline?: string;
   medium: string;
@@ -129,6 +131,7 @@ export const artist = {
 export const works: Artwork[] = [
   {
     slug: "entre-mar-y-arena",
+    collection: "abstracto",
     title: "Entre Mar y Arena",
     tagline: "Fluir es recordar quién sos",
     medium: "Acrílico con textura y detalles en dorado",
@@ -143,6 +146,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "atardecer-sobre-el-mar",
+    collection: "realismo",
     title: "Atardecer sobre el mar",
     medium: "Acrílico sobre lienzo",
     dimensions: "60 × 80 cm",
@@ -156,6 +160,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "hacia-el-horizonte",
+    collection: "figurativo-contemporaneo",
     title: "Hacia el Horizonte",
     medium: "Óleo y acrílico sobre lienzo",
     dimensions: "50 × 70 cm",
@@ -169,6 +174,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "abundancia-en-cristal",
+    collection: "naturaleza-muerta",
     title: "Abundancia en Cristal",
     medium: "Acrílico sobre lienzo",
     dimensions: "60 × 100 cm",
@@ -182,6 +188,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "donde-nace-la-calma",
+    collection: "realismo",
     title: "Donde Nace la Calma",
     medium: "Óleo sobre tela",
     dimensions: "70 × 80 cm",
@@ -195,6 +202,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "el-guardian-de-la-noche",
+    collection: "realismo",
     title: "El Guardián de la Noche",
     medium: "Óleo sobre tela",
     dimensions: "60 × 70 cm",
@@ -210,6 +218,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "mirada-salvaje",
+    collection: "realismo",
     title: "Mirada Salvaje",
     medium: "Óleo sobre tela",
     dimensions: "60 × 80 cm",
@@ -225,6 +234,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "mirada-de-ebano",
+    collection: "realismo",
     title: "Mirada de Ébano",
     medium: "Óleo sobre lienzo",
     dimensions: "120 × 80 cm",
@@ -240,6 +250,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "dos-plumas",
+    collection: "abstracto",
     title: "Dos Plumas",
     medium: "Acrílico sobre lienzo",
     dimensions: "30 × 80 cm",
@@ -253,6 +264,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "marea-dorada",
+    collection: "realismo",
     title: "Marea Dorada",
     medium: "Acrílico sobre lienzo",
     dimensions: "50 × 100 cm",
@@ -266,6 +278,7 @@ export const works: Artwork[] = [
   },
   {
     slug: "abundancia-natural",
+    collection: "naturaleza-muerta",
     title: "Abundancia Natural",
     medium: "Acrílico sobre lienzo (tríptico)",
     dimensions: "150 × 100 cm",

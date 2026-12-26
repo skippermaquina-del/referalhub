@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
+import { CollectionViewer } from "@/components/yana/CollectionViewer";
 import { GoldDust } from "@/components/yana/GoldDust";
 import { Nav } from "@/components/yana/Nav";
 import { GoldLine } from "@/components/yana/GoldLine";
@@ -291,40 +292,15 @@ export default function YanaPage() {
           <Reveal className="text-center">
             <Eyebrow>Colecciones</Eyebrow>
             <h2 className="mx-auto mt-5 max-w-[20ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
-              Tres caminos, una misma búsqueda.
+              Cuatro caminos, una misma búsqueda.
             </h2>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {collections.map((entry, index) => (
-              <Reveal
-                key={entry.slug}
-                as="article"
-                delay={index * 100}
-                className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-black"
-              >
-                <Parallax strength={0.1} className="absolute inset-x-0 -top-[8%] h-[116%]">
-                  <Artwork
-                    subject={entry}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="h-full w-full"
-                  />
-                </Parallax>
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                />
-                <div className="relative flex h-full flex-col justify-end p-7">
-                  <h3 className="font-[family-name:var(--font-yana-serif)] text-[26px] font-semibold text-white">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-[1.5] text-white/75">
-                    {entry.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <CollectionViewer
+            collections={collections}
+            works={works}
+            whatsappLink={artist.whatsappLink}
+          />
         </div>
       </section>
 
