@@ -10,6 +10,7 @@ import { Parallax } from "@/components/yana/Parallax";
 import { Reveal } from "@/components/yana/Reveal";
 import {
   artist,
+  blogIntro,
   blogPosts,
   collections,
   portraitShot,
@@ -374,31 +375,53 @@ export default function YanaPage() {
       <section id="blog" className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
           <Reveal className="text-center">
-            <Eyebrow>Blog</Eyebrow>
+            <Eyebrow>{blogIntro.eyebrow}</Eyebrow>
             <h2 className="mx-auto mt-5 max-w-[20ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
-              Sobre el oficio y sobre la casa.
+              {blogIntro.title}
             </h2>
+            <p className="mx-auto mt-4 max-w-[44ch] text-[17px] text-[color:var(--yana-ink-dim)]">
+              {blogIntro.subtitle}
+            </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          <Reveal delay={90} className="mx-auto mt-10 max-w-[62ch] text-center">
+            {blogIntro.lead.map((linea, index) => (
+              <p
+                key={index}
+                className="mt-4 text-[16px] leading-[1.75] text-[color:var(--yana-ink-dim)] first:mt-0"
+              >
+                {linea}
+              </p>
+            ))}
+          </Reveal>
+
+          <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post, index) => (
               <Reveal
                 key={post.slug}
-                delay={index * 90}
-                className="rounded-[20px] border border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)] p-8"
+                as="li"
+                delay={(index % 3) * 90}
+                className="rounded-[20px] border border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)] transition-colors hover:border-[color:var(--yana-accent)]"
               >
-                <span className="inline-block rounded-full bg-[color:var(--yana-hairline)] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[color:var(--yana-ink-dim)]">
-                  {post.status}
-                </span>
-                <h3 className="mt-4 font-[family-name:var(--font-yana-serif)] text-[21px] font-semibold text-[color:var(--yana-ink)]">
-                  {post.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
-                  {post.excerpt}
-                </p>
+                <Link href={`/yana/blog/${post.slug}`} className="group flex h-full flex-col p-8">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[color:var(--yana-accent-dim)]">
+                    {post.eyebrow}
+                  </span>
+                  <h3 className="mt-3 font-[family-name:var(--font-yana-serif)] text-[21px] font-semibold leading-[1.25] text-[color:var(--yana-ink)]">
+                    {post.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
+                    {post.excerpt}
+                  </p>
+                  {/* `mt-auto` alinea la llamada abajo: si no, cada tarjeta la
+                      pone a distinta altura según el largo del resumen. */}
+                  <span className="mt-auto pt-6 inline-block text-[12px] font-medium uppercase tracking-[0.14em] text-[color:var(--yana-ink)] transition-colors group-hover:text-[color:var(--yana-accent-dim)]">
+                    Leer el artículo →
+                  </span>
+                </Link>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

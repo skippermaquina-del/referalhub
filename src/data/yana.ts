@@ -56,11 +56,24 @@ export type Collection = {
   image?: string;
 };
 
+/** Un trozo de artículo. El cuerpo es una lista de estos. */
+export type BlogBlock =
+  | { kind: "parrafo"; text: string }
+  | { kind: "subtitulo"; text: string }
+  /** Lista de la ficha de obra: `term` es la etiqueta en negrita. */
+  | { kind: "lista"; items: { term?: string; text: string }[] };
+
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Etiqueta de sección: «Historias detrás de la obra», «Mi recorrido»… */
+  eyebrow: string;
   excerpt: string;
-  status: string;
+  /** Slug de la obra que ilustra el artículo, si habla de una. */
+  work?: string;
+  body: BlogBlock[];
+  /** Enlace con el que cierra el artículo. */
+  link?: { text: string; href: string };
 };
 
 // Paletas extraídas de los degradados reales de ysartofsoul.com.
@@ -335,19 +348,224 @@ export const portraitShot = {
   palette: realismo,
 };
 
+/** Introducción de la sección, tal como la escribió ella. */
+export const blogIntro = {
+  eyebrow: "Blog · Desde el taller",
+  title: "Entre pinceles y emociones",
+  subtitle: "El universo artístico de Yana Samsonova",
+  lead: [
+    "Bienvenidos a mi mundo.",
+    "Pintar es una manera de expresar aquello que muchas veces las palabras no consiguen transmitir.",
+    "Cada lienzo es un viaje. Hay colores que cuentan historias, luces que despiertan recuerdos y formas que nacen de emociones difíciles de explicar.",
+    "No pinto solamente lo que veo. Me interesa transmitir lo que siento, descubrir la belleza en los detalles y dejar una parte de mi alma en cada obra.",
+    "Este espacio nace para compartir ese recorrido: mis pinturas, mis búsquedas, mis inspiraciones y las pequeñas historias que viven detrás de cada lienzo.",
+  ],
+};
+
 export const blogPosts: BlogPost[] = [
   {
-    slug: "arte-y-decoracion",
-    title: "Arte y decoración",
-    excerpt:
-      "Cómo elegir una obra según la luz, el tamaño de la pared y los colores que ya tenés en casa.",
-    status: "Próximamente",
+    slug: "el-mar-que-guarda-la-luz",
+    title: "El mar que guarda la luz",
+    eyebrow: "Historias detrás de la obra",
+    excerpt: "Una historia de movimiento, libertad y esperanza.",
+    body: [
+      { kind: "parrafo", text: "Hay algo en el mar que siempre me invita a detenerme." },
+      {
+        kind: "parrafo",
+        text: "Su movimiento constante, sus cambios de luz, sus profundidades y esa capacidad de ser tranquilo y poderoso al mismo tiempo.",
+      },
+      {
+        kind: "parrafo",
+        text: "En esta obra quise representar un encuentro entre el cielo y el agua. El sol desciende hacia el horizonte y deja sobre las olas un camino dorado que parece conducir hacia algún lugar desconocido.",
+      },
+      {
+        kind: "parrafo",
+        text: "Los azules representan la profundidad y la inmensidad. Los destellos amarillos y dorados aportan calidez y recuerdan que incluso en medio del movimiento siempre podemos encontrar luz.",
+      },
+      {
+        kind: "parrafo",
+        text: "Las olas no están quietas, como tampoco lo estamos nosotros. Cambiamos, avanzamos, nos transformamos.",
+      },
+      {
+        kind: "parrafo",
+        text: "Quizás por eso el mar tiene tanto significado para mí: porque nunca es exactamente el mismo y, sin embargo, siempre conserva su esencia.",
+      },
+      { kind: "subtitulo", text: "Ficha de la obra" },
+      {
+        kind: "lista",
+        items: [
+          { term: "Técnica", text: "Acrílico sobre lienzo." },
+          { term: "Medidas", text: "120 × 80 cm." },
+          { term: "Artista", text: "Yana Samsonova." },
+        ],
+      },
+    ],
   },
   {
-    slug: "proceso-creativo",
-    title: "Proceso creativo",
+    slug: "mirada-de-ebano",
+    title: "Mirada de Ébano",
+    eyebrow: "Historias detrás de la obra",
+    excerpt: "El misterio también tiene una mirada.",
+    work: "mirada-de-ebano",
+    body: [
+      {
+        kind: "parrafo",
+        text: "Hay animales que transmiten una fuerza extraordinaria sin necesidad de moverse.",
+      },
+      { kind: "parrafo", text: "La pantera negra es uno de ellos." },
+      {
+        kind: "parrafo",
+        text: "En esta obra me atrae especialmente el contraste entre la oscuridad de su pelaje y la intensidad de sus ojos verdes. Su mirada parece guardar un secreto, como si observara mucho más de lo que nosotros podemos imaginar.",
+      },
+      {
+        kind: "parrafo",
+        text: "El negro no es ausencia de color. Está lleno de matices, reflejos y profundidad. Los tonos azulados permiten descubrir sus formas y revelar la belleza de aquello que, a primera vista, parece completamente oscuro.",
+      },
+      {
+        kind: "parrafo",
+        text: "A su alrededor, el verde de la vegetación crea un mundo de vida y naturaleza.",
+      },
+      {
+        kind: "parrafo",
+        text: "Esta pantera representa para mí la elegancia, la independencia y la fuerza silenciosa.",
+      },
+      {
+        kind: "parrafo",
+        text: "Una presencia que no necesita imponerse para ser inolvidable.",
+      },
+      { kind: "subtitulo", text: "Ficha de la obra" },
+      {
+        kind: "lista",
+        items: [
+          { term: "Técnica", text: "Óleo sobre lienzo." },
+          { term: "Medidas", text: "120 × 80 cm." },
+          { term: "Estado", text: "En proceso." },
+          { term: "Artista", text: "Yana Samsonova." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mi-camino-entre-colores",
+    title: "Mi camino entre colores",
+    eyebrow: "Mi recorrido",
+    excerpt: "No creo que un artista deje de aprender alguna vez.",
+    body: [
+      {
+        kind: "parrafo",
+        text: "Cada obra me enseña algo nuevo. A veces descubro una combinación de colores que no había imaginado; otras veces tengo que volver sobre mis pasos, corregir, esperar y mirar nuevamente.",
+      },
+      {
+        kind: "parrafo",
+        text: "Me gusta experimentar con diferentes técnicas y temáticas. El realismo, la abstracción, los animales y los paisajes forman parte de mi búsqueda.",
+      },
+      {
+        kind: "parrafo",
+        text: "No quiero encerrarme en una sola forma de pintar. Quiero seguir descubriendo mi lenguaje artístico, conservar mi propia sensibilidad y permitir que cada obra tenga su personalidad.",
+      },
+      {
+        kind: "parrafo",
+        text: "Porque para mí el arte no consiste solamente en crear algo bonito.",
+      },
+      {
+        kind: "parrafo",
+        text: "Consiste en transmitir algo que permanezca en quien lo contempla.",
+      },
+    ],
+  },
+  {
+    slug: "asi-nace-una-obra",
+    title: "Así nace una obra: del boceto a la firma",
+    eyebrow: "Proceso creativo",
     excerpt:
-      "Del boceto a la última capa: cómo nace una obra con textura y por qué cada una lleva su tiempo.",
-    status: "Próximamente",
+      "Un cuadro no se pinta de una sola vez. Se construye en capas, y cada capa necesita su tiempo.",
+    body: [
+      {
+        kind: "parrafo",
+        text: "Todo empieza con una idea: una mirada, el horizonte, la luz sobre el agua. Antes de tocar el lienzo hago un boceto para decidir dónde va lo importante y cómo se va a mover la mirada dentro del cuadro.",
+      },
+      { kind: "subtitulo", text: "Las capas" },
+      {
+        kind: "parrafo",
+        text: "Primero cubro el lienzo con una base de color que marca el clima general de la obra. Encima voy sumando capas: las formas grandes, después los volúmenes y al final los detalles. En una obra como «El Guardián de la Noche», casi monocromática, el trabajo está en los matices del negro y del gris, para que los ojos dorados sean lo primero que veas.",
+      },
+      { kind: "subtitulo", text: "Óleo y acrílico, cada uno con su ritmo" },
+      {
+        kind: "parrafo",
+        text: "El acrílico seca rápido y me deja trabajar texturas y superponer capas en poco tiempo. Lo uso, por ejemplo, en «Entre Mar y Arena», que lleva textura y detalles en dorado. El óleo seca despacio, a veces durante días, y eso permite fundir los colores con mucha suavidad. Por eso una obra al óleo puede llevar semanas.",
+      },
+      { kind: "subtitulo", text: "La firma" },
+      {
+        kind: "parrafo",
+        text: "Cuando la obra está terminada la firmo, y viaja con su certificado de autenticidad.",
+      },
+    ],
+    link: { text: "Ver el video del proceso en el taller", href: "/yana#proceso" },
+  },
+  {
+    slug: "elegir-un-cuadro-para-el-living",
+    title: "Cómo elegir un cuadro para el living",
+    eyebrow: "Arte y decoración",
+    excerpt:
+      "El living es el lugar donde más se cuelgan obras de arte. Tres decisiones hacen la diferencia: tamaño, altura y luz.",
+    body: [
+      { kind: "subtitulo", text: "El tamaño" },
+      {
+        kind: "parrafo",
+        text: "Si el cuadro va sobre un sillón o un aparador, una medida que funciona bien es que ocupe alrededor de dos tercios del ancho del mueble. Un cuadro chico sobre un sillón grande se pierde; uno demasiado grande lo aplasta. Por ejemplo, «Entre Mar y Arena» mide 1,00 × 0,80 m y puede ser la pieza principal de una pared entera, mientras que «Dos Plumas», de 30 × 80 cm, funciona bien en espacios angostos.",
+      },
+      { kind: "subtitulo", text: "La altura" },
+      {
+        kind: "parrafo",
+        text: "El centro de la obra queda cómodo a la altura de los ojos, entre 1,45 y 1,55 m del piso. Sobre un mueble, dejá unos 20 a 25 cm entre el borde del mueble y el cuadro.",
+      },
+      { kind: "subtitulo", text: "La luz" },
+      {
+        kind: "parrafo",
+        text: "Evitá el sol directo sobre la obra: con los años apaga los colores. Una luz cálida que la ilumine desde arriba resalta las texturas y los detalles en dorado.",
+      },
+      { kind: "subtitulo", text: "El color" },
+      {
+        kind: "parrafo",
+        text: "No hace falta que el cuadro combine con todo. Alcanza con que repita uno o dos colores del ambiente, el de un almohadón o el de una madera, para que se sienta parte del espacio.",
+      },
+    ],
+    link: {
+      text: "Escribime con una foto de la pared y te ayudo a elegir",
+      href: "https://wa.me/5492804612293",
+    },
+  },
+  {
+    slug: "original-o-lamina",
+    title: "Cuadro original o lámina: qué estás comprando",
+    eyebrow: "Antes de comprar",
+    excerpt:
+      "Un cuadro original es una pieza única, pintada a mano. Esto es lo que te llevás cuando comprás una de mis obras.",
+    body: [
+      { kind: "subtitulo", text: "Original no es lo mismo que impresión" },
+      {
+        kind: "parrafo",
+        text: "Una lámina o un canvas impreso reproduce una imagen y se puede fabricar muchas veces. Un original es la obra misma: tiene relieve, pinceladas y capas que se ven de cerca y cambian con la luz. Cada una de mis obras existe una sola vez.",
+      },
+      { kind: "subtitulo", text: "Qué incluye la compra" },
+      {
+        kind: "lista",
+        items: [
+          { text: "La obra original, firmada." },
+          { text: "Su certificado de autenticidad." },
+          { text: "Envío a todo el país." },
+        ],
+      },
+      { kind: "subtitulo", text: "Derechos de autor" },
+      {
+        kind: "parrafo",
+        text: "Comprar una obra te da la propiedad de la pieza física. Los derechos de autor siguen siendo de la artista, que puede mostrar y reproducir la imagen de la obra incluso después de vendida.",
+      },
+      { kind: "subtitulo", text: "Obras vendidas y encargos" },
+      {
+        kind: "parrafo",
+        text: "Si una obra que te gusta ya está vendida, puedo pintar una nueva, inspirada en ella. No va a ser una copia, porque cada pieza es única, pero sí una obra con el mismo espíritu, pensada para tu espacio.",
+      },
+    ],
   },
 ];

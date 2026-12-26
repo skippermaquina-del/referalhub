@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { blogPosts } from "@/data/blog";
 import { servicePages } from "@/data/allegiant-services";
-import { works } from "@/data/yana";
+import { blogPosts as yanaPosts, works } from "@/data/yana";
 
 const ALLEGIANT_HOST = "allegiantappliance.com";
 const YANA_HOST = "ysartofsoul.com";
@@ -15,8 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = ((await headers()).get("host") ?? "").toLowerCase();
 
   if (host.endsWith(YANA_HOST)) {
-    // En este dominio la raíz sirve /yana y cada obra vive en /obras/<slug>,
-    // así que el prefijo interno no aparece aquí.
+    // En este dominio la raíz sirve /yana, cada obra vive en /obras/<slug> y
+    // cada artículo en /blog/<slug>: el prefijo interno no aparece aquí.
     const origin = `https://www.${YANA_HOST}`;
     return [
       { url: origin, changeFrequency: "monthly", priority: 1 },
@@ -24,6 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${origin}/obras/${work.slug}`,
         changeFrequency: "monthly" as const,
         priority: 0.8,
+      })),
+      ...yanaPosts.map((post) => ({
+        url: `${origin}/blog/${post.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
       })),
     ];
   }

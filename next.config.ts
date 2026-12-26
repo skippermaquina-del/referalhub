@@ -64,6 +64,12 @@ const nextConfig: NextConfig = {
           has: [{ type: "host" as const, value: YANA_PRIMARY }],
           destination: "/yana/obras/:slug",
         },
+        // Lo mismo para cada artículo del blog.
+        {
+          source: "/blog/:slug",
+          has: [{ type: "host" as const, value: YANA_PRIMARY }],
+          destination: "/yana/blog/:slug",
+        },
       ],
     };
   },
