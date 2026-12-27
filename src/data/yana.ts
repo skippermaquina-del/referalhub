@@ -569,3 +569,54 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+/**
+ * La subasta.
+ *
+ * La primera edición cerró el 8 de noviembre de 2026. La sección se dibuja
+ * según `status`: con «finalizada» no hay cuenta atrás ni formulario de oferta
+ * —un reloj en cero y un formulario muerto es lo que hacía ver el sitio
+ * abandonado—, sólo el registro de lo que fue y el enlace a la obra. Para abrir
+ * una segunda edición alcanza con poner `status` en «abierta», cambiar
+ * `closesAt` y, si hace falta, la obra y los importes.
+ */
+export const auction = {
+  status: "finalizada" as "abierta" | "finalizada",
+  edition: "Primera edición",
+  /** Slug de la obra subastada, en `works`. */
+  work: "dos-plumas",
+  /** Cierre con desfase de Argentina. De aquí salen la cuenta atrás y las
+   *  fechas que se leen en pantalla: una sola fuente, para que no puedan
+   *  contradecirse. */
+  closesAt: "2026-11-08T21:00:00-03:00",
+  openingBid: "US$ 350",
+  minIncrement: "US$ 25",
+  /** Texto de la edición abierta. */
+  lead:
+    "Por única vez, el precio lo definen ustedes: ofertá antes del cierre y llevate un original de Yana.",
+  /** Texto una vez cerrada. */
+  closedNote:
+    "La subasta terminó. La obra sigue disponible: escribime y la hablamos.",
+  steps: [
+    {
+      title: "Ofertá",
+      detail:
+        "Desde US$ 350, subiendo de a US$ 25 sobre la oferta más alta anunciada.",
+    },
+    {
+      title: "Seguí la subasta",
+      detail:
+        "Yana confirma cada oferta y publica la más alta en sus historias de Instagram.",
+    },
+    {
+      title: "Cierre en vivo",
+      detail:
+        "Cierra con un vivo de Instagram a la hora anunciada. Gana la oferta más alta.",
+    },
+    {
+      title: "Pago y envío",
+      detail:
+        "Transferencia, efectivo o Mercado Pago dentro de las 48 hs. Envío a todo el país.",
+    },
+  ],
+};

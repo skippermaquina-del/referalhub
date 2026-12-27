@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
+import { Auction } from "@/components/yana/Auction";
 import { CollectionViewer } from "@/components/yana/CollectionViewer";
 import { GoldDust } from "@/components/yana/GoldDust";
 import { Nav } from "@/components/yana/Nav";
@@ -10,6 +11,7 @@ import { Parallax } from "@/components/yana/Parallax";
 import { Reveal } from "@/components/yana/Reveal";
 import {
   artist,
+  auction,
   blogIntro,
   blogPosts,
   collections,
@@ -18,6 +20,7 @@ import {
 } from "@/data/yana";
 
 const [featured, ...restWorks] = works;
+const auctionWork = works.find((work) => work.slug === auction.work);
 
 /** Etiqueta pequeña en versalitas que abre cada sección, con el trazo
  * dorado en movimiento del isotipo real como firma. */
@@ -424,6 +427,11 @@ export default function YanaPage() {
           </ul>
         </div>
       </section>
+
+      {/* --------------------------------------------------------------- subasta */}
+      {auctionWork && (
+        <Auction auction={auction} work={auctionWork} whatsappLink={artist.whatsappLink} />
+      )}
 
       {/* -------------------------------------------------------------- contacto */}
       <section

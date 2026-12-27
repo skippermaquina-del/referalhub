@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { artist } from "@/data/yana";
+import { artist, auction } from "@/data/yana";
 
 const links = [
   { href: "#obras", label: "Obras" },
@@ -10,6 +10,11 @@ const links = [
   { href: "#sobre-mi", label: "Sobre mí" },
   { href: "#proceso", label: "Proceso" },
   { href: "#blog", label: "Blog" },
+  // La subasta sólo entra al menú mientras está abierta: mandar a la gente a
+  // una subasta cerrada es gastar el único lugar visible que tiene el menú.
+  ...(auction.status === "abierta"
+    ? [{ href: "#subasta", label: "Subasta" }]
+    : []),
   { href: "#contacto", label: "Contacto" },
 ];
 
