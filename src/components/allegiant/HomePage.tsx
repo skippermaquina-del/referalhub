@@ -36,7 +36,8 @@ function structuredData(lang: Lang) {
     telephone: business.phoneDisplay,
     areaServed: serviceAreas.map((name) => ({ "@type": "City", name })),
     knowsLanguage: ["en", "es"],
-    sameAs: [business.youtubeUrl, business.tiktokUrl],
+    sameAs: [business.googleMapsUrl, business.youtubeUrl, business.tiktokUrl],
+    hasMap: business.googleMapsUrl,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

@@ -22,9 +22,11 @@ export const business = {
    */
   youtubeUrl: "https://www.youtube.com/@AllegiantAppliances",
   tiktokUrl: "https://www.tiktok.com/@allegiantappliances",
+  /** Perfil de Allegiant en Google Maps (Google Business Profile). */
+  googleMapsUrl: "https://maps.app.goo.gl/TxQ6iXV4XCnBrSp36",
   reviewsUrl:
     process.env.NEXT_PUBLIC_ALLEGIANT_REVIEWS_URL ??
-    "https://share.google/dUAHoST79DXRbFNId",
+    "https://maps.app.goo.gl/TxQ6iXV4XCnBrSp36",
   writeReviewUrl:
     process.env.NEXT_PUBLIC_ALLEGIANT_WRITE_REVIEW_URL ??
     "https://www.google.com/search?q=Allegiant+Appliances+Inc+reviews",
