@@ -2867,3 +2867,9 @@ input:focus-visible + .al-tools-box {
 .al-eyeodin:focus-visible {
   opacity: 0.9;
 }
+
+/* Texto oscuro sobre naranja, como el botón "Call" (contraste 6.4:1).
+   La regla general de botones (.allegiant button) lo pisaba con el color crema. */
+.allegiant .al-nav-book {
+  color: #08101e;
+}

@@ -24,6 +24,7 @@ export function buildMetadata(lang: Lang, page: "home" | "tour"): Metadata {
       description,
       type: "website",
       locale: lang === "es" ? "es_US" : "en_US",
+      images: [{ url: "/allegiant/opengraph-image.jpg", width: 1200, height: 630, alt: "Allegiant Appliances — appliance repair in Los Angeles" }],
     },
   };
 }
