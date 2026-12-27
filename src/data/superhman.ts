@@ -26,6 +26,12 @@ export const business = {
   testimonials: [] as { text: string; who: string }[],
   /** Calificación y cantidad de reseñas; `null` oculta el dato. */
   reviewStats: null as { rating: string; count: number } | null,
+  /**
+   * Ciudades puntuales donde Andy realmente toma trabajos, para que alguien
+   * de esa zona sienta "esto es para mí" en vez de leer solo "Broward".
+   * Vacío oculta la sección — confirmar la lista real antes de cargarla.
+   */
+  serviceCities: [] as string[],
 };
 
 /** Precios "desde". Los mismos del volante de puerta, ya impreso. */
@@ -56,6 +62,7 @@ export const copy = {
       { n: "03", t: "Fixed this week", d: "One person shows up, on the day we agreed." },
     ],
     trust: ["Free estimates", "Same-week appointments", "English · Español · Русский"],
+    areasLabel: "Local to",
     formTitle: "Tell me what needs fixing",
     formLead: "I answer the same day. Nothing is charged for the estimate.",
     f: {
@@ -95,6 +102,7 @@ export const copy = {
       { n: "03", t: "Resuelto esta semana", d: "Va una persona, el día que acordamos." },
     ],
     trust: ["Presupuesto gratis", "Turnos en la misma semana", "English · Español · Русский"],
+    areasLabel: "Trabajo en",
     formTitle: "Contame qué hay que arreglar",
     formLead: "Contesto el mismo día. El presupuesto no se cobra.",
     f: {

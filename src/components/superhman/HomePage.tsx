@@ -58,6 +58,20 @@ export function Footer({ lang }: { lang: Lang }) {
   );
 }
 
+export function MobileCta({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+  return (
+    <div className="sh-mobilecta">
+      <a className="sh-mobilecta-call" href={`tel:${business.phoneHref}`}>
+        {t.nav.call}
+      </a>
+      <a className="sh-mobilecta-ask" href="#ask">
+        {t.heroCta}
+      </a>
+    </div>
+  );
+}
+
 export function HomePage({ lang }: { lang: Lang }) {
   const t = copy[lang];
 
@@ -113,6 +127,16 @@ export function HomePage({ lang }: { lang: Lang }) {
             <span key={x}>{x}</span>
           ))}
         </div>
+        {business.serviceCities.length > 0 && (
+          <div className="sh-areas">
+            <span className="sh-areas-label">{t.areasLabel}</span>
+            {business.serviceCities.map((c) => (
+              <span className="sh-areas-chip" key={c}>
+                {c}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="sh-form-sec" id="ask">
@@ -124,6 +148,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       <Footer lang={lang} />
+      <MobileCta lang={lang} />
     </div>
   );
 }
