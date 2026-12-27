@@ -4,6 +4,7 @@ import { AllegiantShell } from "@/components/allegiant/AllegiantShell";
 import { Header } from "@/components/allegiant/Header";
 
 export const metadata = {
+  alternates: { canonical: "/allegiant/es/about", languages: { en: "/allegiant/about", es: "/allegiant/es/about" } },
   title: "Acerca de Allegiant Appliances | Reparaciones Expertas en LA",
   description: "Conoce a Vadim, dueño de Allegiant Appliances Inc. 5+ años de experiencia reparando electrodomésticos premium en Los Angeles.",
 };

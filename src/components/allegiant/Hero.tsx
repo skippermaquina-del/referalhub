@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { business, copy, heroImages, paths, type Lang } from "@/data/allegiant";
-import { scanGallery, scanText } from "@/data/allegiant-stories";
+import { business, copy, heroImages, type Lang } from "@/data/allegiant";
+import { scanGallery } from "@/data/allegiant-stories";
 import { useBooking } from "./AllegiantShell";
 import { ScanModal } from "./ScanModal";
 
@@ -58,12 +58,6 @@ export function Hero({ lang }: { lang: Lang }) {
         <p className="al-hero-diag">
           <strong>${business.diagnosticFee}</strong> {t.diagnostic}
         </p>
-        <div className="al-hero-actions">
-          <a className="al-link" href={paths(lang).tour}>{t.tour}</a>
-          <button type="button" className="al-link" style={{ background: "none", borderTop: 0, borderLeft: 0, borderRight: 0 }} onClick={() => setScan(true)}>
-            {scanText[lang].button}
-          </button>
-        </div>
       </div>
 
       <div

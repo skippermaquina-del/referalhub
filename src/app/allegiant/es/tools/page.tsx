@@ -4,6 +4,7 @@ import { Header } from "@/components/allegiant/Header";
 import { ToolsPage } from "@/components/allegiant/ToolsPage";
 
 export const metadata = {
+  alternates: { canonical: "/allegiant/es/tools", languages: { en: "/allegiant/tools", es: "/allegiant/es/tools" } },
   title: toolsCopy.es.meta.title,
   description: toolsCopy.es.meta.description,
 };

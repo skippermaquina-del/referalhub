@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { GoogleAds } from "@/components/allegiant/GoogleAds";
 import "./allegiant.css";
 
@@ -37,6 +38,7 @@ export default function AllegiantLayout({
     <div className={`${serif.variable} ${sans.variable} allegiant`}>
       <GoogleAds />
       {children}
+      <Analytics />
     </div>
   );
 }
