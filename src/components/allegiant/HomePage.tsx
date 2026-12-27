@@ -323,7 +323,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="al-footer-bottom">
             <span>© {new Date().getFullYear()} {business.name}</span>
             <span>{t.footer.mid}</span>
-            <EyeOdinCredit className="al-eyeodin" />
+            <EyeOdinCredit className="al-eyeodin" href="https://eyeodindesign.com" />
           </div>
         </footer>
       </AllegiantShell>

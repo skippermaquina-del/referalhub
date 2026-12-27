@@ -9,13 +9,20 @@
 
 type Props = {
   className?: string;
+  /** Destino del enlace. Si no se pasa, abre un correo (comportamiento original). */
+  href?: string;
 };
 
-export function EyeOdinCredit({ className }: Props) {
+const DEFAULT_HREF =
+  "mailto:skippermaquina@gmail.com?subject=Website%20by%20Eye%20Odin";
+
+export function EyeOdinCredit({ className, href = DEFAULT_HREF }: Props) {
+  const external = href.startsWith("http");
   return (
     <a
       className={className}
-      href="mailto:skippermaquina@gmail.com?subject=Website%20by%20Eye%20Odin"
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
       aria-label="Website by Eye Odin"
       title="Website by Eye Odin"
     >
