@@ -45,7 +45,7 @@ export const business = {
   /** Horario de atención de lunes a viernes (24 h). Los sábados son solo por solicitud especial. */
   weekdayHours: { opens: "09:00", closes: "19:00" },
   /** Oferta de la tarjeta de visita; `false` oculta la cinta superior. */
-  offerEnabled: false,
+  offerEnabled: true,
 };
 
 /** Rutas públicas de cada idioma. */
@@ -674,7 +674,7 @@ type Kind = { name: string; copy: string; faults: string[] };
 
 export const copy = {
   en: {
-    ribbon: { text: "Save your contact and get 20% off labor or maintenance.", cta: "Book now" },
+    ribbon: { text: "20% off maintenance and repair labor. Just mention it when you call or book.", cta: "Book now" },
     nav: { brands: "Brands", reviews: "Reviews", tour: "Home tour", about: "About us", blog: "Blog", faq: "FAQ", book: "Book a visit" },
     hero: {
       eyebrow: "Luxury & everyday brands",
@@ -846,7 +846,7 @@ export const copy = {
     },
   },
   es: {
-    ribbon: { text: "Guarda nuestro contacto y obtén 20 % de descuento en mano de obra o mantenimiento.", cta: "Reservar" },
+    ribbon: { text: "20 % de descuento en mantenimiento y mano de obra. Solo menciónalo al llamar o reservar.", cta: "Reservar" },
     nav: { brands: "Marcas", reviews: "Reseñas", tour: "Recorrido", about: "Nosotros", blog: "Blog", faq: "Preguntas", book: "Reservar visita" },
     hero: {
       eyebrow: "Marcas de lujo y de uso diario",
