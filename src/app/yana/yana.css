@@ -9,6 +9,14 @@
   --yana-ink-dim: rgba(22, 32, 58, 0.66);
   --yana-paper: #faf7f2;
   --yana-paper-dim: #f2ebe0;
+  /* Las mismas cremas, con velo. Las usan las secciones a todo lo ancho: en
+     opaco tapaban por completo las manchas que derivan detrás del sitio, que
+     es lo que le daba fondo vivo a la página. El cuerpo sigue pintando la
+     crema opaca por debajo, así que el color de fondo no cambia; lo único que
+     pasa es que ahora la deriva se ve a través. Las piezas chicas —la barra,
+     la placa del logo, los huecos de imagen— siguen opacas. */
+  --yana-paper-veil: rgba(250, 247, 242, 0.82);
+  --yana-paper-dim-veil: rgba(242, 235, 224, 0.82);
   --yana-hairline: rgba(22, 32, 58, 0.12);
   --yana-navy: #16203a;
   --yana-navy-deep: #0f1923;

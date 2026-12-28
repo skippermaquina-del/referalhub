@@ -84,7 +84,7 @@ export default async function ArticuloPage(props: PageProps<"/yana/blog/[slug]">
       />
 
       {/* Cabecera propia: el menú de la portada son anclas y aquí no llevan a ningún lado. */}
-      <header className="border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)]">
+      <header className="border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-5 sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
             <Image
@@ -225,7 +225,7 @@ export default async function ArticuloPage(props: PageProps<"/yana/blog/[slug]">
         </section>
       </article>
 
-      <footer className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]">
+      <footer className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]">
         <div className="mx-auto flex max-w-[1152px] flex-col items-center gap-4 px-5 py-12 text-center sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
             <Image

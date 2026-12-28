@@ -352,11 +352,21 @@ export const collections: Collection[] = [
 ];
 
 /** Retrato / imagen que acompaña la sección «La artista». */
+/**
+ * La imagen de «La artista». Es un cuadro del video del taller: su mano con
+ * el pincel sobre el jaguar a medio pintar. No es un retrato, pero es ella
+ * trabajando y es real, que es más de lo que daba el lienzo generativo que
+ * había antes: un rectángulo oscuro de bordes negros, lo único del sitio que
+ * no era ni foto ni obra. Cuando haya un retrato de verdad, va acá.
+ */
 export const portraitShot = {
   slug: "la-artista",
-  title: "Yana Samsonova",
+  title: "Yana Samsonova pintando en su taller",
   seed: 9142,
   palette: realismo,
+  image: "/yana/la-artista.jpg",
+  width: 576,
+  height: 576,
 };
 
 /** Introducción de la sección, tal como la escribió ella. */

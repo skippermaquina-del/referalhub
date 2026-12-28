@@ -189,7 +189,7 @@ export default function YanaPage() {
       </section>
 
       {/* --------------------------------------------------------- confianza */}
-      <section className="border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)]">
+      <section className="border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto grid max-w-[1152px] grid-cols-2 gap-y-10 px-5 py-14 sm:px-6 md:grid-cols-4">
           {artist.trust.map((item, index) => (
             <Reveal
@@ -210,7 +210,7 @@ export default function YanaPage() {
       </section>
 
       {/* -------------------------------------------------------------- obras */}
-      <section id="obras" className="bg-[color:var(--yana-paper)]">
+      <section id="obras" className="bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
           <Reveal className="text-center">
             <Eyebrow>Obras</Eyebrow>
@@ -319,7 +319,7 @@ export default function YanaPage() {
       </section>
 
       {/* --------------------------------------------------------- colecciones */}
-      <section id="colecciones" className="bg-[color:var(--yana-paper-dim)]">
+      <section id="colecciones" className="bg-[color:var(--yana-paper-dim-veil)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
           <Reveal className="text-center">
             <Eyebrow>Colecciones</Eyebrow>
@@ -337,7 +337,7 @@ export default function YanaPage() {
       </section>
 
       {/* ------------------------------------------------------------ sobre mí */}
-      <section id="sobre-mi" className="bg-[color:var(--yana-paper)]">
+      <section id="sobre-mi" className="bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto grid max-w-[1152px] items-center gap-12 px-5 py-24 sm:px-6 sm:py-32 md:grid-cols-2 md:gap-16">
           <Reveal>
             <div className="relative aspect-square overflow-hidden rounded-[24px] bg-[color:var(--yana-paper-dim)]">
@@ -379,7 +379,7 @@ export default function YanaPage() {
       {/* -------------------------------------------------------------- proceso */}
       <section
         id="proceso"
-        className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]"
+        className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]"
       >
         <div className="mx-auto grid max-w-[1152px] items-center gap-12 px-5 py-24 sm:px-6 sm:py-32 md:grid-cols-2 md:gap-16">
           <Reveal>
@@ -409,7 +409,7 @@ export default function YanaPage() {
       </section>
 
       {/* ----------------------------------------------------------------- blog */}
-      <section id="blog" className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim)]">
+      <section id="blog" className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
           <Reveal className="text-center">
             <Eyebrow>{blogIntro.eyebrow}</Eyebrow>
