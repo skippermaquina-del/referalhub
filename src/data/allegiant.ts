@@ -29,7 +29,7 @@ export const business = {
     "https://maps.app.goo.gl/TxQ6iXV4XCnBrSp36",
   writeReviewUrl:
     process.env.NEXT_PUBLIC_ALLEGIANT_WRITE_REVIEW_URL ??
-    "https://www.google.com/search?q=Allegiant+Appliances+Inc+reviews",
+    "https://g.page/r/CUOkXdCpZf3NEBM/review",
   /** Años de experiencia de Vadim en la zona (dato confirmado por el negocio). */
   yearsInArea: 5,
   /** Número de registro estatal de reparación de electrodomésticos. */
