@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
 import { Auction } from "@/components/yana/Auction";
+import { Avisame } from "@/components/yana/Avisame";
 import { Cafecito } from "@/components/yana/Cafecito";
 import { CollectionViewer } from "@/components/yana/CollectionViewer";
 import { GoldDust } from "@/components/yana/GoldDust";
@@ -510,6 +511,34 @@ export default function YanaPage() {
       {auctionWork && auction.status === "abierta" && (
         <Auction auction={auction} work={auctionWork} whatsappLink={artist.whatsappLink} />
       )}
+
+      {/* -------------------------------------------------------------- avisame */}
+      {/* Va justo donde estaba la subasta. Casi nadie compra un cuadro la
+          primera vez que entra, y hasta acá el que miraba y no escribía se
+          iba sin dejar rastro: la única forma de volver a alcanzarlo era que
+          se acordara solo. La subasta pasada cerró sin ofertas y no hay modo
+          de saber si fue por el precio o porque no se enteró nadie, porque no
+          había a quién avisarle. Esto empieza a construir esa lista desde
+          hoy, para que la próxima no arranque de cero. */}
+      <section
+        id="avisame"
+        className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]"
+      >
+        <div className="mx-auto max-w-[1152px] px-5 py-20 text-center sm:px-6 sm:py-24">
+          <Reveal>
+            <Eyebrow>Avisos</Eyebrow>
+            <h2 className="mx-auto mt-5 max-w-[20ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.625rem,4vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
+              ¿Querés que te avise?
+            </h2>
+            <p className="mx-auto mt-5 max-w-[48ch] text-[16px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
+              Las obras son únicas y las subastas duran unos días. Dejame por
+              dónde encontrarte y te escribo cuando abra la próxima o cuando
+              termine un cuadro nuevo.
+            </p>
+            <Avisame origen="home" />
+          </Reveal>
+        </div>
+      </section>
 
       {/* -------------------------------------------------------------- contacto */}
       <section
