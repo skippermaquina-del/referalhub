@@ -643,3 +643,9 @@ body.yana-visor-abierto {
     scroll-behavior: auto;
   }
 }
+
+/* El sello sobre el navy del pie: en blanco, sin placa detrás. */
+.yana-wordmark-claro {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}

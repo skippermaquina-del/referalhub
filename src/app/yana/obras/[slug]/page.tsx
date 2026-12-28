@@ -111,11 +111,11 @@ export default async function ObraPage(props: PageProps<"/yana/obras/[slug]">) {
         <div className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-5 sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
             <Image
-              src="/yana/logo-wordmark-transparent.png"
+              src="/yana/logo-wordmark.png"
               alt={`${artist.name} — ${artist.brand}`}
-              width={900}
-              height={330}
-              className="h-8 w-auto sm:h-9"
+              width={1016}
+              height={550}
+              className="h-10 w-auto sm:h-11"
             />
           </Link>
           <Link
@@ -251,11 +251,11 @@ export default async function ObraPage(props: PageProps<"/yana/obras/[slug]">) {
         <div className="mx-auto flex max-w-[1152px] flex-col items-center gap-4 px-5 py-12 text-center sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
             <Image
-              src="/yana/logo-wordmark-transparent.png"
+              src="/yana/logo-wordmark.png"
               alt={`${artist.name} — ${artist.brand}`}
-              width={900}
-              height={330}
-              className="h-8 w-auto"
+              width={1016}
+              height={550}
+              className="h-10 w-auto"
             />
           </Link>
           <p className="text-[12px] text-[color:var(--yana-ink-dim)]">

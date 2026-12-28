@@ -502,6 +502,16 @@ export default function YanaPage() {
         className="bg-gradient-to-br from-[color:var(--yana-navy)] to-[color:var(--yana-navy-deep)] py-24 text-center sm:py-32"
       >
         <Reveal className="mx-auto max-w-[720px] px-5 sm:px-6">
+          {/* Una cara antes de pedirle a alguien que escriba. El bloque era
+              texto solo sobre navy, y lo que se está pidiendo acá es que una
+              persona le hable a otra. */}
+          <Image
+            src="/yana/yana-retrato.jpg"
+            alt={artist.name}
+            width={520}
+            height={520}
+            className="mx-auto mb-8 h-28 w-28 rounded-full object-cover ring-1 ring-[color:var(--yana-accent)]/45 sm:h-32 sm:w-32"
+          />
           <Eyebrow>Contacto</Eyebrow>
           <h2 className="mx-auto mt-5 max-w-[18ch] font-[family-name:var(--font-yana-serif)] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-white">
             ¿Te gustó una obra? Escribime.
@@ -549,17 +559,17 @@ export default function YanaPage() {
 
       {/* ------------------------------------------------------------------- pie */}
       <footer className="bg-[color:var(--yana-navy-deep)] py-14 text-center">
-        {/* El logo va sobre una placa clara: su tinta es navy y se perdería
-            directamente contra el fondo oscuro del pie. */}
-        <div className="inline-block rounded-2xl bg-[color:var(--yana-paper)] px-6 py-3">
-          <Image
-            src="/yana/logo-wordmark-transparent.png"
-            alt={`${artist.name} — ${artist.brand}`}
-            width={900}
-            height={330}
-            className="h-9 w-auto"
-          />
-        </div>
+        {/* Sin placa, igual que arriba: sobre el navy del pie el sello se
+            pinta en blanco. La placa de crema se veía como un recorte pegado
+            encima, y además llevaba el archivo recortado, con la Y y la S
+            cortadas contra el borde. */}
+        <Image
+          src="/yana/logo-wordmark.png"
+          alt={`${artist.name} — ${artist.brand}`}
+          width={1016}
+          height={550}
+          className="yana-wordmark-claro mx-auto h-16 w-auto"
+        />
         <p className="mt-7 text-[12px] uppercase tracking-[0.18em] text-[color:var(--yana-navy-ink-dim)]">
           {artist.city}, {artist.region}, {artist.country}
         </p>

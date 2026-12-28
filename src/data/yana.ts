@@ -353,20 +353,20 @@ export const collections: Collection[] = [
 
 /** Retrato / imagen que acompaña la sección «La artista». */
 /**
- * La imagen de «La artista». Es un cuadro del video del taller: su mano con
- * el pincel sobre el jaguar a medio pintar. No es un retrato, pero es ella
- * trabajando y es real, que es más de lo que daba el lienzo generativo que
- * había antes: un rectángulo oscuro de bordes negros, lo único del sitio que
- * no era ni foto ni obra. Cuando haya un retrato de verdad, va acá.
+ * El retrato. Yana en su taller, pintando la pantera negra: ella mirando a
+ * cámara con el pincel en la mano, la obra a medio terminar detrás y la
+ * paleta al lado. En arte original se le compra a una persona, y hasta acá
+ * el sitio no mostraba ninguna —primero un lienzo generativo, después un
+ * cuadro del video—. Esto es lo que esa sección pedía desde el principio.
  */
 export const portraitShot = {
   slug: "la-artista",
-  title: "Yana Samsonova pintando en su taller",
+  title: "Yana Samsonova en su taller, pintando la pantera negra",
   seed: 9142,
   palette: realismo,
-  image: "/yana/la-artista.jpg",
-  width: 576,
-  height: 576,
+  image: "/yana/yana-taller.jpg",
+  width: 1066,
+  height: 1066,
 };
 
 /** Introducción de la sección, tal como la escribió ella. */
