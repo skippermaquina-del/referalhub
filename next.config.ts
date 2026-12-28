@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
         { source: "/terms", has, destination: "/allegiant/terms" },
         { source: "/es/privacy", has, destination: "/allegiant/es/privacy" },
         { source: "/es/terms", has, destination: "/allegiant/es/terms" },
+        { source: "/licenses", has, destination: "/allegiant/licenses" },
+        { source: "/es/licenses", has, destination: "/allegiant/es/licenses" },
 
         // En el dominio de Yana, la raíz sirve su página de /yana.
         {

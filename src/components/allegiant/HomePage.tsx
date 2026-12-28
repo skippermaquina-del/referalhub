@@ -366,6 +366,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <a href={lang === "es" ? "/allegiant/es/privacy" : "/allegiant/privacy"}>{legalLabels[lang].privacy}</a>
             {" · "}
             <a href={lang === "es" ? "/allegiant/es/terms" : "/allegiant/terms"}>{legalLabels[lang].terms}</a>
+            {" · "}
+            <a href={lang === "es" ? "/allegiant/es/licenses" : "/allegiant/licenses"}>{legalLabels[lang].licenses}</a>
           </p>
           <div className="al-footer-bottom">
             <span>© {new Date().getFullYear()} {business.name}</span>
