@@ -105,6 +105,38 @@ html:has(.yana) {
   transform: none;
 }
 
+/* Un cuadro no aparece: se posa. La idea es una carta que se suelta unos
+   centímetros sobre la mesa y baja despacio.
+   Tres cosas lo sostienen, y la sombra es la que más pesa: un objeto en el
+   aire proyecta una sombra grande y difusa que se cierra al tocar la
+   superficie. Sin eso no hay altura, solo una imagen que crece.
+   La escala arranca por encima de 1 porque algo levantado está más cerca
+   del ojo, y la inclinación mínima es la de una carta soltada a mano, que
+   no cae perfectamente derecha; termina en cero, así que el cuadro queda
+   recto. La opacidad se resuelve temprano a propósito: una carta en el aire
+   ya se ve, no se desvanece mientras cae.
+   La curva es de caída, no de frenado: recorre apenas el 2% en el primer
+   décimo del tiempo, acelera en el medio y se apoya al final.
+   El selector lleva las dos clases para pesar más que `.yana-tilt`, que
+   anima lo mismo. Fiarse del orden de la hoja es lo que había roto esta
+   animación antes. */
+.yana-reveal.yana-aterriza {
+  opacity: 0;
+  transform: translateY(-20px) scale(1.07) rotate(-1.2deg);
+  box-shadow: 0 40px 70px -20px rgba(22, 32, 58, 0.42);
+  transition:
+    opacity 0.55s cubic-bezier(0.3, 0.7, 0.4, 1),
+    transform 1.6s cubic-bezier(0.55, 0.06, 0.35, 1),
+    box-shadow 1.6s cubic-bezier(0.55, 0.06, 0.35, 1);
+}
+
+.yana-reveal.yana-aterriza[data-visible] {
+  opacity: 1;
+  transform: none;
+  /* Posada: apenas la sombra de contacto de algo que descansa sobre la hoja. */
+  box-shadow: 0 2px 8px -4px rgba(22, 32, 58, 0.14);
+}
+
 /* En el celular, sin escalonado. El retardo creciente se escribió para una
    cuadrícula, donde varias fichas entran juntas y conviene que no lleguen
    todas de golpe. En una sola columna cada cuadro entra por su cuenta al
@@ -323,6 +355,16 @@ html:has(.yana) {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  /* El aterrizaje también: dos clases, para pesar lo mismo que la regla que
+     lo anima. Sin esto, quien pide menos movimiento igual vería caer cada
+     cuadro, que es justo el movimiento más grande de la página. */
+  .yana-reveal.yana-aterriza {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    box-shadow: none;
   }
 
   /* Con la misma especificidad que las reglas que las animan: `span` a secas

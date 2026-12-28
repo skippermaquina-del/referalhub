@@ -233,7 +233,16 @@ export default function YanaPage() {
       </section>
 
       {/* -------------------------------------------------------------- obras */}
-      <section id="obras" className="bg-[color:var(--yana-paper-veil)]">
+      {/* `overflow-x-clip` por la caída: mientras un cuadro está en el aire
+          mide un 7% más y va algo inclinado, y una ficha alta cruza el borde
+          de la pantalla. Medido en un teléfono de 390 px, el ancho llegaba a
+          393 y eso es rebote lateral al desplazarse. Se recorta acá, a lo
+          ancho de la pantalla, y no en la lista, para que la sombra del
+          cuadro suspendido no quede cortada contra la columna. Va en el
+          contenedor y no en achicar el efecto porque el ancho que ocupa
+          depende del alto de cada obra: con una más alta que las de hoy,
+          volvería a desbordar. */}
+      <section id="obras" className="overflow-x-clip bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto max-w-[1152px] px-5 py-24 sm:px-6 sm:py-32">
           <Reveal className="text-center">
             <Eyebrow>Obras</Eyebrow>
@@ -255,16 +264,24 @@ export default function YanaPage() {
                   moverse: entre las dos cosas, a una obra vertical le cortaban
                   la mitad. A «Hacia el Horizonte» la dejaban sin cabeza y sin
                   pies. Un cuadro se muestra entero o no se muestra. */}
-              <div
-                className="relative overflow-hidden rounded-[24px] bg-[color:var(--yana-paper-dim)]"
-                style={{ aspectRatio: `${featured.width ?? 4} / ${featured.height ?? 5}` }}
-              >
-                <Artwork
-                  subject={featured}
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="h-full w-full"
-                />
-              </div>
+              {/* La obra destacada se posa igual que las de la lista. Va en su
+                  propia envoltura porque el `Reveal` de afuera abarca también
+                  la columna de texto, y un párrafo que cae inclinado no es un
+                  cuadro que se apoya: es un error de maquetación. El radio se
+                  repite acá para que la sombra de la caída siga la esquina
+                  redondeada en vez de dibujar un rectángulo. */}
+              <Reveal className="yana-aterriza rounded-[24px]">
+                <div
+                  className="relative overflow-hidden rounded-[24px] bg-[color:var(--yana-paper-dim)]"
+                  style={{ aspectRatio: `${featured.width ?? 4} / ${featured.height ?? 5}` }}
+                >
+                  <Artwork
+                    subject={featured}
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="h-full w-full"
+                  />
+                </div>
+              </Reveal>
               <div>
                 <h3 className="font-[family-name:var(--font-yana-serif)] text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
                   {featured.title}
@@ -328,7 +345,7 @@ export default function YanaPage() {
                 key={work.slug}
                 as="li"
                 delay={index * 100}
-                className="mb-6 break-inside-avoid"
+                className="yana-aterriza mb-6 break-inside-avoid rounded-[20px]"
               >
                 <div className="yana-tilt group overflow-hidden rounded-[20px] bg-white">
                   <div
