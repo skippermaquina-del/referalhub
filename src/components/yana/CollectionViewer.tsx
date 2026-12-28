@@ -162,7 +162,7 @@ export function CollectionViewer({ collections, works, whatsappLink }: Props) {
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.5] text-white/75">{entry.description}</p>
                 {cuantas > 0 && (
-                  <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[color:var(--yana-accent)]">
+                  <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[color:var(--yana-accent-dim)]">
                     Ver {cuantas} {cuantas === 1 ? "obra" : "obras"}
                   </p>
                 )}

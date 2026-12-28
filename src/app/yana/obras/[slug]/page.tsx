@@ -73,7 +73,12 @@ export default async function ObraPage(props: PageProps<"/yana/obras/[slug]">) {
     description: work.note,
     artform: "Pintura",
     artMedium: work.medium,
-    width: work.dimensions,
+    // Sin `width`: ahí iba la medida entera («60 × 80 cm»), y ese campo espera
+    // un solo número. Separarlo en width y height pide saber cuál de los dos
+    // es el alto, y las fichas no se ponen de acuerdo: comparadas con las
+    // fotos, la mayoría se lee «ancho × alto» y tres al revés. Antes que
+    // publicar una medida equivocada, no se publica ninguna; la medida
+    // legible sigue en la ficha, que es donde la lee quien compra.
     url: `${SITE}/obras/${work.slug}`,
     ...(work.image ? { image: `${SITE}${work.image}` } : {}),
     creator: {
@@ -174,7 +179,7 @@ export default async function ObraPage(props: PageProps<"/yana/obras/[slug]">) {
                     key={row.label}
                     className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-[color:var(--yana-hairline)] py-3.5"
                   >
-                    <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[color:var(--yana-accent)]">
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[color:var(--yana-accent-dim)]">
                       {row.label}
                     </dt>
                     <dd className="text-[15px] text-[color:var(--yana-ink)]">{row.value}</dd>

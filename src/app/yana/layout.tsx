@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { HtmlLang } from "@/components/HtmlLang";
 import { Ambient, TiltCards } from "@/components/yana/Ambient";
 import { HummingbirdCursor } from "@/components/yana/HummingbirdCursor";
 import { Inter, Playfair_Display, Petit_Formal_Script } from "next/font/google";
@@ -61,12 +62,15 @@ export default function YanaLayout({
 }>) {
   return (
     // El layout raíz declara lang="en" porque lo comparten los sitios en
-    // inglés de esta app. Marcar el idioma aquí es el patrón que ya usa
-    // Allegiant en sus páginas en español.
+    // inglés de esta app. Marcarlo en este div no alcanzaba: lo que leen el
+    // lector de pantalla y el traductor del navegador es el <html>, y ahí
+    // seguía diciendo inglés sobre una página entera en español. HtmlLang lo
+    // corrige al cargar, que es el patrón que ya usa Allegiant.
     <div
       lang="es-AR"
       className={`${inter.variable} ${playfair.variable} ${script.variable} yana`}
     >
+      <HtmlLang lang="es-AR" />
       <Ambient />
       {children}
       <HummingbirdCursor />

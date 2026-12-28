@@ -36,16 +36,22 @@ function SolidLink({
 }: {
   href: string;
   children: React.ReactNode;
-  tone?: "ink" | "accent";
+  /** «paper» es el de encima de una foto: relleno crema y letra navy. Los
+   *  otros dos van sobre crema. El botón del hero era `ink` —navy sobre el
+   *  cuadro, que también es navy— y desaparecía dentro de la pintura. */
+  tone?: "ink" | "accent" | "paper";
 }) {
+  const relleno = {
+    accent: "bg-[color:var(--yana-accent)] text-white",
+    ink: "bg-[color:var(--yana-ink)] text-white",
+    paper: "bg-[color:var(--yana-paper)] text-[color:var(--yana-ink)] shadow-[0_2px_20px_rgba(15,25,35,0.3)]",
+  }[tone];
   return (
     <a
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className={`inline-flex items-center justify-center rounded-full px-7 py-3 text-[14px] font-medium uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-85 ${
-        tone === "accent" ? "bg-[color:var(--yana-accent)]" : "bg-[color:var(--yana-ink)]"
-      }`}
+      className={`inline-flex items-center justify-center rounded-full px-7 py-3 text-[14px] font-medium uppercase tracking-[0.06em] transition-opacity hover:opacity-85 ${relleno}`}
     >
       {children}
     </a>
@@ -53,11 +59,25 @@ function SolidLink({
 }
 
 /** Enlace subrayado en dorado, la llamada a la acción secundaria. */
-function GhostLink({ href, children }: { href: string; children: React.ReactNode }) {
+function GhostLink({
+  href,
+  children,
+  sobreFoto = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  /** Sobre una foto el dorado de texto no sirve: es oscuro a propósito, para
+   *  leerse sobre la crema. Ahí va letra blanca y el dorado queda de subrayado. */
+  sobreFoto?: boolean;
+}) {
   return (
     <a
       href={href}
-      className="border-b border-[color:var(--yana-accent)] pb-0.5 text-[14px] uppercase tracking-[0.06em] text-[color:var(--yana-accent-dim)] transition-opacity hover:opacity-70"
+      className={`border-b border-[color:var(--yana-accent)] pb-0.5 text-[14px] uppercase tracking-[0.06em] transition-opacity hover:opacity-70 ${
+        sobreFoto
+          ? "text-white [text-shadow:0_1px_10px_rgba(15,25,35,0.55)]"
+          : "text-[color:var(--yana-accent-dim)]"
+      }`}
     >
       {children}
     </a>
@@ -180,10 +200,12 @@ export default function YanaPage() {
             {artist.subhead}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <SolidLink href="#obras" tone="ink">
+            <SolidLink href="#obras" tone="paper">
               Ver obras
             </SolidLink>
-            <GhostLink href="#contacto">Consultar una obra</GhostLink>
+            <GhostLink href="#contacto" sobreFoto>
+              Consultar una obra
+            </GhostLink>
           </div>
         </div>
       </section>
@@ -197,7 +219,7 @@ export default function YanaPage() {
               delay={index * 80}
               className="flex flex-col items-center gap-3 text-center"
             >
-              <span className="text-[color:var(--yana-accent)]">{trustIcons[item.title]}</span>
+              <span className="text-[color:var(--yana-accent-dim)]">{trustIcons[item.title]}</span>
               <span>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[color:var(--yana-ink)]">
                   {item.title}
@@ -463,7 +485,14 @@ export default function YanaPage() {
       </section>
 
       {/* --------------------------------------------------------------- subasta */}
-      {auctionWork && (
+      {/* Sólo mientras esté abierta. Dejé la edición cerrada a la vista
+          pensando que el registro era mejor que un reloj en cero, y era peor:
+          una sección entera que anuncia una subasta terminada y una obra que
+          «sigue disponible» se lee como que no la compró nadie. Cerrada no
+          tiene trabajo que hacer en la página. Para la próxima edición alcanza
+          con poner `status` en «abierta» en src/data/yana.ts y vuelve sola,
+          con su cuenta atrás y su formulario. */}
+      {auctionWork && auction.status === "abierta" && (
         <Auction auction={auction} work={auctionWork} whatsappLink={artist.whatsappLink} />
       )}
 
@@ -509,7 +538,7 @@ export default function YanaPage() {
         <div className="mx-auto mt-20 grid max-w-[1152px] grid-cols-1 gap-y-8 border-t border-white/10 px-5 pt-12 sm:grid-cols-3 sm:px-6">
           {artist.footerTrust.map((item, index) => (
             <Reveal key={item.title} delay={index * 80} className="text-center">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[color:var(--yana-accent)]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[color:var(--yana-accent-dim)]">
                 {item.title}
               </p>
               <p className="mt-2 text-[14px] text-[color:var(--yana-navy-ink)]">{item.detail}</p>

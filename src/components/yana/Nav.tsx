@@ -71,19 +71,20 @@ export function Nav() {
         aria-label="Principal"
         className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-5 sm:px-6"
       >
-        {/* El isotipo real es tinta navy: sobre el hero (foto oscura) se
-            perdería sin una base clara detrás. */}
-        <a
-          href="#inicio"
-          className="rounded-lg bg-[color:var(--yana-paper)]/90 px-2.5 py-1.5 transition-opacity hover:opacity-75"
-        >
+        {/* Sin placa detrás. La que había era una tapa de crema sobre la foto,
+            y encima el archivo que llevaba estaba recortado contra el borde:
+            a la «Y» y a la «S» les faltaba el arranque. Este recorte sale del
+            logo original con aire alrededor, y sobre el hero el sello se pinta
+            en blanco con una sombra suave —el mismo trato que los enlaces—
+            en vez de traerse un fondo propio. */}
+        <a href="#inicio" className="transition-opacity hover:opacity-75">
           <Image
-            src="/yana/logo-wordmark-transparent.png"
+            src="/yana/logo-wordmark.png"
             alt={`${artist.name} — ${artist.brand}`}
-            width={900}
-            height={330}
+            width={1016}
+            height={550}
             priority
-            className="h-8 w-auto sm:h-9"
+            className="yana-wordmark h-11 w-auto sm:h-12"
           />
         </a>
 

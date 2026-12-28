@@ -4,7 +4,12 @@
 
 .yana {
   --yana-accent: #c9a45c;
-  --yana-accent-dim: #b98b52;
+  /* El dorado de los textos, más oscuro que el de los rellenos. En #b98b52
+     daba 2,86:1 sobre la crema y el mínimo legible para letra chica es 4,5:1:
+     los rótulos y los enlaces dorados se leían lavados, sobre todo en un
+     celular al sol. Los rellenos, bordes y botones siguen con `--yana-accent`,
+     donde el dorado se ve entero y el contraste lo da el blanco encima. */
+  --yana-accent-dim: #916834;
   --yana-ink: #16203a;
   --yana-ink-dim: rgba(22, 32, 58, 0.66);
   --yana-paper: #faf7f2;
@@ -112,7 +117,7 @@ html:has(.yana) {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
 .yana-ambient span {
@@ -167,14 +172,12 @@ html:has(.yana) {
   50% { transform: translate(-40px, -50px) scale(1.1); }
 }
 
-/* El contenido va por encima del ambiente. */
-.yana main,
-.yana header,
-.yana footer,
-.yana section {
-  position: relative;
-  z-index: 1;
-}
+/* El ambiente va detrás de todo. Antes esto se conseguía forzando
+   `position: relative` en main, header, footer y section, y esa regla le
+   ganaba en especificidad al `fixed` de la barra: la barra dejaba de ser
+   fija, se quedaba ocupando 65 px de crema arriba de la portada y su texto
+   blanco —pensado para ir sobre la foto— caía sobre ese crema. Con el
+   ambiente en z-index negativo no hace falta tocar la posición de nada. */
 
 /* Inclinación 3D de las tarjetas de obra. */
 .yana-tilt {
@@ -256,6 +259,17 @@ html:has(.yana) {
 
 .yana-nav-clear .yana-burger span {
   background: #fff;
+}
+
+/* El sello, sobre la foto: en blanco y con una sombra que lo despega del
+   cuadro. Es lo que reemplaza a la placa de crema que llevaba detrás. Al
+   bajar, la barra se vuelve crema y el sello recupera su tinta y su dorado. */
+.yana-wordmark {
+  transition: filter 0.5s var(--yana-ease);
+}
+
+.yana-nav-clear .yana-wordmark {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(15, 25, 35, 0.55));
 }
 
 /* Un realce suave: sobre zonas claras del cuadro el blanco solo no alcanza. */

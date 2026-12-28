@@ -149,7 +149,7 @@ export function Auction({ auction, work, whatsappLink }: Props) {
           </div>
 
           <div>
-            <p className="text-[12px] font-medium uppercase tracking-[0.28em] text-[color:var(--yana-accent)]">
+            <p className="text-[12px] font-medium uppercase tracking-[0.28em] text-[color:var(--yana-accent-dim)]">
               Subasta online · {auction.edition}
             </p>
             <h2
@@ -244,7 +244,7 @@ export function Auction({ auction, work, whatsappLink }: Props) {
                 <ol className="mt-12 grid gap-6 sm:grid-cols-2">
                   {auction.steps.map((step, i) => (
                     <li key={step.title}>
-                      <p className="text-[12px] uppercase tracking-[0.14em] text-[color:var(--yana-accent)]">
+                      <p className="text-[12px] uppercase tracking-[0.14em] text-[color:var(--yana-accent-dim)]">
                         {i + 1} · {step.title}
                       </p>
                       <p className="mt-2 text-[15px] leading-[1.6] text-[color:var(--yana-navy-ink)]">
