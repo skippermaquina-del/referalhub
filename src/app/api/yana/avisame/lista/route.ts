@@ -71,7 +71,20 @@ export async function GET(request: Request) {
     ["Fecha", "Nombre", "Correo", "WhatsApp", "Origen", "Baja"].join(","),
     ...filas.map((f) =>
       [
-        celda(new Date(f.created_at).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })),
+        // `hour12: false` a propósito: sin él salía «07:25» para un alta de
+        // las 19:25, porque el formato de 12 horas de es-AR no imprime el
+        // AM/PM. Una hora que miente por doce horas es peor que no ponerla.
+        celda(
+          new Date(f.created_at).toLocaleString("es-AR", {
+            timeZone: "America/Argentina/Buenos_Aires",
+            hour12: false,
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        ),
         celda(f.nombre),
         celda(f.email),
         celda(f.whatsapp),
