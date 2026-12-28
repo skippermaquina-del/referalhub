@@ -350,7 +350,7 @@ export const serviceCopy: L<{
   ctaP: string;
   call: string;
   book: string;
-  chips: { diagnostic: (fee: number) => string; licensed: string; hours: string };
+  chips: { diagnostic: (fee: number) => string; licensed: string; warranty: string; hours: string };
   metaDescription: (title: string, fee: number) => string;
 }> = {
   en: {
@@ -387,6 +387,7 @@ export const serviceCopy: L<{
     chips: {
       diagnostic: (fee) => `$${fee} diagnostic, applied to the repair`,
       licensed: "Licensed & insured · BHGS #A51506",
+      warranty: "1-year parts warranty · 1 month on labor",
       hours: "Mon–Fri 9am–7pm",
     },
     metaDescription: (title, fee) => `${title} repair in Los Angeles by Allegiant Appliances. Luxury and everyday brands. $${fee} diagnostic visit, applied to the repair. Call (323) 578-4010.`,
@@ -425,6 +426,7 @@ export const serviceCopy: L<{
     chips: {
       diagnostic: (fee) => `Diagnóstico $${fee}, se descuenta del arreglo`,
       licensed: "Con licencia y seguro · BHGS #A51506",
+      warranty: "Garantía: 1 año en piezas · 1 mes en mano de obra",
       hours: "Lun–Vie 9–19 h",
     },
     metaDescription: (title, fee) => `Reparación de ${title.toLowerCase()} en Los Ángeles con Allegiant Appliances. Marcas de lujo y de uso diario. Diagnóstico $${fee}, se descuenta del arreglo. Llama al (323) 578-4010.`,

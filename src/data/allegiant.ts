@@ -40,6 +40,8 @@ export const business = {
   testimonials: [] as { text: string; who: string }[],
   /** Visita de diagnóstico: se descuenta del arreglo si el cliente lo hace (dato confirmado por el negocio). */
   diagnosticFee: 85,
+  /** Garantía confirmada por Vadim: 1 año en piezas, 1 mes en mano de obra. */
+  warranty: { partsYears: 1, laborMonths: 1 },
   /** Horario de atención de lunes a viernes (24 h). Los sábados son solo por solicitud especial. */
   weekdayHours: { opens: "09:00", closes: "19:00" },
   /** Oferta de la tarjeta de visita; `false` oculta la cinta superior. */
@@ -694,6 +696,8 @@ export const copy = {
       reviews: "reviews",
       registration: "BHGS appliance registration",
       diagnostic: "Diagnostic visit, applied to the repair",
+      warranty: "1 year",
+      warrantySmall: "Parts warranty · 1 month on labor",
       hours: "Mon–Fri",
       hoursSmall: "9am–7pm · Saturday by request",
     },
@@ -786,7 +790,7 @@ export const copy = {
     },
     booking: {
       title: "Book a visit",
-      sub: "Tell us what needs repair and we will call you back shortly.",
+      sub: "Tell us what needs repair. During business hours, Vadim calls you back within 20 minutes.",
       hours: "We work Monday to Friday, 9am to 7pm. Saturday visits are by special request.",
       name: "Name",
       phone: "Phone",
@@ -800,7 +804,7 @@ export const copy = {
       or: "Or call",
       close: "Close",
       thanks: "Thank you.",
-      thanksP: "We received your request. Vadim will contact you shortly.",
+      thanksP: "We received your request. During business hours, Vadim will call you back within 20 minutes.",
       error: "Something went wrong. Please call us instead.",
       appliances: ["Refrigerator", "Wine cooler", "Ice maker", "Microwave", "Oven / range", "Dishwasher", "Washer", "Dryer", "Other"],
       times: ["As soon as possible", "Morning", "Afternoon", "Evening", "Saturday (special request)"],
@@ -864,6 +868,8 @@ export const copy = {
       reviews: "reseñas",
       registration: "Registro BHGS de electrodomésticos",
       diagnostic: "Visita de diagnóstico, se descuenta del arreglo",
+      warranty: "1 año",
+      warrantySmall: "Garantía en piezas · 1 mes en mano de obra",
       hours: "Lun–Vie",
       hoursSmall: "9 a 19 h · Sábados a pedido",
     },
@@ -955,7 +961,7 @@ export const copy = {
     },
     booking: {
       title: "Reservar una visita",
-      sub: "Cuéntanos qué necesita reparación y te llamamos enseguida.",
+      sub: "Cuéntanos qué necesita reparación. En horario de atención, Vadim te llama en menos de 20 minutos.",
       hours: "Atendemos de lunes a viernes, de 9 a. m. a 7 p. m. Los sábados, por solicitud especial.",
       name: "Nombre",
       phone: "Teléfono",
@@ -969,7 +975,7 @@ export const copy = {
       or: "O llama al",
       close: "Cerrar",
       thanks: "Gracias.",
-      thanksP: "Recibimos tu solicitud. Vadim te contactará en breve.",
+      thanksP: "Recibimos tu solicitud. En horario de atención, Vadim te llama en menos de 20 minutos.",
       error: "Algo salió mal. Por favor llámanos.",
       appliances: ["Refrigerador", "Vinoteca", "Máquina de hielo", "Microondas", "Horno / estufa", "Lavavajillas", "Lavadora", "Secadora", "Otro"],
       times: ["Lo antes posible", "Mañana", "Tarde", "Noche", "Sábado (solicitud especial)"],
