@@ -1,4 +1,6 @@
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
+import { servicePath } from "@/data/allegiant-services";
+import { workCopy } from "@/data/allegiant-work";
 import { business, copy, paths, serviceAreas, type Lang } from "@/data/allegiant";
 import { legalLabels } from "@/data/allegiant-legal";
 import { AllegiantShell } from "./AllegiantShell";
@@ -18,17 +20,24 @@ function Star() {
   );
 }
 
+/** Página de servicio de cada tarjeta de "servicios" de la portada, en el mismo orden. */
+const SERVICE_LINKS = ["refrigerator-repair", "oven-repair", "dishwasher-repair", "washer-repair", undefined];
+
 /** Datos estructurados para Google: solo lo que el negocio ha confirmado. */
 function structuredData(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: business.name,
+    url: lang === "es" ? "https://allegiantappliance.com/es" : "https://allegiantappliance.com/",
+    logo: "https://allegiantappliance.com/studio/allegiant/logo.png",
+    image: "https://allegiantappliance.com/allegiant/opengraph-image.jpg",
     description: copy[lang].meta.description,
     telephone: business.phoneDisplay,
     areaServed: serviceAreas.map((name) => ({ "@type": "City", name })),
     knowsLanguage: ["en", "es"],
-    sameAs: [business.youtubeUrl, business.tiktokUrl],
+    sameAs: [business.googleMapsUrl, business.youtubeUrl, business.tiktokUrl],
+    hasMap: business.googleMapsUrl,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -111,14 +120,35 @@ export function HomePage({ lang }: { lang: Lang }) {
 
           <section id="savoir" className="al-section al-light">
             <div className="al-services">
-              {t.services.items.map((item) => (
-                <div key={item.n} className="al-service">
+              {t.services.items.map((item, i) => (
+                <a key={item.n} className="al-service al-service-link" href={servicePath(lang, SERVICE_LINKS[i])}>
                   <span className="al-num">{item.n}</span>
                   <h3>{item.t}</h3>
                   <p>{item.p}</p>
-                </div>
+                </a>
               ))}
             </div>
+          </section>
+
+          <section className="al-section al-home-work">
+            <div className="al-grid12 al-section-head" style={{ marginBottom: 48 }}>
+              <div className="al-eyebrow">{workCopy[lang].eyebrow}</div>
+              <h2 className="al-h2">
+                {workCopy[lang].h1a} <em>{workCopy[lang].h1b}</em>
+              </h2>
+            </div>
+            <div className="al-home-work-grid">
+              {workCopy[lang].jobs.slice(0, 3).map((job) => (
+                <a key={job.id} href={p.work} className="al-home-work-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- fotos ya optimizadas */}
+                  <img src={job.photos[0]?.src ?? job.poster} alt={job.photos[0]?.alt ?? job.title} loading="lazy" />
+                  <span>{job.title}</span>
+                </a>
+              ))}
+            </div>
+            <a className="al-btn-line" href={p.work} style={{ marginTop: 40 }}>
+              {lang === "es" ? "Ver todos los trabajos" : "See all real jobs"} →
+            </a>
           </section>
 
           <section className="al-section al-grid12 al-teaser">

@@ -22,12 +22,14 @@ export const business = {
    */
   youtubeUrl: "https://www.youtube.com/@AllegiantAppliances",
   tiktokUrl: "https://www.tiktok.com/@allegiantappliances",
+  /** Perfil de Allegiant en Google Maps (Google Business Profile). */
+  googleMapsUrl: "https://maps.app.goo.gl/TxQ6iXV4XCnBrSp36",
   reviewsUrl:
     process.env.NEXT_PUBLIC_ALLEGIANT_REVIEWS_URL ??
-    "https://share.google/dUAHoST79DXRbFNId",
+    "https://maps.app.goo.gl/TxQ6iXV4XCnBrSp36",
   writeReviewUrl:
     process.env.NEXT_PUBLIC_ALLEGIANT_WRITE_REVIEW_URL ??
-    "https://www.google.com/search?q=Allegiant+Appliances+Inc+reviews",
+    "https://g.page/r/CUOkXdCpZf3NEBM/review",
   /** Años de experiencia de Vadim en la zona (dato confirmado por el negocio). */
   yearsInArea: 5,
   /** Número de registro estatal de reparación de electrodomésticos. */
@@ -673,10 +675,10 @@ export const copy = {
     ribbon: { text: "Save your contact and get 20% off labor or maintenance.", cta: "Book now" },
     nav: { brands: "Brands", reviews: "Reviews", tour: "Home tour", about: "About us", blog: "Blog", faq: "FAQ", book: "Book a visit" },
     hero: {
-      eyebrow: "Appliance repair · Greater Los Angeles",
-      h1a: "Every appliance,",
-      h1b: "expertly",
-      h1c: "restored.",
+      eyebrow: "Luxury & everyday brands",
+      h1a: "Appliance repair",
+      h1b: "in Los Angeles.",
+      h1c: "",
       p: "From luxury estates to family homes across Los Angeles. Over five years of trusted repair and maintenance in the neighborhood. Residential and commercial, licensed and insured.",
       cta: "Request a visit",
       call: "Call",
@@ -843,10 +845,10 @@ export const copy = {
     ribbon: { text: "Guarda nuestro contacto y obtén 20 % de descuento en mano de obra o mantenimiento.", cta: "Reservar" },
     nav: { brands: "Marcas", reviews: "Reseñas", tour: "Recorrido", about: "Nosotros", blog: "Blog", faq: "Preguntas", book: "Reservar visita" },
     hero: {
-      eyebrow: "Reparación de electrodomésticos · Gran Los Ángeles",
-      h1a: "Cada electrodoméstico,",
-      h1b: "reparado",
-      h1c: "con maestría.",
+      eyebrow: "Marcas de lujo y de uso diario",
+      h1a: "Reparación de electrodomésticos",
+      h1b: "en Los Ángeles.",
+      h1c: "",
       p: "De las residencias de lujo a los hogares de familia en todo Los Ángeles. Más de cinco años de reparación y mantenimiento de confianza en el barrio. Residencial y comercial, con licencia y seguro.",
       cta: "Solicitar visita",
       call: "Llamar",

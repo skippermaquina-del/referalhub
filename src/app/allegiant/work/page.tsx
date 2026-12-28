@@ -4,6 +4,7 @@ import { Header } from "@/components/allegiant/Header";
 import { WorkPage } from "@/components/allegiant/WorkPage";
 
 export const metadata = {
+  alternates: { canonical: "/allegiant/work", languages: { en: "/allegiant/work", es: "/allegiant/es/work" } },
   title: workCopy.en.meta.title,
   description: workCopy.en.meta.description,
 };

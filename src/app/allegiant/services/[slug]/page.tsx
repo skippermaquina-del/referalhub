@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       canonical: servicePath(lang, slug),
       languages: { en: servicePath("en", slug), es: servicePath("es", slug) },
     },
-    openGraph: { title, description, type: "website", locale: "en_US" },
+    openGraph: { title, description, type: "website", images: [{ url: "/allegiant/opengraph-image.jpg", width: 1200, height: 630, alt: "Allegiant Appliances — appliance repair in Los Angeles" }], locale: "en_US" },
   };
 }
 
