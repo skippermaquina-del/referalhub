@@ -19,6 +19,7 @@ export const legalLabels: Record<
   {
     privacy: string;
     terms: string;
+    licenses: string;
     updatedLabel: string;
     backHome: string;
     /** Casilla opcional y desmarcada para aceptar mensajes de texto. */
@@ -31,6 +32,7 @@ export const legalLabels: Record<
   en: {
     privacy: "Privacy Policy",
     terms: "Terms & SMS Terms",
+    licenses: "Licenses & insurance",
     updatedLabel: "Last updated",
     backHome: "Back to home",
     smsTerms: "SMS Terms",
@@ -41,6 +43,7 @@ export const legalLabels: Record<
   es: {
     privacy: "Política de privacidad",
     terms: "Términos y mensajes de texto",
+    licenses: "Licencias y seguro",
     updatedLabel: "Última actualización",
     backHome: "Volver al inicio",
     smsTerms: "Términos de mensajes de texto",
@@ -375,6 +378,86 @@ export const terms: Record<Lang, Doc> = {
         p: [
           "Podemos actualizar estos términos; la fecha de arriba indica la versión más reciente. Preguntas: llámanos al " + PHONE + " o escríbenos por el formulario de reserva en allegiantappliance.com.",
         ],
+      },
+    ],
+  },
+};
+
+/**
+ * Licencias, seguro y garantía, con el detalle para quien lo pida (administraciones,
+ * casas grandes). Al renovar el registro BHGS (vence 30/6/2027) o la póliza
+ * (vence 8/5/2027), actualizar las fechas y `updated`.
+ */
+export const licenses: Record<Lang, Doc> = {
+  en: {
+    title: "Licenses & Insurance",
+    updated: "December 28, 2026",
+    intro:
+      "Allegiant Appliances Inc is registered with the State of California and carries general liability insurance for every job. Here are the details, for anyone who needs them.",
+    sections: [
+      {
+        h: "State registration",
+        p: ["Allegiant Appliances Inc is registered for appliance repair with the California Bureau of Household Goods and Services (BHGS)."],
+        ul: [
+          "Registration number: A51506",
+          "Registered business: Allegiant Appliances Inc",
+          "Valid through: June 30, 2027",
+        ],
+      },
+      {
+        h: "Liability insurance",
+        p: ["We carry commercial general liability insurance that covers property damage and bodily injury while we work in your home."],
+        ul: [
+          "General liability: $1,000,000 per occurrence",
+          "Annual aggregate: $2,000,000",
+          "Products and completed operations: $2,000,000",
+          "Insurer: Spinnaker Insurance Company (A.M. Best rating A-, Excellent)",
+          "Policy period: through May 8, 2027",
+        ],
+      },
+      {
+        h: "Certificate of insurance",
+        p: [`Building managers, HOAs and homeowners who need a certificate of insurance (COI) before a visit can request one by calling ${PHONE}.`],
+      },
+      {
+        h: "Warranty",
+        ul: ["Parts we install: 1 year", "Labor: 1 month"],
+      },
+    ],
+  },
+  es: {
+    title: "Licencias y seguro",
+    updated: "28 de diciembre de 2026",
+    intro:
+      "Allegiant Appliances Inc está registrada en el Estado de California y tiene seguro de responsabilidad civil en cada trabajo. Aquí está el detalle, para quien lo necesite.",
+    sections: [
+      {
+        h: "Registro estatal",
+        p: ["Allegiant Appliances Inc está registrada para reparar electrodomésticos ante la Oficina de Bienes y Servicios del Hogar de California (BHGS)."],
+        ul: [
+          "Número de registro: A51506",
+          "Empresa registrada: Allegiant Appliances Inc",
+          "Vigente hasta: 30 de junio de 2027",
+        ],
+      },
+      {
+        h: "Seguro de responsabilidad civil",
+        p: ["Tenemos un seguro de responsabilidad civil general que cubre daños a la propiedad y lesiones mientras trabajamos en tu casa."],
+        ul: [
+          "Responsabilidad civil general: $1,000,000 por incidente",
+          "Límite anual: $2,000,000",
+          "Productos y trabajos terminados: $2,000,000",
+          "Aseguradora: Spinnaker Insurance Company (calificación A.M. Best A-, Excelente)",
+          "Vigencia de la póliza: hasta el 8 de mayo de 2027",
+        ],
+      },
+      {
+        h: "Certificado de seguro",
+        p: [`Administraciones de edificios, asociaciones de vecinos y propietarios que necesiten un certificado de seguro (COI) antes de la visita pueden pedirlo llamando al ${PHONE}.`],
+      },
+      {
+        h: "Garantía",
+        ul: ["Piezas que instalamos: 1 año", "Mano de obra: 1 mes"],
       },
     ],
   },

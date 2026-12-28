@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pair("/allegiant/blog", "/allegiant/es/blog"),
     ...pair("/allegiant/privacy", "/allegiant/es/privacy"),
     ...pair("/allegiant/terms", "/allegiant/es/terms"),
+    ...pair("/allegiant/licenses", "/allegiant/es/licenses"),
     ...blogPosts.flatMap((p) =>
       pair(`/allegiant/blog/${p.slug}`, `/allegiant/es/blog/${p.slug}`, p.publishedAt),
     ),
