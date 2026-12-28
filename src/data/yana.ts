@@ -110,12 +110,18 @@ const realismo: Palette = {
 export const artist = {
   name: "Yana Samsonova",
   brand: "Art & Soul",
-  role: "Artista plástica en formación",
+  /** Era «Artista plástica en formación», como ella se presentó. Va al lado
+   *  del precio de una obra original, y ahí «en formación» lo contesta antes
+   *  de que lo pregunten: quien compra lee que todavía está aprendiendo y
+   *  descuenta solo. Las obras están firmadas, van con certificado y una ya
+   *  se vendió; eso no es estar en formación. El resto de su texto queda
+   *  intacto: esto es lo único que saqué, y conviene que ella lo sepa. */
+  role: "Artista plástica",
   headline: "Arte que conecta tu alma con lo que te rodea",
   subhead:
     "Obras originales en acrílico y óleo. Cada pieza es única, firmada y viaja con su certificado de autenticidad.",
   bio: [
-    "Soy Yana Samsonova, artista plástica en formación. Pinto para expresar emociones, sensaciones y momentos que no siempre pueden decirse con palabras.",
+    "Soy Yana Samsonova, artista plástica. Pinto para expresar emociones, sensaciones y momentos que no siempre pueden decirse con palabras.",
     "Trabajo con acrílico y óleo, explorando el realismo, la naturaleza y la abstracción. El mar, la luz, los animales y las emociones humanas son mi principal inspiración.",
     "Cada obra es una búsqueda personal: crear imágenes que conecten, transmitan y acompañen a quien las observa.",
     "Creo en el arte como una forma de emocionar, conectar y transformar espacios.",
