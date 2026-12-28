@@ -386,7 +386,7 @@ export const serviceCopy: L<{
     book: "Request a visit",
     chips: {
       diagnostic: (fee) => `$${fee} diagnostic, applied to the repair`,
-      licensed: "Licensed & insured",
+      licensed: "Licensed & insured · BHGS #A51506",
       hours: "Mon–Fri 9am–7pm",
     },
     metaDescription: (title, fee) => `${title} repair in Los Angeles by Allegiant Appliances. Luxury and everyday brands. $${fee} diagnostic visit, applied to the repair. Call (323) 578-4010.`,
@@ -424,7 +424,7 @@ export const serviceCopy: L<{
     book: "Solicitar visita",
     chips: {
       diagnostic: (fee) => `Diagnóstico $${fee}, se descuenta del arreglo`,
-      licensed: "Con licencia y seguro",
+      licensed: "Con licencia y seguro · BHGS #A51506",
       hours: "Lun–Vie 9–19 h",
     },
     metaDescription: (title, fee) => `Reparación de ${title.toLowerCase()} en Los Ángeles con Allegiant Appliances. Marcas de lujo y de uso diario. Diagnóstico $${fee}, se descuenta del arreglo. Llama al (323) 578-4010.`,

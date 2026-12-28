@@ -38,6 +38,20 @@ function structuredData(lang: Lang) {
     knowsLanguage: ["en", "es"],
     sameAs: [business.googleMapsUrl, business.youtubeUrl, business.tiktokUrl],
     hasMap: business.googleMapsUrl,
+    ...(business.registrationNumber
+      ? {
+          hasCredential: {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "license",
+            name: `California BHGS Appliance Registration ${business.registrationNumber}`,
+            recognizedBy: {
+              "@type": "GovernmentOrganization",
+              name: "California Bureau of Household Goods and Services",
+              url: "https://bhgs.dca.ca.gov",
+            },
+          },
+        }
+      : {}),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

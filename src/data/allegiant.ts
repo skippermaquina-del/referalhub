@@ -33,7 +33,7 @@ export const business = {
   /** Años de experiencia de Vadim en la zona (dato confirmado por el negocio). */
   yearsInArea: 5,
   /** Número de registro estatal de reparación de electrodomésticos. */
-  registrationNumber: null as string | null,
+  registrationNumber: "A51506" as string | null,
   /** Calificación y cantidad de reseñas de Google; `null` oculta el dato. */
   reviewStats: null as { rating: string; count: number } | null,
   /** Reseñas reales (con permiso para publicarlas). Vacío oculta la sección. */
@@ -692,7 +692,7 @@ export const copy = {
       licensedSmall: "& insured",
       rating: "Google rating",
       reviews: "reviews",
-      registration: "State repair registration",
+      registration: "BHGS appliance registration",
       diagnostic: "Diagnostic visit, applied to the repair",
       hours: "Mon–Fri",
       hoursSmall: "9am–7pm · Saturday by request",
@@ -862,7 +862,7 @@ export const copy = {
       licensedSmall: "y seguro",
       rating: "Calificación en Google",
       reviews: "reseñas",
-      registration: "Registro estatal de reparación",
+      registration: "Registro BHGS de electrodomésticos",
       diagnostic: "Visita de diagnóstico, se descuenta del arreglo",
       hours: "Lun–Vie",
       hoursSmall: "9 a 19 h · Sábados a pedido",
