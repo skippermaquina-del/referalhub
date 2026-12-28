@@ -620,3 +620,20 @@ export const auction = {
     },
   ],
 };
+
+/**
+ * Cafecito, el apoyo suelto de quien leyó algo y no va a comprar un cuadro.
+ *
+ * Va al final de los artículos y del proceso, y en ningún otro lado: un botón
+ * de propina al lado de una obra de US$ 350 la abarata, porque convierte a un
+ * coleccionista en alguien que deja monedas. Por eso tampoco lleva el botón de
+ * la plataforma, que trae sus propios colores; se dibuja con los de la casa.
+ */
+export const cafecito = {
+  url: "https://cafecito.app/yanasamsonovaartsoul",
+  label: "Invitame un café",
+  /** Al pie de un artículo. */
+  noteBlog: "Si algo de lo que leíste te gustó, podés apoyar mi trabajo.",
+  /** Al pie del video del taller. */
+  noteProceso: "Si te gusta ver cómo nace una obra, podés apoyar mi trabajo.",
+};

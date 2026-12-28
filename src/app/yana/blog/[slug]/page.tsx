@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
+import { Cafecito } from "@/components/yana/Cafecito";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Reveal } from "@/components/yana/Reveal";
-import { artist, blogPosts, works } from "@/data/yana";
+import { artist, blogPosts, cafecito, works } from "@/data/yana";
 
 const SITE = "https://www.ysartofsoul.com";
 
@@ -196,6 +197,8 @@ export default async function ArticuloPage(props: PageProps<"/yana/blog/[slug]">
               </Link>
             </p>
           )}
+
+          <Cafecito note={cafecito.noteBlog} />
         </Reveal>
 
         <section className="mt-20 border-t border-[color:var(--yana-hairline)] pt-12">

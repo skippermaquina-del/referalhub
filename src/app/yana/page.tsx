@@ -3,21 +3,14 @@ import Link from "next/link";
 import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Artwork } from "@/components/yana/Artwork";
 import { Auction } from "@/components/yana/Auction";
+import { Cafecito } from "@/components/yana/Cafecito";
 import { CollectionViewer } from "@/components/yana/CollectionViewer";
 import { GoldDust } from "@/components/yana/GoldDust";
 import { Nav } from "@/components/yana/Nav";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Parallax } from "@/components/yana/Parallax";
 import { Reveal } from "@/components/yana/Reveal";
-import {
-  artist,
-  auction,
-  blogIntro,
-  blogPosts,
-  collections,
-  portraitShot,
-  works,
-} from "@/data/yana";
+import { artist, auction, blogIntro, blogPosts, cafecito, collections, portraitShot, works } from "@/data/yana";
 
 const [featured, ...restWorks] = works;
 const auctionWork = works.find((work) => work.slug === auction.work);
@@ -370,6 +363,7 @@ export default function YanaPage() {
             <p className="mt-5 text-[16px] leading-[1.65] text-[color:var(--yana-ink-dim)]">
               Treinta segundos en el taller.
             </p>
+            <Cafecito note={cafecito.noteProceso} divider={false} />
           </Reveal>
         </div>
       </section>
