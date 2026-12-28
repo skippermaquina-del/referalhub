@@ -12,11 +12,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "ReferralHub — Best Referral & Cashback Offers",
-  description:
-    "A curated hub of the best referral and cashback offers for banking, credit cards, investing, and everyday shopping.",
-};
+/**
+ * Esta app sirve varios sitios (ReferralHub, Allegiant, Yana...). Cada uno pone
+ * su título y descripción en su propio layout: acá no va ninguno, para que un
+ * sitio no herede los de otro (por ejemplo en la página 404).
+ */
+export const metadata: Metadata = {};
 
 export default function RootLayout({
   children,

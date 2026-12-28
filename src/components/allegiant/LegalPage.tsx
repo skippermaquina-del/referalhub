@@ -1,16 +1,19 @@
 import type { Lang } from "@/data/allegiant";
 import { paths } from "@/data/allegiant";
-import { legalLabels, privacy, terms, type Doc } from "@/data/allegiant-legal";
+import { legalLabels, licenses, privacy, terms, type Doc } from "@/data/allegiant-legal";
 import { AllegiantShell } from "./AllegiantShell";
 import { Header } from "./Header";
 
-/** Política de privacidad y términos: misma estructura, distinto texto. */
-export function LegalPage({ lang, kind }: { lang: Lang; kind: "privacy" | "terms" }) {
-  const doc: Doc = (kind === "privacy" ? privacy : terms)[lang];
+/** Privacidad, términos y licencias: misma estructura, distinto texto. */
+type Kind = "privacy" | "terms" | "licenses";
+const DOCS = { privacy, terms, licenses };
+
+export function LegalPage({ lang, kind }: { lang: Lang; kind: Kind }) {
+  const doc: Doc = DOCS[kind][lang];
   const L = legalLabels[lang];
   const p = paths(lang);
-  const other = kind === "privacy" ? "terms" : "privacy";
-  const otherHref = lang === "es" ? `/allegiant/es/${other}` : `/allegiant/${other}`;
+  const others = (Object.keys(DOCS) as Kind[]).filter((k) => k !== kind);
+  const href = (k: Kind) => (lang === "es" ? `/allegiant/es/${k}` : `/allegiant/${k}`);
 
   return (
     <div lang={lang}>
@@ -40,8 +43,12 @@ export function LegalPage({ lang, kind }: { lang: Lang; kind: "privacy" | "terms
                 </section>
               ))}
               <p className="al-doc-links">
-                <a href={otherHref}>{other === "privacy" ? L.privacy : L.terms}</a>
-                {" · "}
+                {others.map((k) => (
+                  <span key={k}>
+                    <a href={href(k)}>{L[k]}</a>
+                    {" · "}
+                  </span>
+                ))}
                 <a href={p.home}>{L.backHome}</a>
               </p>
             </article>

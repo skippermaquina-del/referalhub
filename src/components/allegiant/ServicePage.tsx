@@ -87,6 +87,7 @@ export function ServicePage({ lang, service }: { lang: Lang; service: Service })
             <ul className="al-svc-chips">
               <li>{c.chips.diagnostic(fee)}</li>
               <li>{c.chips.licensed}</li>
+              <li>{c.chips.warranty}</li>
               <li>{c.chips.hours}</li>
             </ul>
           </section>

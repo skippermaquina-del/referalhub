@@ -2606,7 +2606,7 @@ input:focus-visible + .al-tools-box {
     display: none;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   .al-brand-name {
     display: none;
   }
@@ -2866,4 +2866,39 @@ input:focus-visible + .al-tools-box {
 .al-eyeodin:hover,
 .al-eyeodin:focus-visible {
   opacity: 0.9;
+}
+
+/* Texto oscuro sobre naranja, como el botón "Call" (contraste 6.4:1).
+   La regla general de botones (.allegiant button) lo pisaba con el color crema. */
+.allegiant .al-nav-book {
+  color: #08101e;
+}
+
+/* Tarjetas de servicio de la portada: llevan a su página. */
+.al-service-link {
+  transition: background 0.2s ease;
+}
+.al-service-link:hover h3 {
+  color: var(--al-accent);
+}
+
+/* Trabajos reales en la portada. */
+.al-home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.al-home-work-card {
+  display: block;
+}
+.al-home-work-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.al-home-work-card span {
+  display: block;
+  margin-top: 14px;
+  font-size: 17px;
 }
