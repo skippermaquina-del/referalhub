@@ -84,17 +84,38 @@ html:has(.yana) {
 }
 
 /* Aparición al entrar en pantalla (ver components/yana/Reveal.tsx). */
+/* La aparición de un cuadro: baja y se apoya, no salta.
+   Antes usaba `--yana-ease`, que es una curva exponencial: recorre el 88%
+   del camino en el primer 30% del tiempo. Duraba 0,9 s en el papel, pero
+   el movimiento visible terminaba en un cuarto de segundo y el resto era
+   un asentamiento que el ojo no registra. De ahí la sensación de salto.
+   Esta curva reparte el recorrido parejo, y la escala arranca un pelo más
+   chica para que el cuadro parezca posarse sobre el fondo en vez de
+   aparecer de golpe ya puesto. */
 .yana-reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(26px) scale(0.985);
   transition:
-    opacity 0.9s var(--yana-ease),
-    transform 0.9s var(--yana-ease);
+    opacity 1.1s cubic-bezier(0.33, 0.78, 0.4, 1),
+    transform 1.4s cubic-bezier(0.33, 0.78, 0.4, 1);
 }
 
 .yana-reveal[data-visible] {
   opacity: 1;
   transform: none;
+}
+
+/* En el celular, sin escalonado. El retardo creciente se escribió para una
+   cuadrícula, donde varias fichas entran juntas y conviene que no lleguen
+   todas de golpe. En una sola columna cada cuadro entra por su cuenta al
+   desplazarse, así que ese retardo solo hace esperar: para la décima ficha
+   era casi un segundo de pantalla en blanco antes de que apareciera. Es lo
+   que se veía como desprolijo. `!important` porque el retardo viene como
+   estilo en línea desde el componente. */
+@media (max-width: 639px) {
+  .yana-reveal {
+    transition-delay: 0ms !important;
+  }
 }
 
 /* Carrusel horizontal sin barra de desplazamiento visible. */

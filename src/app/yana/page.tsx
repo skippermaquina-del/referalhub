@@ -315,39 +315,50 @@ export default function YanaPage() {
               solas, que es como se veía el sitio anterior. */}
           <ul className="mt-16 gap-6 sm:columns-2">
             {restWorks.map((work, index) => (
+              /* `yana-tilt` va en un elemento de adentro, no en el mismo que
+                 la aparición. Estaban los dos en el `li`, y las dos reglas
+                 animan `transform`: como `.yana-tilt` se declara después en
+                 la hoja y pesa lo mismo, le pisaba la transición entera a la
+                 aparición. El cuadro no tardaba 0,9 s en aparecer: tardaba
+                 0,2 s con una curva de golpe seco. Medido en el navegador,
+                 la ficha devolvía duración 0.2s y la curva del tilt, no las
+                 suyas. Eso era el salto. Separados, cada uno anima su propio
+                 elemento y ninguno pisa al otro. */
               <Reveal
                 key={work.slug}
                 as="li"
                 delay={index * 100}
-                className="yana-tilt group mb-6 break-inside-avoid overflow-hidden rounded-[20px] bg-white"
+                className="mb-6 break-inside-avoid"
               >
-                <div
-                  className="relative overflow-hidden bg-[color:var(--yana-paper-dim)]"
-                  style={{ aspectRatio: `${work.width ?? 4} / ${work.height ?? 3}` }}
-                >
-                  <Artwork
-                    subject={work}
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                    className="h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="px-6 py-6">
-                  <h4 className="font-[family-name:var(--font-yana-serif)] text-[19px] font-semibold tracking-[-0.01em] text-[color:var(--yana-ink)]">
-                    <Link
-                      href={`/yana/obras/${work.slug}`}
-                      className="transition-opacity hover:opacity-70"
-                    >
-                      {work.title}
-                    </Link>
-                  </h4>
-                  <p className="mt-2 text-[14px] leading-[1.5] text-[color:var(--yana-ink-dim)]">
-                    {work.note}
-                  </p>
-                  <p className="mt-3 text-[13px] text-[color:var(--yana-ink-dim)]">
-                    {work.medium} · {work.dimensions}
-                  </p>
-                  <div className="mt-4">
-                    <GhostLink href={`/yana/obras/${work.slug}`}>Ver la obra</GhostLink>
+                <div className="yana-tilt group overflow-hidden rounded-[20px] bg-white">
+                  <div
+                    className="relative overflow-hidden bg-[color:var(--yana-paper-dim)]"
+                    style={{ aspectRatio: `${work.width ?? 4} / ${work.height ?? 3}` }}
+                  >
+                    <Artwork
+                      subject={work}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      className="h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="px-6 py-6">
+                    <h4 className="font-[family-name:var(--font-yana-serif)] text-[19px] font-semibold tracking-[-0.01em] text-[color:var(--yana-ink)]">
+                      <Link
+                        href={`/yana/obras/${work.slug}`}
+                        className="transition-opacity hover:opacity-70"
+                      >
+                        {work.title}
+                      </Link>
+                    </h4>
+                    <p className="mt-2 text-[14px] leading-[1.5] text-[color:var(--yana-ink-dim)]">
+                      {work.note}
+                    </p>
+                    <p className="mt-3 text-[13px] text-[color:var(--yana-ink-dim)]">
+                      {work.medium} · {work.dimensions}
+                    </p>
+                    <div className="mt-4">
+                      <GhostLink href={`/yana/obras/${work.slug}`}>Ver la obra</GhostLink>
+                    </div>
                   </div>
                 </div>
               </Reveal>
