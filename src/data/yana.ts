@@ -121,6 +121,17 @@ export const artist = {
     "Creo en el arte como una forma de emocionar, conectar y transformar espacios.",
   ],
   closing: "Bienvenidos a mi mundo de Arte & Soul.",
+  /** Dónde pinta y desde dónde entrega. Google la necesita para las
+   *  búsquedas locales, y quien la encuentra para saber que puede ver la
+   *  obra en persona antes de pagarla. */
+  city: "Puerto Madryn",
+  region: "Chubut",
+  country: "Argentina",
+  location: "Puerto Madryn, Chubut · Patagonia argentina",
+  /** La descripción que ve Google. Lleva la ciudad, que `subhead` —texto
+   *  de la artista— no tiene y no conviene tocar. */
+  metaDescription:
+    "Obras originales en acrílico y óleo de Yana Samsonova, artista plástica en Puerto Madryn, Chubut. Cada pieza es única, firmada y con certificado de autenticidad. Envíos a todo el país.",
   whatsapp: "+54 9 2804 61 2293",
   whatsappLink: "https://wa.me/5492804612293",
   email: "syana33.ys@gmail.com",

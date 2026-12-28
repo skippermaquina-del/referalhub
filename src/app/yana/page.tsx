@@ -98,9 +98,44 @@ function WhatsAppIcon() {
   );
 }
 
+const SITE = "https://www.ysartofsoul.com";
+
+/**
+ * Quién es y dónde está, para Google. Sin esto la ciudad es texto suelto en
+ * la página; con esto entra en las búsquedas locales de artistas.
+ */
+const artistaJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: artist.name,
+  alternateName: `${artist.name} — ${artist.brand}`,
+  jobTitle: artist.role,
+  description: artist.metaDescription,
+  url: SITE,
+  image: `${SITE}/yana/og.jpg`,
+  email: `mailto:${artist.email}`,
+  telephone: artist.whatsapp,
+  sameAs: [artist.instagram],
+  knowsLanguage: ["es-AR"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: artist.city,
+    addressRegion: artist.region,
+    addressCountry: "AR",
+  },
+  homeLocation: {
+    "@type": "Place",
+    name: `${artist.city}, ${artist.region}, ${artist.country}`,
+  },
+};
+
 export default function YanaPage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(artistaJsonLd) }}
+      />
       <Nav />
       {/* ---------------------------------------------------------- inicio */}
       <section
@@ -321,6 +356,11 @@ export default function YanaPage() {
             <h2 className="mt-5 font-[family-name:var(--font-yana-serif)] text-[clamp(1.875rem,4vw,2.75rem)] font-semibold tracking-[-0.01em] text-[color:var(--yana-ink)]">
               {artist.name}
             </h2>
+            {/* La ciudad, justo bajo el nombre: es lo que le dice a quien lee
+                que la obra se puede ver en persona antes de pagarla. */}
+            <p className="mt-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[color:var(--yana-accent-dim)]">
+              {artist.location}
+            </p>
             {artist.bio.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 24)}
@@ -491,7 +531,10 @@ export default function YanaPage() {
             className="h-9 w-auto"
           />
         </div>
-        <p className="mx-auto mt-8 max-w-[46ch] px-5 text-[12px] leading-[1.6] text-[color:var(--yana-navy-ink-dim)]">
+        <p className="mt-7 text-[12px] uppercase tracking-[0.18em] text-[color:var(--yana-navy-ink-dim)]">
+          {artist.city}, {artist.region}, {artist.country}
+        </p>
+        <p className="mx-auto mt-4 max-w-[46ch] px-5 text-[12px] leading-[1.6] text-[color:var(--yana-navy-ink-dim)]">
           © {new Date().getFullYear()} {artist.name}. Todas las obras y sus
           imágenes son propiedad de la artista.
         </p>

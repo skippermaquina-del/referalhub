@@ -32,13 +32,13 @@ const YANA_URL = "https://www.ysartofsoul.com";
 export const metadata: Metadata = {
   metadataBase: new URL(YANA_URL),
   title: `${artist.name} — ${artist.brand}`,
-  description: artist.subhead,
+  description: artist.metaDescription,
   // Sin canonical, el apex y el dominio de Vercel cuentan como sitios
   // duplicados frente a Google.
   alternates: { canonical: YANA_URL },
   openGraph: {
     title: `${artist.name} — ${artist.brand}`,
-    description: artist.subhead,
+    description: artist.metaDescription,
     type: "profile",
     url: YANA_URL,
     locale: "es_AR",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${artist.name} — ${artist.brand}`,
-    description: artist.subhead,
+    description: artist.metaDescription,
     images: ["/yana/og.jpg"],
   },
 };
