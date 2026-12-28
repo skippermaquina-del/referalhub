@@ -248,14 +248,21 @@ export default function YanaPage() {
           {/* obra destacada */}
           <Reveal className="mt-16">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[color:var(--yana-paper-dim)] sm:aspect-[16/11]">
-                <Parallax strength={0.12} className="absolute inset-x-0 -top-[10%] h-[120%]">
-                  <Artwork
-                    subject={featured}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full"
-                  />
-                </Parallax>
+              {/* La proporción del cuadro, no la del hueco. Antes el marco era
+                  4/5 en el celular y 16/11 en pantalla grande, y encima el
+                  parallax estiraba la imagen al 120% para tener de dónde
+                  moverse: entre las dos cosas, a una obra vertical le cortaban
+                  la mitad. A «Hacia el Horizonte» la dejaban sin cabeza y sin
+                  pies. Un cuadro se muestra entero o no se muestra. */}
+              <div
+                className="relative overflow-hidden rounded-[24px] bg-[color:var(--yana-paper-dim)]"
+                style={{ aspectRatio: `${featured.width ?? 4} / ${featured.height ?? 5}` }}
+              >
+                <Artwork
+                  subject={featured}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="h-full w-full"
+                />
               </div>
               <div>
                 <h3 className="font-[family-name:var(--font-yana-serif)] text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
@@ -300,15 +307,23 @@ export default function YanaPage() {
           </Reveal>
 
           {/* resto de las obras */}
-          <ul className="mt-16 grid gap-6 sm:grid-cols-2">
+          {/* En columnas, no en cuadrícula. Con `grid` todas las celdas de una
+              fila miden lo mismo y había que recortar cada obra a 4/3 para que
+              encajara; los cuadros verticales perdían medio lienzo. Así cada
+              ficha mide lo que mide su cuadro y las dos columnas se acomodan
+              solas, que es como se veía el sitio anterior. */}
+          <ul className="mt-16 gap-6 sm:columns-2">
             {restWorks.map((work, index) => (
               <Reveal
                 key={work.slug}
                 as="li"
                 delay={index * 100}
-                className="yana-tilt group overflow-hidden rounded-[20px] bg-white"
+                className="yana-tilt group mb-6 break-inside-avoid overflow-hidden rounded-[20px] bg-white"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[color:var(--yana-paper-dim)]">
+                <div
+                  className="relative overflow-hidden bg-[color:var(--yana-paper-dim)]"
+                  style={{ aspectRatio: `${work.width ?? 4} / ${work.height ?? 3}` }}
+                >
                   <Artwork
                     subject={work}
                     sizes="(min-width: 640px) 50vw, 100vw"
