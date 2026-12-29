@@ -11,6 +11,7 @@ import { Nav } from "@/components/yana/Nav";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Parallax } from "@/components/yana/Parallax";
 import { Reveal } from "@/components/yana/Reveal";
+import { Wordmark } from "@/components/yana/Wordmark";
 import { artist, auction, blogIntro, blogPosts, cafecito, collections, portraitShot, works } from "@/data/yana";
 
 const [featured, ...restWorks] = works;
@@ -705,13 +706,7 @@ export default function YanaPage() {
             pinta en blanco. La placa de crema se veía como un recorte pegado
             encima, y además llevaba el archivo recortado, con la Y y la S
             cortadas contra el borde. */}
-        <Image
-          src="/yana/logo-wordmark.png"
-          alt={`${artist.name} — ${artist.brand}`}
-          width={1016}
-          height={550}
-          className="yana-wordmark-claro mx-auto h-16 w-auto"
-        />
+        <Wordmark className="yana-wordmark-claro mx-auto h-16 w-auto" />
         <p className="mt-7 text-[12px] uppercase tracking-[0.18em] text-[color:var(--yana-navy-ink-dim)]">
           {artist.city}, {artist.region}, {artist.country}
         </p>

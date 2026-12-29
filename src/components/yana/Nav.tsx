@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Wordmark } from "@/components/yana/Wordmark";
 import { artist, auction } from "@/data/yana";
 
 const links = [
@@ -78,14 +78,7 @@ export function Nav() {
             en blanco con una sombra suave —el mismo trato que los enlaces—
             en vez de traerse un fondo propio. */}
         <a href="#inicio" className="transition-opacity hover:opacity-75">
-          <Image
-            src="/yana/logo-wordmark.png"
-            alt={`${artist.name} — ${artist.brand}`}
-            width={1016}
-            height={550}
-            priority
-            className="yana-wordmark h-11 w-auto sm:h-12"
-          />
+          <Wordmark priority className="yana-wordmark h-11 w-auto sm:h-12" />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">

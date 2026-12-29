@@ -6,6 +6,7 @@ import { EyeOdinCredit } from "@/components/EyeOdinCredit";
 import { Cafecito } from "@/components/yana/Cafecito";
 import { GoldLine } from "@/components/yana/GoldLine";
 import { Reveal } from "@/components/yana/Reveal";
+import { Wordmark } from "@/components/yana/Wordmark";
 import { artist, blogPosts, cafecito, works } from "@/data/yana";
 
 const SITE = "https://www.ysartofsoul.com";
@@ -87,13 +88,7 @@ export default async function ArticuloPage(props: PageProps<"/yana/blog/[slug]">
       <header className="border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-veil)]">
         <div className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-5 sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
-            <Image
-              src="/yana/logo-wordmark.png"
-              alt={`${artist.name} — ${artist.brand}`}
-              width={1016}
-              height={550}
-              className="h-10 w-auto sm:h-11"
-            />
+            <Wordmark className="h-10 w-auto sm:h-11" />
           </Link>
           <Link
             href="/yana#blog"
@@ -228,13 +223,7 @@ export default async function ArticuloPage(props: PageProps<"/yana/blog/[slug]">
       <footer className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]">
         <div className="mx-auto flex max-w-[1152px] flex-col items-center gap-4 px-5 py-12 text-center sm:px-6">
           <Link href="/yana" className="transition-opacity hover:opacity-70">
-            <Image
-              src="/yana/logo-wordmark.png"
-              alt={`${artist.name} — ${artist.brand}`}
-              width={1016}
-              height={550}
-              className="h-10 w-auto"
-            />
+            <Wordmark className="h-10 w-auto" />
           </Link>
           <p className="text-[12px] text-[color:var(--yana-ink-dim)]">
             © {new Date().getFullYear()} {artist.name}. Todas las obras y sus imágenes son
