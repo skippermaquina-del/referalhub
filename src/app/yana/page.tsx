@@ -536,8 +536,73 @@ export default function YanaPage() {
           tiene trabajo que hacer en la página. Para la próxima edición alcanza
           con poner `status` en «abierta» en src/data/yana.ts y vuelve sola,
           con su cuenta atrás y su formulario. */}
-      {auctionWork && auction.status === "abierta" && (
+      {/* Con una subasta abierta manda la subasta, que ya se explica sola.
+          Sin ninguna abierta va esta explicación, que NO es la sección
+          cerrada de vuelta: acá no hay cuenta atrás en cero, ni una obra
+          anunciada como disponible después de rematarla, que es lo que se
+          leía como que no la había querido nadie. Esto mira para adelante y
+          no dice si aquella se vendió. Hace falta porque sin ella la palabra
+          «subasta» no aparece en ninguna parte de la página, y el bloque de
+          avisos de abajo ofrece avisar de algo que nadie contó. */}
+      {auctionWork && auction.status === "abierta" ? (
         <Auction auction={auction} work={auctionWork} whatsappLink={artist.whatsappLink} />
+      ) : (
+        <section
+          id="subastas"
+          className="border-t border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper-dim-veil)]"
+        >
+          <div className="mx-auto max-w-[1152px] px-5 pt-20 pb-6 sm:px-6 sm:pt-24 sm:pb-8">
+            <Reveal className="text-center">
+              <Eyebrow>Subastas</Eyebrow>
+              <h2 className="mx-auto mt-5 max-w-[22ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.625rem,4vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
+                Cómo funciona una subasta
+              </h2>
+              <p className="mx-auto mt-5 max-w-[52ch] text-[16px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
+                Cada tanto Yana elige una obra y la saca a subasta en vez de
+                ponerle precio. La primera edición ya pasó; cuando abra la
+                próxima se anuncia con fecha.
+              </p>
+            </Reveal>
+
+            {/* Sin cifras. Los importes que están en los datos son los de la
+                primera edición, y repetirlos acá sería anunciar el precio de
+                una subasta que todavía no existe. El resto —una sola obra,
+                ofertas por unos días, confirmación en Instagram, cierre en
+                vivo, envío a todo el país— sale tal cual de los pasos ya
+                escritos para la edición abierta. */}
+            <ol className="mx-auto mt-12 grid max-w-[900px] gap-8 text-left sm:grid-cols-3">
+              {[
+                {
+                  titulo: "Sale una obra",
+                  detalle:
+                    "Una sola, anunciada con fecha de cierre. No hay precio fijo: lo define quien ofrece.",
+                },
+                {
+                  titulo: "Unos días para ofertar",
+                  detalle:
+                    "Yana confirma cada oferta y publica la más alta en sus historias de Instagram.",
+                },
+                {
+                  titulo: "Cierra en vivo",
+                  detalle:
+                    "Gana la oferta más alta. Pago dentro de las 48 horas y envío a todo el país.",
+                },
+              ].map((paso, i) => (
+                <Reveal key={paso.titulo} as="li" delay={i * 90}>
+                  <span className="font-[family-name:var(--font-yana-serif)] text-[28px] leading-none text-[color:var(--yana-accent-dim)]">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.01em] text-[color:var(--yana-ink)]">
+                    {paso.titulo}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[1.55] text-[color:var(--yana-ink-dim)]">
+                    {paso.detalle}
+                  </p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
       )}
 
       {/* -------------------------------------------------------------- avisame */}
@@ -558,19 +623,15 @@ export default function YanaPage() {
             <h2 className="mx-auto mt-5 max-w-[20ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.625rem,4vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
               ¿Querés que te avise?
             </h2>
-            {/* El texto tiene que explicar la subasta, no darla por sabida.
-                Antes decía «las subastas duran unos días» a secas, y cuando no
-                hay ninguna abierta la sección de subasta no se muestra: el que
-                entra hoy no vio la palabra «subasta» en ninguna parte de la
-                página y de golpe se le ofrece que le avisen de algo que nunca
-                le contaron. Primero qué es, después por qué conviene enterarse,
-                y recién ahí el pedido. */}
+            {/* Corto a propósito: lo que es una subasta ya lo explica el
+                bloque de acá arriba, sea la subasta abierta o la explicación
+                que la reemplaza cuando no hay ninguna. Este párrafo sólo tiene
+                que decir por qué conviene enterarse y pedir el contacto.
+                Decirlo otra vez entero era hacer leer dos veces lo mismo. */}
             <p className="mx-auto mt-5 max-w-[48ch] text-[16px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
-              Cada tanto Yana abre una subasta: sale un solo cuadro, hay unos
-              días para ofertar y cierra en vivo por Instagram. Si no estás
-              mirando la página justo esos días, te la perdés. Dejame por dónde
-              encontrarte y te escribo cuando abra la próxima, o cuando termine
-              una obra nueva.
+              Si no estás mirando la página justo esos días, te la perdés.
+              Dejame por dónde encontrarte y te escribo cuando abra la próxima,
+              o cuando termine una obra nueva.
             </p>
             <Avisame origen="home" />
           </Reveal>
