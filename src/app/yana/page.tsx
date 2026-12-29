@@ -558,10 +558,19 @@ export default function YanaPage() {
             <h2 className="mx-auto mt-5 max-w-[20ch] font-[family-name:var(--font-yana-serif)] text-[clamp(1.625rem,4vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-[color:var(--yana-ink)]">
               ¿Querés que te avise?
             </h2>
+            {/* El texto tiene que explicar la subasta, no darla por sabida.
+                Antes decía «las subastas duran unos días» a secas, y cuando no
+                hay ninguna abierta la sección de subasta no se muestra: el que
+                entra hoy no vio la palabra «subasta» en ninguna parte de la
+                página y de golpe se le ofrece que le avisen de algo que nunca
+                le contaron. Primero qué es, después por qué conviene enterarse,
+                y recién ahí el pedido. */}
             <p className="mx-auto mt-5 max-w-[48ch] text-[16px] leading-[1.6] text-[color:var(--yana-ink-dim)]">
-              Las obras son únicas y las subastas duran unos días. Dejame por
-              dónde encontrarte y te escribo cuando abra la próxima o cuando
-              termine un cuadro nuevo.
+              Cada tanto Yana abre una subasta: sale un solo cuadro, hay unos
+              días para ofertar y cierra en vivo por Instagram. Si no estás
+              mirando la página justo esos días, te la perdés. Dejame por dónde
+              encontrarte y te escribo cuando abra la próxima, o cuando termine
+              una obra nueva.
             </p>
             <Avisame origen="home" />
           </Reveal>
