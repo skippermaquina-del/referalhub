@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { business, brandDatabase, copy, type Lang } from "@/data/allegiant";
-import { trackBookingConversion, trackPhoneClick } from "@/lib/ads";
+import { business, copy, type Lang } from "@/data/allegiant";
+import { trackBookingConversion, trackChatOpen, trackPhoneClick } from "@/lib/ads";
 import { OfferBalloon } from "./OfferBalloon";
 import { legalLabels } from "@/data/allegiant-legal";
 
@@ -103,23 +103,14 @@ export function AllegiantShell({
             data-hidden={open ? "" : undefined}
             aria-label={t.chat.title}
             aria-expanded={chat}
-            onClick={() => setChat((v) => !v)}
+            onClick={() => {
+              if (!chat) trackChatOpen();
+              setChat((v) => !v);
+            }}
           >
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f4efe6" strokeWidth="1.6" aria-hidden="true">
               <path d="M4 5 H20 V16 H11 L6 20 V16 H4 Z" />
             </svg>
-          </button>
-          <button
-            type="button"
-            className="al-pill al-floating"
-            data-hidden={open ? "" : undefined}
-            onClick={openBook}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#08101e" strokeWidth="1.8" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M3 10 H21 M8 3 V7 M16 3 V7" />
-            </svg>
-            {t.nav.book}
           </button>
           <OfferBalloon lang={lang} suppressed={open || chat} onBook={openBook} />
         </>
@@ -198,31 +189,8 @@ export function AllegiantShell({
               </select>
             </div>
             <div className="al-field">
-              <label htmlFor="al-brand">{b.brand}</label>
-              <input id="al-brand" name="brand" maxLength={60} list="al-brands" />
-              <datalist id="al-brands">
-                {Object.keys(brandDatabase).map((brandName) => (
-                  <option key={brandName} value={brandName} />
-                ))}
-              </datalist>
-            </div>
-            <div className="al-field-row">
-              <div className="al-field">
-                <label htmlFor="al-zip">{b.zip}</label>
-                <input id="al-zip" name="zip" inputMode="numeric" maxLength={10} autoComplete="postal-code" />
-              </div>
-              <div className="al-field">
-                <label htmlFor="al-time">{b.time}</label>
-                <select id="al-time" name="time" defaultValue={b.times[0]}>
-                  {b.times.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className="al-field">
-              <label htmlFor="al-message">{b.message}</label>
-              <textarea id="al-message" name="message" rows={3} maxLength={800} />
+              <label htmlFor="al-zip">{b.zip}</label>
+              <input id="al-zip" name="zip" inputMode="numeric" maxLength={10} autoComplete="postal-code" />
             </div>
             {/* Campo trampa para bots: las personas no lo ven ni lo llenan. */}
             <div className="al-hp" aria-hidden="true">

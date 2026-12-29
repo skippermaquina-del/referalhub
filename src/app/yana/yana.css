@@ -4,11 +4,24 @@
 
 .yana {
   --yana-accent: #c9a45c;
-  --yana-accent-dim: #b98b52;
+  /* El dorado de los textos, más oscuro que el de los rellenos. En #b98b52
+     daba 2,86:1 sobre la crema y el mínimo legible para letra chica es 4,5:1:
+     los rótulos y los enlaces dorados se leían lavados, sobre todo en un
+     celular al sol. Los rellenos, bordes y botones siguen con `--yana-accent`,
+     donde el dorado se ve entero y el contraste lo da el blanco encima. */
+  --yana-accent-dim: #916834;
   --yana-ink: #16203a;
   --yana-ink-dim: rgba(22, 32, 58, 0.66);
   --yana-paper: #faf7f2;
   --yana-paper-dim: #f2ebe0;
+  /* Las mismas cremas, con velo. Las usan las secciones a todo lo ancho: en
+     opaco tapaban por completo las manchas que derivan detrás del sitio, que
+     es lo que le daba fondo vivo a la página. El cuerpo sigue pintando la
+     crema opaca por debajo, así que el color de fondo no cambia; lo único que
+     pasa es que ahora la deriva se ve a través. Las piezas chicas —la barra,
+     la placa del logo, los huecos de imagen— siguen opacas. */
+  --yana-paper-veil: rgba(250, 247, 242, 0.82);
+  --yana-paper-dim-veil: rgba(242, 235, 224, 0.82);
   --yana-hairline: rgba(22, 32, 58, 0.12);
   --yana-navy: #16203a;
   --yana-navy-deep: #0f1923;
@@ -71,17 +84,70 @@ html:has(.yana) {
 }
 
 /* Aparición al entrar en pantalla (ver components/yana/Reveal.tsx). */
+/* La aparición de un cuadro: baja y se apoya, no salta.
+   Antes usaba `--yana-ease`, que es una curva exponencial: recorre el 88%
+   del camino en el primer 30% del tiempo. Duraba 0,9 s en el papel, pero
+   el movimiento visible terminaba en un cuarto de segundo y el resto era
+   un asentamiento que el ojo no registra. De ahí la sensación de salto.
+   Esta curva reparte el recorrido parejo, y la escala arranca un pelo más
+   chica para que el cuadro parezca posarse sobre el fondo en vez de
+   aparecer de golpe ya puesto. */
 .yana-reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(26px) scale(0.985);
   transition:
-    opacity 0.9s var(--yana-ease),
-    transform 0.9s var(--yana-ease);
+    opacity 1.1s cubic-bezier(0.33, 0.78, 0.4, 1),
+    transform 1.4s cubic-bezier(0.33, 0.78, 0.4, 1);
 }
 
 .yana-reveal[data-visible] {
   opacity: 1;
   transform: none;
+}
+
+/* Un cuadro no aparece: se posa. La idea es una carta que se suelta unos
+   centímetros sobre la mesa y baja despacio.
+   Tres cosas lo sostienen, y la sombra es la que más pesa: un objeto en el
+   aire proyecta una sombra grande y difusa que se cierra al tocar la
+   superficie. Sin eso no hay altura, solo una imagen que crece.
+   La escala arranca por encima de 1 porque algo levantado está más cerca
+   del ojo, y la inclinación mínima es la de una carta soltada a mano, que
+   no cae perfectamente derecha; termina en cero, así que el cuadro queda
+   recto. La opacidad se resuelve temprano a propósito: una carta en el aire
+   ya se ve, no se desvanece mientras cae.
+   La curva es de caída, no de frenado: recorre apenas el 2% en el primer
+   décimo del tiempo, acelera en el medio y se apoya al final.
+   El selector lleva las dos clases para pesar más que `.yana-tilt`, que
+   anima lo mismo. Fiarse del orden de la hoja es lo que había roto esta
+   animación antes. */
+.yana-reveal.yana-aterriza {
+  opacity: 0;
+  transform: translateY(-20px) scale(1.07) rotate(-1.2deg);
+  box-shadow: 0 40px 70px -20px rgba(22, 32, 58, 0.42);
+  transition:
+    opacity 0.55s cubic-bezier(0.3, 0.7, 0.4, 1),
+    transform 1.6s cubic-bezier(0.55, 0.06, 0.35, 1),
+    box-shadow 1.6s cubic-bezier(0.55, 0.06, 0.35, 1);
+}
+
+.yana-reveal.yana-aterriza[data-visible] {
+  opacity: 1;
+  transform: none;
+  /* Posada: apenas la sombra de contacto de algo que descansa sobre la hoja. */
+  box-shadow: 0 2px 8px -4px rgba(22, 32, 58, 0.14);
+}
+
+/* En el celular, sin escalonado. El retardo creciente se escribió para una
+   cuadrícula, donde varias fichas entran juntas y conviene que no lleguen
+   todas de golpe. En una sola columna cada cuadro entra por su cuenta al
+   desplazarse, así que ese retardo solo hace esperar: para la décima ficha
+   era casi un segundo de pantalla en blanco antes de que apareciera. Es lo
+   que se veía como desprolijo. `!important` porque el retardo viene como
+   estilo en línea desde el componente. */
+@media (max-width: 639px) {
+  .yana-reveal {
+    transition-delay: 0ms !important;
+  }
 }
 
 /* Carrusel horizontal sin barra de desplazamiento visible. */
@@ -91,6 +157,237 @@ html:has(.yana) {
 
 .yana-scroller::-webkit-scrollbar {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Ambiente: fondo vivo, cursor colibrí y profundidad
+   ---------------------------------------------------------------------------
+   Recuperado del sitio que la artista mantenía a mano. Todo queda anulado
+   bajo `prefers-reduced-motion`, y el cursor solo existe con ratón real. */
+
+.yana-ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.yana-ambient span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.yana-ambient span:nth-child(1) {
+  width: 440px;
+  height: 440px;
+  top: -6%;
+  left: -6%;
+  opacity: 0.42;
+  background: radial-gradient(circle, #d6bc85, transparent 70%);
+  animation: yana-drift-a 24s ease-in-out infinite;
+}
+
+.yana-ambient span:nth-child(2) {
+  width: 400px;
+  height: 400px;
+  top: 32%;
+  right: -10%;
+  opacity: 0.24;
+  background: radial-gradient(circle, #1e2b47, transparent 70%);
+  animation: yana-drift-b 30s ease-in-out infinite;
+}
+
+.yana-ambient span:nth-child(3) {
+  width: 380px;
+  height: 380px;
+  bottom: -12%;
+  left: 18%;
+  opacity: 0.4;
+  background: radial-gradient(circle, #b8944d, transparent 70%);
+  animation: yana-drift-c 28s ease-in-out infinite;
+}
+
+@keyframes yana-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.08); }
+}
+
+@keyframes yana-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -30px) scale(1.05); }
+}
+
+@keyframes yana-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -50px) scale(1.1); }
+}
+
+/* El ambiente va detrás de todo. Antes esto se conseguía forzando
+   `position: relative` en main, header, footer y section, y esa regla le
+   ganaba en especificidad al `fixed` de la barra: la barra dejaba de ser
+   fija, se quedaba ocupando 65 px de crema arriba de la portada y su texto
+   blanco —pensado para ir sobre la foto— caía sobre ese crema. Con el
+   ambiente en z-index negativo no hace falta tocar la posición de nada. */
+
+/* Inclinación 3D de las tarjetas de obra. */
+.yana-tilt {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Cursor colibrí --- */
+.yana-cursor-hummingbird {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 75px;
+  pointer-events: none;
+  z-index: 10001;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.yana-cursor-hummingbird[data-active] {
+  opacity: 1;
+}
+
+.yana-bird-rotor {
+  width: 76px;
+  height: 75px;
+  transform-origin: 45% 45%;
+  filter: drop-shadow(0 6px 10px rgba(15, 25, 35, 0.25));
+}
+
+.yana-bird-img {
+  display: block;
+  width: 76px;
+  height: 75px;
+  animation: yana-bird-hover 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes yana-bird-hover {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* Estela de polvo dorado que deja al moverse. */
+/* El grano lo fija el script, uno por partícula: un polvo de tamaño único se
+   ve fabricado. El borde va difuminado y el centro no llega a blanco puro,
+   porque un punto nítido y opaco de este tamaño se lee como una mota de
+   suciedad en la pantalla, no como luz. */
+.yana-sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--yana-tam, 2px);
+  height: var(--yana-tam, 2px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  /* Oro saturado, no bronce apagado. Hay dos maneras de fallar acá y probé
+     las dos: un centro casi blanco desaparece sobre el crema del sitio
+     (1,5:1 medido), y un marrón grisáceo se ve pero se lee como suciedad en
+     la pantalla, no como luz. Lo que separa una cosa de la otra no es la
+     luminosidad sino el color: con la saturación alta el grano se lee como
+     oro aunque sea más oscuro que el fondo. Medido congelado en su instante
+     más visible: 2,4:1 sobre el crema y 3,7:1 sobre el navy del pie. */
+  background: radial-gradient(
+    circle,
+    rgba(201, 150, 46, 0.98),
+    rgba(166, 118, 26, 0.6) 48%,
+    transparent 76%
+  );
+  filter: blur(0.4px);
+  animation: yana-sparkle-fade var(--yana-vida, 900ms) cubic-bezier(0.25, 0.6, 0.35, 1)
+    forwards;
+}
+
+/* Enciende en vez de aparecer: nacer ya opaco es lo que hacía que cada
+   partícula se notara una por una. Y se apaga mucho antes de terminar de
+   moverse, que es como se pierde de vista algo suspendido en el aire. */
+@keyframes yana-sparkle-fade {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  12% {
+    opacity: var(--yana-op, 0.6);
+    transform: translate(calc(var(--yana-dx, 0px) * 0.14), calc(var(--yana-dy, 0px) * 0.14))
+      scale(1);
+  }
+  /* El punto de en medio va corrido de lado respecto de la recta entre el
+     principio y el final: es lo que hace que el grano describa una curva en
+     vez de salir disparado derecho. Y sigue encendido acá, bien lejos de
+     donde nació, que es lo que da la sensación de que anda por la página. */
+  55% {
+    opacity: calc(var(--yana-op, 0.6) * 0.75);
+    transform: translate(
+        calc(var(--yana-dx, 0px) * 0.58 + var(--yana-vaiven, 0px)),
+        calc(var(--yana-dy, 0px) * 0.58)
+      )
+      scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--yana-dx, 0px), var(--yana-dy, 0px)) scale(0.5);
+  }
+}
+
+/* Con el colibrí puesto se esconde el puntero del sistema. */
+@media (hover: hover) and (pointer: fine) {
+  body.yana-has-pet,
+  body.yana-has-pet a,
+  body.yana-has-pet button {
+    cursor: none;
+  }
+}
+
+/* Barra sin fondo, sobre la obra de portada.
+   Los enlaces son oscuros por defecto porque el resto del sitio es crema; ahí
+   arriba hay una foto a sangre y necesitan invertirse para leerse. Al hacer
+   scroll la barra toma fondo claro y vuelven a su color. */
+.yana-nav-clear a,
+.yana-nav-clear button {
+  color: #fff;
+}
+
+.yana-nav-clear .yana-burger span {
+  background: #fff;
+}
+
+/* El sello, sobre la foto: en blanco y con una sombra que lo despega del
+   cuadro. Es lo que reemplaza a la placa de crema que llevaba detrás. Al
+   bajar, la barra se vuelve crema y el sello recupera su tinta y su dorado. */
+.yana-wordmark {
+  transition: filter 0.5s var(--yana-ease);
+}
+
+.yana-nav-clear .yana-wordmark {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(15, 25, 35, 0.55));
+}
+
+/* Un realce suave: sobre zonas claras del cuadro el blanco solo no alcanza. */
+.yana-nav-clear nav > ul a,
+.yana-nav-clear nav > div > a {
+  text-shadow: 0 1px 10px rgba(15, 25, 35, 0.55);
+}
+
+/* Firma del estudio en el pie. Discreta a propósito: el pie es de la artista,
+   y el símbolo sólo tiene que estar, no competir con el logo de arriba. */
+.yana-eyeodin {
+  display: inline-flex;
+  align-items: center;
+  color: var(--yana-navy-ink-dim);
+  opacity: 0.6;
+  transition: opacity 0.25s var(--yana-ease);
+}
+
+.yana-eyeodin:hover,
+.yana-eyeodin:focus-visible {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,7 +401,358 @@ html:has(.yana) {
     transition: none;
   }
 
+  /* El aterrizaje también: dos clases, para pesar lo mismo que la regla que
+     lo anima. Sin esto, quien pide menos movimiento igual vería caer cada
+     cuadro, que es justo el movimiento más grande de la página. */
+  .yana-reveal.yana-aterriza {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    box-shadow: none;
+  }
+
+  /* Con la misma especificidad que las reglas que las animan: `span` a secas
+     pierde contra `span:nth-child(n)` y el fondo seguía moviéndose. */
+  .yana-ambient span:nth-child(1),
+  .yana-ambient span:nth-child(2),
+  .yana-ambient span:nth-child(3),
+  .yana-bird-img {
+    animation: none;
+  }
+
+  .yana-cursor-hummingbird,
+  .yana-sparkle {
+    display: none;
+  }
+
+  .yana-tilt {
+    transition: none;
+  }
+
   .yana-goldline path {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------ visor de colección
+   Recuperado del sitio original: panel modal que recorre las obras de una
+   colección sin cambiar de página. Fuera de `.yana` porque se monta sobre
+   todo el documento y bloquea el scroll del `body`. */
+
+.yana-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.yana-visor-fondo {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  background: rgba(22, 32, 58, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.yana-visor-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  flex-direction: column;
+  overflow-y: auto;
+  border-radius: 6px;
+  background: #faf7f2;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.5);
+  animation: yana-visor-entra 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes yana-visor-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.yana-visor-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(30, 43, 71, 0.85);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.yana-visor-cerrar:hover {
+  background: #1e2b47;
+}
+
+.yana-visor-escena {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 260px;
+  align-items: center;
+  justify-content: center;
+  background: #1e2b47;
+}
+
+.yana-visor-marco {
+  display: flex;
+  width: 100%;
+  max-height: 52vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.yana-visor-marco img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+}
+
+.yana-visor-flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.yana-visor-flecha:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.yana-visor-anterior {
+  left: 12px;
+}
+
+.yana-visor-siguiente {
+  right: 12px;
+}
+
+.yana-visor-lado {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+/* El hueco de la derecha deja sitio al botón de cerrar: sin él el título
+   pasa por debajo de la ✕ en cuanto es largo. */
+.yana-visor-texto {
+  padding: 26px 58px 6px 30px;
+  text-align: left;
+}
+
+.yana-visor-coleccion {
+  color: #b8944d;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.yana-visor-titulo {
+  margin-top: 6px;
+  color: #1e2b47;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.yana-visor-nota {
+  margin-top: 10px;
+  max-width: 60ch;
+  color: #6f665c;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.yana-visor-ficha {
+  margin-top: 10px;
+  color: #6f665c;
+  font-size: 13px;
+}
+
+.yana-visor-estado {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f665c;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.yana-visor-estado::before {
+  content: "";
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #b8944d;
+}
+
+.yana-visor-acciones {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.yana-visor-cta {
+  display: inline-block;
+  border-radius: 9999px;
+  background: #1e2b47;
+  padding: 12px 26px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.yana-visor-cta:hover {
+  opacity: 0.85;
+}
+
+.yana-visor-ficha-link {
+  color: #1e2b47;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid #b8944d;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.yana-visor-ficha-link:hover {
+  color: #b8944d;
+}
+
+.yana-visor-contador {
+  margin-top: 14px;
+  color: #6f665c;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.yana-visor-miniaturas {
+  display: flex;
+  margin-top: auto;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 14px 30px 26px;
+}
+
+.yana-visor-miniatura {
+  flex: 0 0 auto;
+  height: 52px;
+  width: 52px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: #1e2b47;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.yana-visor-miniatura img,
+.yana-visor-miniatura svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.yana-visor-miniatura[data-active="true"] {
+  opacity: 1;
+  border-color: #b8944d;
+}
+
+body.yana-visor-abierto {
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .yana-visor-panel {
+    max-height: 86vh;
+    flex-direction: row;
+  }
+
+  .yana-visor-escena {
+    flex: 1 1 56%;
+    min-height: auto;
+  }
+
+  .yana-visor-marco,
+  .yana-visor-marco img {
+    max-height: 86vh;
+  }
+
+  .yana-visor-lado {
+    flex: 1 1 44%;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yana-visor-panel {
+    animation: none;
+  }
+
+  .yana-visor-miniaturas {
+    scroll-behavior: auto;
+  }
+}
+
+/* El sello sobre el navy del pie: en blanco, sin placa detrás. */
+.yana-wordmark-claro {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
 }

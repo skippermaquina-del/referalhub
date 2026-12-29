@@ -4,6 +4,7 @@ import { AllegiantShell } from "@/components/allegiant/AllegiantShell";
 import { Header } from "@/components/allegiant/Header";
 
 export const metadata = {
+  alternates: { canonical: "/allegiant/about", languages: { en: "/allegiant/about", es: "/allegiant/es/about" } },
   title: "About Allegiant Appliances | Expert Repairs in LA",
   description: "Meet Vadim, owner of Allegiant Appliances Inc. 5+ years of experience repairing premium appliances across Los Angeles.",
 };

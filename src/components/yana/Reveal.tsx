@@ -29,7 +29,12 @@ export function Reveal({ children, delay = 0, className, as = "div" }: Props) {
         setVisible(true);
         observer.disconnect();
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.1 },
+      // Umbral 0 en vez de 0.1: el 10% de una ficha vertical en un celular
+      // es muchísimo desplazamiento, así que un cuadro alto empezaba a
+      // aparecer cuando ya estaba medio en pantalla y la animación le corría
+      // por detrás. Así arranca en cuanto asoma el borde de arriba, sea del
+      // alto que sea, y el aterrizaje se ve entero mientras uno baja.
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
 
     observer.observe(node);

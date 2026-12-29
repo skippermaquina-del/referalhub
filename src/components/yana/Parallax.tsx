@@ -29,7 +29,19 @@ export function Parallax({ children, strength = 0.25, className }: Props) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = parent.getBoundingClientRect();
-        node.style.transform = `translate3d(0, ${(rect.top * strength).toFixed(1)}px, 0)`;
+        // Cero cuando el elemento está centrado en pantalla: así se mueve lo
+        // mismo hacia arriba que hacia abajo en vez de acumular hacia un lado.
+        const desdeElCentro = rect.top - (window.innerHeight - rect.height) / 2;
+        // Lo que sobra de imagen por arriba y por abajo. Pasarse de aquí es
+        // justo lo que dejaba una franja vacía en el borde de la tarjeta.
+        const holgura = Math.max(0, (node.offsetHeight - parent.clientHeight) / 2);
+        // Recorrido del elemento, de entrar por abajo a salir por arriba. Si
+        // `strength` gastaría la holgura antes de tiempo, se rebaja a la que
+        // cabe: así el movimiento es continuo en vez de frenar de golpe.
+        const mitadDelRecorrido = (window.innerHeight + rect.height) / 2;
+        const fuerza = Math.min(strength, holgura / Math.max(1, mitadDelRecorrido));
+        const y = Math.max(-holgura, Math.min(holgura, desdeElCentro * fuerza));
+        node.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
       });
     };
 

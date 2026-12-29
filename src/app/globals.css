@@ -8,8 +8,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Con respaldo, porque Geist ya no se carga en todos los sitios: vive en el
+     layout de roomwalk, que es el único que la usa. Donde no esté, estas dos
+     utilidades caen en la pila del sistema en vez de quedar sin valor. Hoy no
+     las usa ningún archivo del repositorio; el respaldo es para que el día que
+     alguien escriba `font-sans` fuera de roomwalk obtenga una tipografía y no
+     una regla vacía. */
+  --font-sans: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {

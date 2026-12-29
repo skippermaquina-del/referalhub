@@ -1,14 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import { artist } from "@/data/yana";
+import { Wordmark } from "@/components/yana/Wordmark";
+import { artist, auction } from "@/data/yana";
 
 const links = [
   { href: "#obras", label: "Obras" },
   { href: "#colecciones", label: "Colecciones" },
   { href: "#sobre-mi", label: "Sobre mí" },
+  { href: "#proceso", label: "Proceso" },
   { href: "#blog", label: "Blog" },
+  // La subasta sólo entra al menú mientras está abierta: mandar a la gente a
+  // una subasta cerrada es gastar el único lugar visible que tiene el menú.
+  ...(auction.status === "abierta"
+    ? [{ href: "#subasta", label: "Subasta" }]
+    : []),
   { href: "#contacto", label: "Contacto" },
 ];
 
@@ -58,27 +64,21 @@ export function Nav() {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         scrolled || open
           ? "border-b border-[color:var(--yana-hairline)] bg-[color:var(--yana-paper)]/85 [backdrop-filter:saturate(180%)_blur(20px)]"
-          : "border-b border-transparent"
+          : "yana-nav-clear border-b border-transparent"
       }`}
     >
       <nav
         aria-label="Principal"
         className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-5 sm:px-6"
       >
-        {/* El isotipo real es tinta navy: sobre el hero (foto oscura) se
-            perdería sin una base clara detrás. */}
-        <a
-          href="#inicio"
-          className="rounded-lg bg-[color:var(--yana-paper)]/90 px-2.5 py-1.5 transition-opacity hover:opacity-75"
-        >
-          <Image
-            src="/yana/logo-wordmark-transparent.png"
-            alt={`${artist.name} — ${artist.brand}`}
-            width={900}
-            height={330}
-            priority
-            className="h-8 w-auto sm:h-9"
-          />
+        {/* Sin placa detrás. La que había era una tapa de crema sobre la foto,
+            y encima el archivo que llevaba estaba recortado contra el borde:
+            a la «Y» y a la «S» les faltaba el arranque. Este recorte sale del
+            logo original con aire alrededor, y sobre el hero el sello se pinta
+            en blanco con una sombra suave —el mismo trato que los enlaces—
+            en vez de traerse un fondo propio. */}
+        <a href="#inicio" className="transition-opacity hover:opacity-75">
+          <Wordmark priority className="yana-wordmark h-11 w-auto sm:h-12" />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -122,7 +122,7 @@ export function Nav() {
           className="-mr-2 flex h-10 w-10 items-center justify-center md:hidden"
         >
           <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
-          <span aria-hidden className="relative block h-[10px] w-[18px]">
+          <span aria-hidden className="yana-burger relative block h-[10px] w-[18px]">
             <span
               className={`absolute left-0 block h-px w-full bg-[color:var(--yana-ink)] transition-transform duration-300 ${
                 open ? "top-[5px] rotate-45" : "top-0"
