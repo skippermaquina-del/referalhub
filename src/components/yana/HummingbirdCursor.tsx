@@ -65,9 +65,17 @@ export function HummingbirdCursor() {
       // empuje constante en contra del peso, bastante más fuerte que la
       // dispersión misma, así que la nube entera sube despacio mientras se
       // abre. El `vaiven` curva el camino: en línea recta parecería disparado.
+      // Las dos al cuadrado, y eso es lo que hace que parezca polvo y no
+      // puntos. Elevar un azar entre 0 y 1 al cuadrado amontona casi todos
+      // los valores abajo y deja unos pocos arriba: así la mayoría de los
+      // granos se quedan cerca del ala y se apagan enseguida, y unos pocos
+      // llegan lejos y duran. Resultado: un soplo denso donde el ala lo
+      // suelta, que se va aclarando. Con el azar plano, cada grano viajaba
+      // una distancia parecida y la estela salía pareja de punta a punta:
+      // lunares espaciados, no polvo.
       const angulo = Math.random() * Math.PI * 2;
-      const dist = 16 + Math.random() * 38;
-      const vida = 1400 + Math.random() * 1100;
+      const dist = 7 + Math.random() ** 2 * 47;
+      const vida = 650 + Math.random() ** 2 * 1700;
       s.style.setProperty("--yana-tam", `${(1.1 + Math.random() * 2.3).toFixed(2)}px`);
       s.style.setProperty("--yana-dx", `${(Math.cos(angulo) * dist).toFixed(1)}px`);
       s.style.setProperty(
@@ -91,8 +99,8 @@ export function HummingbirdCursor() {
       // El desfase pone la punta del pico sobre el puntero.
       nodo.style.transform = `translate(${x - 2}px,${y - 14}px)`;
 
+      const giro = Math.max(-24, Math.min(24, -dx * 0.7));
       if (rotor.current) {
-        const giro = Math.max(-24, Math.min(24, -dx * 0.7));
         const vaiven = Math.max(-6, Math.min(6, -dy * 0.25));
         rotor.current.style.transform = `rotate(${giro}deg) translateY(${vaiven}px)`;
       }
@@ -102,17 +110,33 @@ export function HummingbirdCursor() {
       // medio en vez de uno, así que al ritmo anterior habría el doble de
       // partículas vivas a la vez. Flotando más tiempo, hace falta soltar
       // menos para que la estela se vea igual de poblada.
-      if (activo && velocidad > 1.2 && now - ultimaChispa > 70) {
+      if (activo && velocidad > 1.2 && now - ultimaChispa > 58) {
         ultimaChispa = now;
-        // Detrás de la cola, y además corrido en contra del movimiento: el
-        // polvo queda donde el colibrí estuvo, no pegado a un punto fijo de
-        // su cuerpo. Antes salía siempre del mismo sitio fuera a donde fuera,
-        // que es lo que lo delataba como un surtidor.
-        const v = Math.hypot(dx, dy) || 1;
-        const bx = x + 58 - (dx / v) * 7;
-        const by = y + 58 - (dy / v) * 7;
-        // Dos granos por emisión en vez de uno: con partículas así de chicas,
-        // una sola cada 45 ms no se lee como estela, se lee como parpadeo.
+        // El polvo se desprende de las alas, que es donde está el movimiento.
+        // Antes salía de debajo de la cola, y un reguero que sale por atrás y
+        // por abajo de un animal se lee como lo que el crítico dijo.
+        // La zona la saqué midiendo la imagen: separando por saturación las
+        // plumas translúcidas del cuerpo iridiscente, el ala ocupa x 45-68,
+        // y 7-34 del recuadro de 76x75. Cada grano sale de un punto al azar
+        // de ese rectángulo, no de un punto fijo: un ala batiendo no suelta
+        // todo desde el mismo sitio.
+        const ax = 45 + Math.random() * 23;
+        const ay = 7 + Math.random() * 27;
+        // Y acompaña al giro del pájaro. `.yana-bird-rotor` rota sobre
+        // 45% 45%, o sea (34.2, 33.75) del recuadro; aplico la misma vuelta
+        // al punto de salida para que el polvo siga al ala cuando se inclina
+        // en vez de quedar flotando donde el ala ya no está.
+        const rad = (giro * Math.PI) / 180;
+        const ox = ax - 34.2;
+        const oy = ay - 33.75;
+        const rx = ox * Math.cos(rad) - oy * Math.sin(rad) + 34.2;
+        const ry = ox * Math.sin(rad) + oy * Math.cos(rad) + 33.75;
+        // -2 y -14 son el desfase del recuadro respecto del puntero.
+        const bx = x - 2 + rx;
+        const by = y - 14 + ry;
+        // Tres por emisión. Como ahora la mayoría dura poco y viaja poco,
+        // soltar de a dos dejaba huecos: se veían los granos de a uno.
+        chispa(bx, by);
         chispa(bx, by);
         chispa(bx, by);
       }

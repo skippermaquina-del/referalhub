@@ -287,15 +287,17 @@ html:has(.yana) {
   border-radius: 50%;
   pointer-events: none;
   z-index: 10001;
-  /* Dorado de tono medio, no un centro casi blanco. El fondo del sitio es
-     crema (#faf7f2) y un grano claro encima sencillamente no está: la
-     primera versión fina se perdía entera sobre las secciones claras y solo
-     se veía contra el pie oscuro. Este oro queda por debajo del crema en
-     luminosidad y muy por encima del navy, así que se lee en los dos. */
+  /* Oro saturado, no bronce apagado. Hay dos maneras de fallar acá y probé
+     las dos: un centro casi blanco desaparece sobre el crema del sitio
+     (1,5:1 medido), y un marrón grisáceo se ve pero se lee como suciedad en
+     la pantalla, no como luz. Lo que separa una cosa de la otra no es la
+     luminosidad sino el color: con la saturación alta el grano se lee como
+     oro aunque sea más oscuro que el fondo. Medido congelado en su instante
+     más visible: 2,4:1 sobre el crema y 3,7:1 sobre el navy del pie. */
   background: radial-gradient(
     circle,
-    rgba(145, 104, 52, 0.98),
-    rgba(122, 84, 40, 0.65) 48%,
+    rgba(201, 150, 46, 0.98),
+    rgba(166, 118, 26, 0.6) 48%,
     transparent 76%
   );
   filter: blur(0.4px);
