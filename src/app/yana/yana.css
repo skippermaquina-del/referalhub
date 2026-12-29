@@ -274,22 +274,64 @@ html:has(.yana) {
 }
 
 /* Estela de polvo dorado que deja al moverse. */
+/* El grano lo fija el script, uno por partícula: un polvo de tamaño único se
+   ve fabricado. El borde va difuminado y el centro no llega a blanco puro,
+   porque un punto nítido y opaco de este tamaño se lee como una mota de
+   suciedad en la pantalla, no como luz. */
 .yana-sparkle {
   position: fixed;
   top: 0;
   left: 0;
-  width: 7px;
-  height: 7px;
+  width: var(--yana-tam, 2px);
+  height: var(--yana-tam, 2px);
   border-radius: 50%;
   pointer-events: none;
   z-index: 10001;
-  background: radial-gradient(circle, #f9f1e2, #d6bc85 55%, transparent 75%);
-  animation: yana-sparkle-fade 0.85s ease-out forwards;
+  /* Dorado de tono medio, no un centro casi blanco. El fondo del sitio es
+     crema (#faf7f2) y un grano claro encima sencillamente no está: la
+     primera versión fina se perdía entera sobre las secciones claras y solo
+     se veía contra el pie oscuro. Este oro queda por debajo del crema en
+     luminosidad y muy por encima del navy, así que se lee en los dos. */
+  background: radial-gradient(
+    circle,
+    rgba(145, 104, 52, 0.98),
+    rgba(122, 84, 40, 0.65) 48%,
+    transparent 76%
+  );
+  filter: blur(0.4px);
+  animation: yana-sparkle-fade var(--yana-vida, 900ms) cubic-bezier(0.25, 0.6, 0.35, 1)
+    forwards;
 }
 
+/* Enciende en vez de aparecer: nacer ya opaco es lo que hacía que cada
+   partícula se notara una por una. Y se apaga mucho antes de terminar de
+   moverse, que es como se pierde de vista algo suspendido en el aire. */
 @keyframes yana-sparkle-fade {
-  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(var(--yana-sx, 0px), 22px) scale(0.25); }
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  12% {
+    opacity: var(--yana-op, 0.6);
+    transform: translate(calc(var(--yana-dx, 0px) * 0.14), calc(var(--yana-dy, 0px) * 0.14))
+      scale(1);
+  }
+  /* El punto de en medio va corrido de lado respecto de la recta entre el
+     principio y el final: es lo que hace que el grano describa una curva en
+     vez de salir disparado derecho. Y sigue encendido acá, bien lejos de
+     donde nació, que es lo que da la sensación de que anda por la página. */
+  55% {
+    opacity: calc(var(--yana-op, 0.6) * 0.75);
+    transform: translate(
+        calc(var(--yana-dx, 0px) * 0.58 + var(--yana-vaiven, 0px)),
+        calc(var(--yana-dy, 0px) * 0.58)
+      )
+      scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--yana-dx, 0px), var(--yana-dy, 0px)) scale(0.5);
+  }
 }
 
 /* Con el colibrí puesto se esconde el puntero del sistema. */

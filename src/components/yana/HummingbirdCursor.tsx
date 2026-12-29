@@ -50,14 +50,37 @@ export function HummingbirdCursor() {
     document.addEventListener("mouseleave", salir);
     document.addEventListener("mouseenter", entrar);
 
+    /* Polvo, no goteo. Antes cada partícula era un círculo opaco de 7 px, y
+       todas eran iguales, salían del mismo punto y caían 22 px en línea
+       recta: veinte bolitas por segundo bajando de la cola. Lo que hace que
+       algo se lea como polvo es lo contrario: granos chicos y de tamaños
+       distintos, translúcidos, que se dispersan en cualquier dirección y se
+       apagan a destiempo. El sesgo es hacia arriba porque el polvo suspendido
+       flota antes de perderse; si baja, la vista lo lee como caída. */
     const chispa = (px: number, py: number) => {
       const s = document.createElement("span");
       s.className = "yana-sparkle";
-      s.style.setProperty("--yana-sx", `${Math.random() * 16 - 8}px`);
-      s.style.left = `${px + Math.random() * 8 - 4}px`;
-      s.style.top = `${py + Math.random() * 8 - 4}px`;
+      // Flota, no cae. El recorrido es largo y el tiempo también: un grano de
+      // polvo no se desploma, se va con el aire. El término de arriba es un
+      // empuje constante en contra del peso, bastante más fuerte que la
+      // dispersión misma, así que la nube entera sube despacio mientras se
+      // abre. El `vaiven` curva el camino: en línea recta parecería disparado.
+      const angulo = Math.random() * Math.PI * 2;
+      const dist = 16 + Math.random() * 38;
+      const vida = 1400 + Math.random() * 1100;
+      s.style.setProperty("--yana-tam", `${(1.1 + Math.random() * 2.3).toFixed(2)}px`);
+      s.style.setProperty("--yana-dx", `${(Math.cos(angulo) * dist).toFixed(1)}px`);
+      s.style.setProperty(
+        "--yana-dy",
+        `${(Math.sin(angulo) * dist * 0.7 - (16 + Math.random() * 30)).toFixed(1)}px`,
+      );
+      s.style.setProperty("--yana-vaiven", `${(Math.random() * 16 - 8).toFixed(1)}px`);
+      s.style.setProperty("--yana-vida", `${Math.round(vida)}ms`);
+      s.style.setProperty("--yana-op", (0.55 + Math.random() * 0.3).toFixed(2));
+      s.style.left = `${px + Math.random() * 11 - 5.5}px`;
+      s.style.top = `${py + Math.random() * 11 - 5.5}px`;
       document.body.appendChild(s);
-      window.setTimeout(() => s.remove(), 900);
+      window.setTimeout(() => s.remove(), vida);
     };
 
     const tick = (now: number) => {
@@ -75,10 +98,23 @@ export function HummingbirdCursor() {
       }
 
       const velocidad = Math.abs(dx) + Math.abs(dy);
-      if (activo && velocidad > 1.2 && now - ultimaChispa > 45) {
+      // Cada 70 ms y no cada 45: ahora cada grano vive hasta dos segundos y
+      // medio en vez de uno, así que al ritmo anterior habría el doble de
+      // partículas vivas a la vez. Flotando más tiempo, hace falta soltar
+      // menos para que la estela se vea igual de poblada.
+      if (activo && velocidad > 1.2 && now - ultimaChispa > 70) {
         ultimaChispa = now;
-        // La estela cae detrás de la cola, no sobre el pico.
-        chispa(x + 58, y + 58);
+        // Detrás de la cola, y además corrido en contra del movimiento: el
+        // polvo queda donde el colibrí estuvo, no pegado a un punto fijo de
+        // su cuerpo. Antes salía siempre del mismo sitio fuera a donde fuera,
+        // que es lo que lo delataba como un surtidor.
+        const v = Math.hypot(dx, dy) || 1;
+        const bx = x + 58 - (dx / v) * 7;
+        const by = y + 58 - (dy / v) * 7;
+        // Dos granos por emisión en vez de uno: con partículas así de chicas,
+        // una sola cada 45 ms no se lee como estela, se lee como parpadeo.
+        chispa(bx, by);
+        chispa(bx, by);
       }
       raf = requestAnimationFrame(tick);
     };
