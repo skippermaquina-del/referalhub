@@ -25,7 +25,12 @@ export function EyeOdinCredit({ className }: Props) {
       title="Sitio hecho por Eye Odin"
     >
       <svg viewBox="0 0 126 62" height="16" aria-hidden="true">
-        <path d="M8 55 22 7h10L18 55Z" fill="currentColor" />
+        {/* Raya inclinada de 6 de grosor (perpendicular), igual que el trazo
+            del rombo. Misma inclinación y altura que antes (de y=55 a y=7,
+            eje de (13,55) a (27,7)), con los extremos planos. El ancho
+            horizontal es 6 / cos(16,3°) ≈ 6,25. Versión 3 del diseñador
+            ("2 · MISMO GROSOR"); aproximada hasta tener el SVG original. */}
+        <path d="M9.875 55 23.875 7h6.25L16.125 55Z" fill="currentColor" />
         <path
           d="M34 31 76 7l40 24-40 24Z"
           fill="none"
