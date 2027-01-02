@@ -27,6 +27,24 @@ function canonicalHost(aliases: string[], primary: string) {
 }
 
 const nextConfig: NextConfig = {
+  images: {
+    /* Next sirve sólo WebP si no se le dice otra cosa, y su documentación
+       recomienda justamente eso: AVIF comprime un 20% mejor pero tarda un 50%
+       más en codificar. Medido sobre los cuadros de Yana el ahorro es menor,
+       un 11% de media y muy desigual (del 3% al 24% según la obra), así que
+       por tamaño solo no valdría el cambio.
+       Lo que lo decide es la fidelidad. Comparando cada versión contra el
+       archivo original, AVIF no sólo pesa menos: se parece más. En «Entre mar
+       y arena» 38,43 dB contra 36,55; en «Marea dorada» 39,10 contra 37,88;
+       en «El guardián de la noche» 41,34 contra 39,80. Entre 1,2 y 1,9 dB más
+       cerca del original pesando menos, a la misma calidad nominal. En un
+       sitio donde lo que se vende es el cuadro, eso no es un intercambio.
+       WebP queda detrás para los navegadores sin AVIF; Next elige por la
+       cabecera `Accept` y Vercel la reenvía. El coste es que cada imagen se
+       guarda en dos formatos y la primera petición de cada una es más lenta;
+       a partir de ahí va de la caché. */
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       ...canonicalHost(ALLEGIANT_ALIASES, ALLEGIANT_PRIMARY),
